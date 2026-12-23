@@ -17,6 +17,8 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
 - Phase 1 (audit) : terminée — `docs/AUDIT_PHASE1.md`.
 - Phases 2 à 6 : réalisées (fondation, design system, pages, formulaire, SEO de base).
   Détail et tâches restantes : `docs/AI_HANDOFF.md`.
+- CI GitHub Actions verte (typecheck, lint, format, tests unitaires, build, e2e).
+- Lighthouse 12 sur le build local : mobile 94/100/100/100, desktop 100/100/100/100.
 - Phases 7 et 8 (recette sur production, publication) : non démarrées. Aucune mutation
   Cloudflare n'a été effectuée.
 
@@ -37,6 +39,8 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
   `vitest.config.ts`.
 - `wrangler` n'est pas une dépendance du projet (son peer optionnel `vitest` casse `npm ci`
   selon la version de npm) : l'utiliser via `npx wrangler`.
+- Le dépôt distant est au format d'objet **SHA-256** : `actions/checkout` échoue
+  (`fatal: mismatched algorithms`). Les workflows font un `git clone` explicite.
 - Les boutons utilisent `bg-action` (`#C4002F`) et non `bg-brand` : `#FF1744` + texte blanc ne
   passe pas le contraste AA (vérifié par axe-core dans les tests e2e).
 
