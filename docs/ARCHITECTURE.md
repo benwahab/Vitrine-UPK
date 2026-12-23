@@ -17,7 +17,7 @@
 | TypeScript strict                                   | 5.9.x   | `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `verbatimModuleSyntax`.                                                    |
 | Vite                                                | 7.3.x   | Build rapide, sortie statique directement exploitable par Cloudflare Pages.                                                        |
 | Tailwind CSS                                        | 4.2.x   | Jetons de design exposés en variables CSS, aucune duplication de couleurs.                                                         |
-| Vitest + Testing Library                            | 3.2.x   | Tests unitaires du validateur et de la fonction de contact.                                                                        |
+| Vitest + Testing Library                            | 5.1.x   | Tests unitaires du validateur et de la fonction de contact.                                                                        |
 | Playwright + axe-core                               | 1.66.x  | Parcours utilisateurs, responsive, accessibilité automatisée.                                                                      |
 | Cloudflare Pages Functions                          | —       | Un seul endpoint (`/api/contact`) pour l'envoi d'e-mails côté serveur.                                                             |
 
