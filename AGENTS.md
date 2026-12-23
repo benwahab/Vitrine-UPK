@@ -15,7 +15,28 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
 ## État
 
 - Phase 1 (audit) : terminée — `docs/AUDIT_PHASE1.md`.
-- Phases 2 à 8 : non démarrées, en attente de validation des décisions D1–D8 et des informations manquantes (§9 du rapport).
+- Phases 2 à 6 : réalisées (fondation, design system, pages, formulaire, SEO de base).
+  Détail et tâches restantes : `docs/AI_HANDOFF.md`.
+- Phases 7 et 8 (recette sur production, publication) : non démarrées. Aucune mutation
+  Cloudflare n'a été effectuée.
+
+## Commandes
+
+- `npm run dev` — serveur local (5173).
+- `npm run typecheck` / `npm run lint` / `npm test` — contrôles.
+- `npm run build` — build statique + `404.html` + `sitemap.xml`.
+- `npm run e2e` — Playwright (desktop + mobile, axe-core inclus).
+
+## Pièges constatés
+
+- Les Pages Functions ne supportent **pas** le binding `send_email` (sous-ensemble de bindings
+  uniquement). L'endpoint utilise donc une API HTTP (`EMAIL_PROVIDER=resend|brevo`).
+- `@fontsource-variable/inter` embarque 8 sous-ensembles : n'importer que
+  `files/inter-latin-wght-normal.woff2` via `@font-face` dans `src/styles/app.css`.
+- L'alias `~/*` doit être déclaré à la fois dans `tsconfig.json`, `vite.config.ts` et
+  `vitest.config.ts`.
+- Les boutons utilisent `bg-action` (`#C4002F`) et non `bg-brand` : `#FF1744` + texte blanc ne
+  passe pas le contraste AA (vérifié par axe-core dans les tests e2e).
 
 ## Identité visuelle (source : `packages/ui/src/tokens.css` d'UPK)
 
@@ -28,7 +49,7 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
 
 ## Faits vérifiés sur l'infrastructure
 
-- `www.universpk.com` est actuellement une *custom domain* du Worker `upk` (production) : la bascule vers Pages est une mutation de production.
+- `www.universpk.com` est actuellement une _custom domain_ du Worker `upk` (production) : la bascule vers Pages est une mutation de production.
 - Aucun projet Cloudflare Pages n'existe (compte `e354b8c45c7d099a846d530af7e84014`, zone `universpk.com`).
 - Email Routing Cloudflare actif (MX `route1/2/3.mx.cloudflare.net`), SPF `~all`, DMARC `p=reject`, aucun CAA.
 - UPK déclare déjà un binding `send_email` avec l'expéditeur `no-reply@universpk.com`.

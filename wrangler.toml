@@ -1,0 +1,18 @@
+# Configuration Cloudflare Pages du site vitrine.
+# Ce fichier ne concerne QUE le site vitrine : il ne doit jamais être copié
+# dans le dépôt de l'application UPK, ni déployé sur son Worker.
+
+name = "vitrine-upk"
+compatibility_date = "2026-12-23"
+pages_build_output_dir = "build/client"
+
+# Binding KV pour la limitation de fréquence du formulaire.
+# L'identifiant du namespace est créé dans Cloudflare puis renseigné ici
+# ou directement dans le tableau de bord (Settings > Bindings).
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "<ID_DU_NAMESPACE_KV>"
+
+# Les secrets (TURNSTILE_SECRET_KEY, EMAIL_API_KEY, RATE_LIMIT_SALT, CONTACT_TO,
+# CONTACT_FROM, EMAIL_PROVIDER) se configurent avec `wrangler pages secret put`
+# ou dans le tableau de bord. Ils ne doivent jamais figurer dans ce fichier.
