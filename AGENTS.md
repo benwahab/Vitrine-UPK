@@ -35,6 +35,8 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
   `files/inter-latin-wght-normal.woff2` via `@font-face` dans `src/styles/app.css`.
 - L'alias `~/*` doit être déclaré à la fois dans `tsconfig.json`, `vite.config.ts` et
   `vitest.config.ts`.
+- `wrangler` n'est pas une dépendance du projet (son peer optionnel `vitest` casse `npm ci`
+  selon la version de npm) : l'utiliser via `npx wrangler`.
 - Les boutons utilisent `bg-action` (`#C4002F`) et non `bg-brand` : `#FF1744` + texte blanc ne
   passe pas le contraste AA (vérifié par axe-core dans les tests e2e).
 
