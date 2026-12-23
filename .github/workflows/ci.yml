@@ -3,8 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -18,7 +16,14 @@ jobs:
     name: Qualité, tests et build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Le dépôt utilise le format d'objet SHA-256 : actions/checkout initialise
+      # un dépôt SHA-1 et ne peut donc pas récupérer les objets. `git clone`
+      # négocie le format automatiquement.
+      - name: Récupération du code
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
 
       - uses: actions/setup-node@v4
         with:
@@ -54,7 +59,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: quality
     steps:
-      - uses: actions/checkout@v4
+      - name: Récupération du code
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git remote set-url origin "https://github.com/${{ github.repository }}.git"
 
       - uses: actions/setup-node@v4
         with:
