@@ -65,7 +65,8 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    l'endpoint renvoie 503 : c'est volontaire (échec explicite plutôt que faux succès).
 3. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
-4. **Lighthouse non mesuré** : aucun résultat n'est déclaré.
+4. **Lighthouse mesuré en local uniquement** : mobile 94/100/100/100 et desktop
+   100/100/100/100 sur l'accueil. La mesure sur le domaine publié reste à faire.
 5. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler pages dev` est nécessaire).
 6. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :

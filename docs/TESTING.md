@@ -96,17 +96,28 @@ Non automatisables ou dépendants de la production :
 - [ ] console du navigateur : aucune violation CSP ;
 - [ ] Lighthouse sur la version publiée (performance, accessibilité, bonnes pratiques, SEO).
 
-## 6. Objectifs Lighthouse
+## 6. Résultats Lighthouse
 
-| Indicateur       | Objectif | Mesuré                                           |
-| ---------------- | -------- | ------------------------------------------------ |
-| Performance      | 90+      | non mesuré à ce stade                            |
-| Accessibilité    | 95+      | non mesuré (axe-core ne remplace pas Lighthouse) |
-| Bonnes pratiques | 95+      | non mesuré                                       |
-| SEO              | 95+      | non mesuré                                       |
+Mesures réelles du 23 décembre 2026, Lighthouse 12, sur le build de production servi en local
+(`npx serve build/client`), Chromium fourni par Playwright.
 
-Aucun résultat Lighthouse n'est déclaré ici tant qu'il n'a pas été produit sur la version
-publiée.
+| Page       | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
+| ---------- | ------- | ----------: | ------------: | ---------------: | --: |
+| `/`        | mobile  |      **94** |       **100** |          **100** | 100 |
+| `/`        | desktop |     **100** |       **100** |          **100** | 100 |
+| `/contact` | mobile  |      **96** |       **100** |          **100** | 100 |
+
+Objectifs du cahier des charges : performance 90+, accessibilité 95+, bonnes pratiques 95+,
+SEO 95+. Ils sont atteints dans ces conditions.
+
+Limites de ces mesures :
+
+- elles portent sur un serveur local, sans le cache CDN de Cloudflare : les règles de
+  `public/_headers` (cache long sur `/assets/*`) ne s'appliquent pas ici, donc la performance
+  réelle en production devrait être au moins égale ;
+- elles ne remplacent pas une mesure sur `https://www.universpk.com` après publication, qui
+  reste à faire (voir `docs/AI_HANDOFF.md`, tâche 7) ;
+- la latence réseau est simulée par Lighthouse, elle n'est pas mesurée depuis le Niger.
 
 ## 7. Intégration continue
 

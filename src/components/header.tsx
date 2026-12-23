@@ -19,7 +19,7 @@ export function Header() {
         <Link to="/" className="flex items-center gap-3" aria-label={`${site.name} — accueil`}>
           <img
             src={site.logo.src}
-            alt={site.logo.alt}
+            alt=""
             width={site.logo.width}
             height={site.logo.height}
             className="h-9 w-auto sm:h-10"
