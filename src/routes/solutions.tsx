@@ -19,12 +19,14 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function SolutionsPage() {
+  const { pages, items } = usePublicContent();
+  const page = publicPage(pages, "solutions");
   return (
     <>
       <PageHero
-        eyebrow="Nos solutions"
-        title="UPK, la plateforme de découverte locale"
-        description="Une application web installable qui rassemble les commerces, les produits, les professionnels et les services, avec une recherche classée par distance."
+        eyebrow={page?.eyebrow || "Nos solutions"}
+        title={page?.title || "UPK, la plateforme de découverte locale"}
+        description={page?.description || "Une application web installable qui rassemble les commerces, les produits, les professionnels et les services, avec une recherche classée par distance."}
         actions={
           <>
             <ExternalButton href={APP_URL} variant="primary">
@@ -43,7 +45,7 @@ export default function SolutionsPage() {
             description="Cette liste décrit les fonctions accessibles dans l'application en production. Elle n'annonce aucune fonctionnalité en préparation."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {solutionModules.map((module) => (
+            {(items.some((item) => item.type === "solution") ? items.filter((item) => item.type === "solution").map((item) => ({ title: item.title, description: item.description || item.summary })) : solutionModules).map((module) => (
               <Card key={module.title}>
                 <CardTitle>{module.title}</CardTitle>
                 <CardText>{module.description}</CardText>

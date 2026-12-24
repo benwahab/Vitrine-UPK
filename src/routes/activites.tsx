@@ -18,18 +18,20 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function ActivitiesPage() {
+  const { pages, items } = usePublicContent();
+  const page = publicPage(pages, "activites");
   return (
     <>
       <PageHero
-        eyebrow="Nos activités"
-        title="Ce que nous faisons concrètement"
-        description="Nos activités s'organisent autour d'une même plateforme : rendre l'offre locale visible, à jour et accessible depuis un téléphone."
+        eyebrow={page?.eyebrow || "Nos activités"}
+        title={page?.title || "Ce que nous faisons concrètement"}
+        description={page?.description || "Nos activités s'organisent autour d'une même plateforme : rendre l'offre locale visible, à jour et accessible depuis un téléphone."}
       />
 
       <Section>
         <Container>
           <ul className="grid gap-6">
-            {activities.map((activity, index) => (
+            {(items.some((item) => item.type === "activity") ? items.filter((item) => item.type === "activity").map((item) => ({ title: item.title, description: item.description || item.summary, highlights: Array.isArray(item.content.highlights) ? item.content.highlights.filter((value): value is string => typeof value === "string") : [] })) : activities).map((activity, index) => (
               <li key={activity.title}>
                 <Card className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
                   <span

@@ -18,18 +18,20 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function ProjectsPage() {
+  const { pages, items } = usePublicContent();
+  const page = publicPage(pages, "realisations");
   return (
     <>
       <PageHero
-        eyebrow="Réalisations"
-        title="Nos projets"
-        description="Chaque projet est présenté avec son objectif, la problématique traitée et son état d'avancement réel."
+        eyebrow={page?.eyebrow || "Réalisations"}
+        title={page?.title || "Nos projets"}
+        description={page?.description || "Chaque projet est présenté avec son objectif, la problématique traitée et son état d'avancement réel."}
       />
 
       <Section>
         <Container>
           <ul className="grid gap-6">
-            {projects.map((project) => (
+            {(items.some((item) => item.type === "project") ? items.filter((item) => item.type === "project").map((item) => ({ slug: item.slug, name: item.title, summary: item.summary || item.description, goal: typeof item.content.goal === "string" ? item.content.goal : "", problem: typeof item.content.problem === "string" ? item.content.problem : "", solution: typeof item.content.solution === "string" ? item.content.solution : "", status: typeof item.content.status === "string" ? item.content.status as keyof typeof projectStatusLabels : "en-production", link: item.content.link && typeof item.content.link === "object" ? item.content.link as { label: string; href: string } : undefined })) : projects).map((project) => (
               <li key={project.slug}>
                 <Card>
                   <div className="flex flex-wrap items-center gap-3">
