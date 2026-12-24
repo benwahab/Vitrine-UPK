@@ -35,6 +35,17 @@ jobs:
       - name: Installation reproductible
         run: npm ci
 
+      - name: Formatage et export temporaire
+        run: |
+          files="src/lib/public-content.ts src/routes/a-propos.tsx src/routes/activites.tsx src/routes/actualites.tsx src/routes/confidentialite.tsx src/routes/contact.tsx src/routes/mentions-legales.tsx src/routes/realisations.tsx src/routes/solutions.tsx"
+          npx prettier --write $files
+          for file in $files; do
+            echo "FILE_EXPORT_BEGIN:$file"
+            base64 -w0 "$file"
+            echo
+            echo "FILE_EXPORT_END:$file"
+          done
+
       - name: Vérification TypeScript
         run: npm run typecheck
 
