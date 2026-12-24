@@ -86,7 +86,7 @@ test("accessibilité de l’accueil et du contact", async ({ page }) => {
 });
 
 test("le thème sombre applique sa palette réelle", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("upk-theme", "dark"));
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const darkBackground = await page
@@ -100,10 +100,9 @@ test("le thème sombre applique sa palette réelle", async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
-test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
+test("le bouton bascule le thème pour la session", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  await page.evaluate(() => localStorage.removeItem("upk-theme"));
-  await page.reload();
   const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
   await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -111,6 +110,5 @@ test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Activer le thème clair" })).toBeVisible();
 
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
