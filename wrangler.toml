@@ -28,6 +28,15 @@ ALLOWED_ORIGINS = "https://www.universpk.com"
 binding = "RATE_LIMIT"
 id = "754f62930de7479eb4bfe7a60c7f8483"
 
+[[d1_databases]]
+binding = "CONTENT_DB"
+database_name = "vitrine-upk-content"
+database_id = "77b1c948-8776-4932-beae-83dd90b737a3"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "vitrine-upk-media"
+
 # Secrets à configurer dans le Worker (jamais dans le dépôt) :
 # TURNSTILE_SECRET_KEY et RATE_LIMIT_SALT.
 # CONTACT_TO et CONTACT_FROM sont des adresses de configuration, pas des secrets.
