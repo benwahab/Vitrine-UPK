@@ -31,7 +31,8 @@
   --color-danger: var(--upk-danger);
   --color-success: var(--upk-success);
 
-  --font-sans: "Inter Variable", Inter, Tahoma, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Inter Variable", Inter, Tahoma, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-soft: var(--upk-shadow-md);
   --shadow-subtle: var(--upk-shadow-sm);
