@@ -87,12 +87,33 @@ test("aucune violation d'accessibilité détectable sur l'accueil et le contact"
   }
 });
 
-test("le thème sombre reste accessible", async ({ page }) => {
+test("le thème sombre applique réellement sa palette et reste mémorisé", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("upk-theme", "dark"));
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const darkBackground = await page.locator("body").evaluate((element) =>
+    getComputedStyle(element).backgroundColor,
+  );
+  expect(darkBackground).toBe("rgb(11, 11, 12)");
+
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(results.violations).toEqual([]);
+});
+
+test("le bouton de thème bascule la palette et conserve le choix après rechargement", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.removeItem("upk-theme"));
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
+  await expect(page.getByRole("button", { name: "Activer le thème clair" })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
 });
