@@ -75,7 +75,9 @@ test("le formulaire signale les champs invalides avant tout envoi", async ({ pag
   await expect(page.locator("#email-error")).toContainText("n'est pas valide");
 });
 
-test("aucune violation d'accessibilité détectable sur l'accueil et le contact", async ({ page }) => {
+test("aucune violation d'accessibilité détectable sur l'accueil et le contact", async ({
+  page,
+}) => {
   for (const path of ["/", "/contact"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
