@@ -6,11 +6,16 @@ import { useI18n } from "~/lib/i18n";
 export function Footer() {
   const year = new Date().getFullYear();
   const { t } = useI18n();
-  const navLabel = (to: string) => ({
-    "/": t("home"), "/a-propos": t("about"), "/activites": t("activities"),
-    "/solutions": t("solutions"), "/realisations": t("projects"),
-    "/actualites": t("news"), "/contact": t("contact"),
-  })[to] ?? to;
+  const navLabel = (to: string) =>
+    ({
+      "/": t("home"),
+      "/a-propos": t("about"),
+      "/activites": t("activities"),
+      "/solutions": t("solutions"),
+      "/realisations": t("projects"),
+      "/actualites": t("news"),
+      "/contact": t("contact"),
+    })[to] ?? to;
 
   return (
     <footer className="mt-8 border-t border-line bg-muted/60">
@@ -42,7 +47,9 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">{t("contact")}</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
+            {t("contact")}
+          </h2>
           <ul className="mt-4 space-y-2 text-sm">
             {contact.email.value ? (
               <li>
