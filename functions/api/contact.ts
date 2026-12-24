@@ -33,10 +33,7 @@ export type ContactEnv = {
   RATE_LIMIT_SALT?: string;
   RATE_LIMIT?: KVNamespace;
   /** Binding natif Cloudflare (Worker uniquement : non disponible dans Pages Functions). */
-  EMAIL?: { send(message: EmailMessage): Promise<void> };
-  /** Fournisseur HTTP utilisé depuis Pages Functions : "resend" ou "brevo". */
-  EMAIL_PROVIDER?: string;
-  EMAIL_API_KEY?: string;
+  EMAIL?: { send(message: EmailMessage): Promise<unknown> };
 };
 
 export type ContactDeps = {
@@ -111,61 +108,13 @@ async function defaultVerifyTurnstile(
   return payload.success === true;
 }
 
-async function sendWithProvider(env: ContactEnv, message: EmailMessage): Promise<void> {
-  const provider = env.EMAIL_PROVIDER?.trim().toLowerCase();
-  const apiKey = env.EMAIL_API_KEY?.trim();
-  if (!provider || !apiKey) throw new Error("email_provider_not_configured");
-
-  if (provider === "resend") {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        from: message.from,
-        to: [message.to],
-        subject: message.subject,
-        text: message.text,
-        reply_to: message.replyTo,
-      }),
-    });
-    if (!response.ok) throw new Error(`resend_${response.status}`);
-    return;
-  }
-
-  if (provider === "brevo") {
-    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        "api-key": apiKey,
-        "content-type": "application/json",
-        accept: "application/json",
-      },
-      body: JSON.stringify({
-        sender: { email: message.from },
-        to: [{ email: message.to }],
-        subject: message.subject,
-        textContent: message.text,
-        replyTo: message.replyTo ? { email: message.replyTo } : undefined,
-      }),
-    });
-    if (!response.ok) throw new Error(`brevo_${response.status}`);
-    return;
-  }
-
-  throw new Error("email_provider_unsupported");
-}
-
 async function defaultSendEmail(env: ContactEnv, message: EmailMessage): Promise<void> {
-  if (env.EMAIL) {
-    await env.EMAIL.send(message);
-    return;
-  }
-  await sendWithProvider(env, message);
+  if (!env.EMAIL) throw new Error("cloudflare_email_binding_not_configured");
+  await env.EMAIL.send(message);
 }
 
 function isEmailConfigured(env: ContactEnv): boolean {
-  if (env.EMAIL) return true;
-  return Boolean(env.EMAIL_PROVIDER?.trim() && env.EMAIL_API_KEY?.trim());
+  return Boolean(env.EMAIL);
 }
 
 async function checkRateLimit(
