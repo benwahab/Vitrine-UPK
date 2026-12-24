@@ -122,5 +122,8 @@ test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(11, 11, 12)",
+  );
 });
