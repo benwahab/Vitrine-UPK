@@ -84,6 +84,7 @@ test(
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
     expect(results.violations, `violations sur ${path}`).toEqual([]);
+    }
   },
 );
 
