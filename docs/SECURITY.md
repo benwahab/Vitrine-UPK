@@ -17,7 +17,7 @@ déploiement, ses propres en-têtes et sa propre configuration.
 
 | Nom                                                               | Type          | Où                                                    |
 | ----------------------------------------------------------------- | ------------- | ----------------------------------------------------- |
-| `TURNSTILE_SECRET_KEY`                                            | secret        | Cloudflare (Pages > Settings > Variables and Secrets) |
+| `TURNSTILE_SECRET_KEY`                                            | secret        | Cloudflare (Worker vitrine-upk > Settings > Variables and Secrets) |
 | `EMAIL_API_KEY`                                                   | secret        | Cloudflare                                            |
 | `RATE_LIMIT_SALT`                                                 | secret        | Cloudflare                                            |
 | `CONTACT_TO`, `CONTACT_FROM`, `EMAIL_PROVIDER`, `ALLOWED_ORIGINS` | configuration | Cloudflare                                            |
