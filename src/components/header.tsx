@@ -10,15 +10,16 @@ export function Header() {
   const { t } = useI18n();
   const panelId = useId();
   const location = useLocation();
-  const navLabel = (to: string) => ({
-    "/": t("home"),
-    "/a-propos": t("about"),
-    "/activites": t("activities"),
-    "/solutions": t("solutions"),
-    "/realisations": t("projects"),
-    "/actualites": t("news"),
-    "/contact": t("contact"),
-  })[to] ?? to;
+  const navLabel = (to: string) =>
+    ({
+      "/": t("home"),
+      "/a-propos": t("about"),
+      "/activites": t("activities"),
+      "/solutions": t("solutions"),
+      "/realisations": t("projects"),
+      "/actualites": t("news"),
+      "/contact": t("contact"),
+    })[to] ?? to;
 
   useEffect(() => {
     setOpen(false);
