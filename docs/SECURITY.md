@@ -15,13 +15,13 @@ déploiement, ses propres en-têtes et sa propre configuration.
 
 ## 2. Secrets
 
-| Nom                                                               | Type          | Où                                                    |
-| ----------------------------------------------------------------- | ------------- | ----------------------------------------------------- |
+| Nom                                                               | Type          | Où                                                                 |
+| ----------------------------------------------------------------- | ------------- | ------------------------------------------------------------------ |
 | `TURNSTILE_SECRET_KEY`                                            | secret        | Cloudflare (Worker vitrine-upk > Settings > Variables and Secrets) |
-| `EMAIL_API_KEY`                                                   | secret        | Cloudflare                                            |
-| `RATE_LIMIT_SALT`                                                 | secret        | Cloudflare                                            |
-| `CONTACT_TO`, `CONTACT_FROM`, `EMAIL_PROVIDER`, `ALLOWED_ORIGINS` | configuration | Cloudflare                                            |
-| `VITE_TURNSTILE_SITE_KEY`                                         | public        | `.env` de build (clé publique Turnstile)              |
+| `EMAIL_API_KEY`                                                   | secret        | Cloudflare                                                         |
+| `RATE_LIMIT_SALT`                                                 | secret        | Cloudflare                                                         |
+| `CONTACT_TO`, `CONTACT_FROM`, `EMAIL_PROVIDER`, `ALLOWED_ORIGINS` | configuration | Cloudflare                                                         |
+| `VITE_TURNSTILE_SITE_KEY`                                         | public        | `.env` de build (clé publique Turnstile)                           |
 
 Règles :
 
@@ -52,14 +52,14 @@ Le serveur revalide systématiquement, même si le navigateur a déjà validé.
 
 ## 5. Anti-spam
 
-| Mesure                  | Mise en œuvre                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| Champ piège             | `website`, masqué en CSS, non focalisable ; s'il est rempli, la requête renvoie 200 sans envoi |
-| Turnstile               | Vérification serveur via `siteverify`, jeton obligatoire                                       |
+| Mesure                  | Mise en œuvre                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Champ piège             | `website`, masqué en CSS, non focalisable ; s'il est rempli, la requête renvoie 200 sans envoi                           |
+| Turnstile               | Vérification serveur via `siteverify`, jeton obligatoire                                                                 |
 | Limitation de fréquence | KV : 5 envois par heure et par adresse IP **hachée** (SHA-256 + sel) ; refus 503 si KV ou le sel est absent/inaccessible |
-| Taille du corps         | 16 Ko maximum                                                                                  |
-| Type de contenu         | `application/json` obligatoire                                                                 |
-| Origine                 | `Origin` ou `Referer` doit figurer dans `ALLOWED_ORIGINS`                                      |
+| Taille du corps         | 16 Ko maximum                                                                                                            |
+| Type de contenu         | `application/json` obligatoire                                                                                           |
+| Origine                 | `Origin` ou `Referer` doit figurer dans `ALLOWED_ORIGINS`                                                                |
 
 Si le binding KV ou le sel de hachage est absent, le serveur échoue fermé (503) et n'envoie aucun e-mail. Une indisponibilité de KV pendant la lecture ou l'écriture doit également produire une erreur 503, jamais contourner la limite.
 
