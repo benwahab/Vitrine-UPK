@@ -9,6 +9,15 @@ export function Header() {
   const [open, setOpen] = useState(false);\n  const { t } = useI18n();
   const panelId = useId();
   const location = useLocation();
+  const navLabel = (to: string) => ({
+    "/": t("home"),
+    "/a-propos": t("about"),
+    "/activites": t("activities"),
+    "/solutions": t("solutions"),
+    "/realisations": t("projects"),
+    "/actualites": t("news"),
+    "/contact": t("contact"),
+  })[to] ?? to;
 
   useEffect(() => {
     setOpen(false);
@@ -41,7 +50,7 @@ export function Header() {
                     }`
                   }
                 >
-                  {item.label}
+                  {navLabel(item.to)}
                 </NavLink>
               </li>
             ))}
@@ -86,7 +95,7 @@ export function Header() {
                     }`
                   }
                 >
-                  {item.label}
+                  {navLabel(item.to)}
                 </NavLink>
               </li>
             ))}
