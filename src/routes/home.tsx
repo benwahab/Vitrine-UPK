@@ -223,7 +223,7 @@ export default function HomePage() {
       </Section>
 
       <Section
-        className="border-y border-line bg-ink text-surface"
+        className="border-y border-line bg-[#0b0b0c] text-white"
         ariaLabelledBy="activities-preview"
       >
         <Container>
@@ -233,11 +233,11 @@ export default function HomePage() {
             </p>
             <h2
               id="activities-preview"
-              className="mt-3 text-3xl font-bold tracking-tight text-surface sm:text-4xl"
+              className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl"
             >
               {copy("activitiesTitle", "Concevoir, exploiter, accompagner")}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-surface/70">
+            <p className="mt-5 text-base leading-relaxed text-white/70">
               Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent
               être visibles là où leurs clients cherchent.
             </p>
@@ -251,11 +251,11 @@ export default function HomePage() {
                 <p className="text-xs font-bold tracking-[0.18em] text-brand">
                   DOMAINE 0{index + 1}
                 </p>
-                <h3 className="mt-6 text-lg font-semibold text-surface">{activity.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-surface/70">
+                <h3 className="mt-6 text-lg font-semibold text-white">{activity.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">
                   {activity.description}
                 </p>
-                <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-surface/75">
+                <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-white/75">
                   {activity.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
                       <span className="text-brand" aria-hidden="true">
@@ -333,7 +333,7 @@ export default function HomePage() {
 
       <Section className="border-t border-line bg-muted/40">
         <Container>
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center text-surface sm:px-12 sm:py-16">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b0b0c] px-6 py-14 text-center text-white sm:px-12 sm:py-16">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-10"
@@ -348,7 +348,7 @@ export default function HomePage() {
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold sm:text-4xl">
               {copy("contactTitle", "Un projet, une question, un partenariat ?")}
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-surface/75">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/75">
               {copy(
                 "contactDescription",
                 "Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.",
