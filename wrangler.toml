@@ -1,18 +1,23 @@
-# Configuration Cloudflare Pages du site vitrine.
-# Ce fichier ne concerne QUE le site vitrine : il ne doit jamais être copié
-# dans le dépôt de l'application UPK, ni déployé sur son Worker.
+# Worker Cloudflare indépendant du Worker de l'application UPK.
+# Il sert les pages pré-rendues et exécute uniquement l'API du formulaire.
 
 name = "vitrine-upk"
+main = "src/worker.ts"
 compatibility_date = "2026-12-23"
-pages_build_output_dir = "build/client"
 
-# Binding KV pour la limitation de fréquence du formulaire.
-# L'identifiant du namespace est créé dans Cloudflare puis renseigné ici
-# ou directement dans le tableau de bord (Settings > Bindings).
+[assets]
+directory = "./build/client"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# Namespace à créer dans Cloudflare avant d'activer le formulaire.
+# Sans ce binding, l'API échoue volontairement en 503 (fail closed).
 # [[kv_namespaces]]
 # binding = "RATE_LIMIT"
 # id = "<ID_DU_NAMESPACE_KV>"
 
-# Les secrets (TURNSTILE_SECRET_KEY, EMAIL_API_KEY, RATE_LIMIT_SALT, CONTACT_TO,
-# CONTACT_FROM, EMAIL_PROVIDER) se configurent avec `wrangler pages secret put`
-# ou dans le tableau de bord. Ils ne doivent jamais figurer dans ce fichier.
+# Secrets à configurer dans le Worker (jamais dans le dépôt) :
+# TURNSTILE_SECRET_KEY, EMAIL_API_KEY, RATE_LIMIT_SALT.
+# Variables de configuration :
+# CONTACT_TO, CONTACT_FROM, EMAIL_PROVIDER, ALLOWED_ORIGINS.
