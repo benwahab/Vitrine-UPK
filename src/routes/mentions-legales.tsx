@@ -1,3 +1,4 @@
+import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/mentions-legales";
 import { ContentPending } from "~/components/content-pending";
 import { Container } from "~/components/container";

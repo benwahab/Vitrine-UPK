@@ -1,3 +1,4 @@
+import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/contact";
 import { ContactForm } from "~/components/contact-form";
 import { Card } from "~/components/card";

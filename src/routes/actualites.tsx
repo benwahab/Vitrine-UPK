@@ -1,3 +1,4 @@
+import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/actualites";
 import { ButtonLink } from "~/components/button";
 import { Card } from "~/components/card";

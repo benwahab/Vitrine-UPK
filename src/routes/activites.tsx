@@ -1,3 +1,4 @@
+import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/activites";
 import { Link } from "react-router";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
