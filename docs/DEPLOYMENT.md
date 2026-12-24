@@ -88,11 +88,9 @@ jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré
 | Nom                     | Type              | Rôle                             |
 | ----------------------- | ----------------- | -------------------------------- |
 | TURNSTILE_SECRET_KEY    | secret            | Vérification serveur Turnstile   |
-| EMAIL_API_KEY           | secret            | Clé API Resend ou Brevo          |
 | RATE_LIMIT_SALT         | secret            | Sel du hachage d'IP              |
-| CONTACT_TO              | variable          | Adresse de réception à confirmer |
-| CONTACT_FROM            | variable          | Expéditeur vérifié               |
-| EMAIL_PROVIDER          | variable          | resend ou brevo                  |
+| CONTACT_TO              | variable          | universpk1@gmail.com             |
+| CONTACT_FROM            | variable          | contact@universpk.com            |
 | ALLOWED_ORIGINS         | variable          | https://www.universpk.com        |
 | VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile           |
 
@@ -105,8 +103,11 @@ npx wrangler kv namespace create VITRINE_UPK_RATE_LIMIT
 Renseigner son identifiant dans wrangler.toml sous [[kv_namespaces]] avec le binding
 RATE_LIMIT. Tant que KV ou le sel manque, l'API renvoie 503 et n'envoie aucun message.
 
-Le choix du fournisseur d'e-mail et l'adresse de réception restent à confirmer par le
-propriétaire. Aucun secret ne doit être copié dans le dépôt.
+L'envoi utilise le binding natif Cloudflare Email Service `EMAIL`, déclaré dans
+`wrangler.toml` avec `[[send_email]]`. Aucun fournisseur tiers ni clé API d'e-mail n'est
+utilisé. Le domaine `universpk.com` est déjà activé pour Email Sending et son statut DNS
+est `ready`. Le destinataire et l'expéditeur validés sont configurés dans `[vars]`.
+Aucun secret ne doit être copié dans le dépôt.
 
 ## 7. Domaine personnalisé
 
