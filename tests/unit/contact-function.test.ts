@@ -61,7 +61,7 @@ describe("handleContact", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.to).toBe("destinataire@example.com");
+    expect(sent[0]?.to).toBe("universpk1@gmail.com");
     expect(sent[0]?.replyTo).toBe("aminata.diallo@example.com");
     expect(sent[0]?.subject).toBe("[Site Univers PK] Demande d'information");
     expect(sent[0]?.text).toContain("Aminata Diallo");
