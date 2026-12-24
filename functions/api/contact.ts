@@ -1,5 +1,5 @@
 /**
- * Formulaire de contact — fonction Cloudflare Pages.
+ * Formulaire de contact — logique serveur appelée par le Worker vitrine-upk.
  *
  * Contrat : valider, limiter, transmettre. Aucun stockage, aucune base de données,
  * aucun contenu de message dans les journaux.
