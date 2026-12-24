@@ -19,6 +19,7 @@ interface ContentDatabase {
 }
 
 interface MediaBucket {
+  get(key: string): Promise<{ body: ReadableStream<Uint8Array>; httpMetadata?: { contentType?: string } } | null>;
   put(
     key: string,
     value: ArrayBuffer,
@@ -261,7 +262,9 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
     }
 
     if (method === "GET" && /^\/admin\/api\/(pages|items)\/[a-f0-9-]+$/.test(path)) {
-      const [, kind, id] = path.split("/");
+      const parts = path.split("/");
+      const kind = parts[3];
+      const id = parts[4];
       if (kind === "pages") {
         const page = await env.CONTENT_DB.prepare("SELECT * FROM site_pages WHERE id = ?")
           .bind(id)
@@ -315,7 +318,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
 
     if (method === "POST" && path === "/admin/api/settings") {
       const body = await readJson(request);
-      if (!body || !validSlug(body.key) || body.value === undefined) {
+      if (!body || typeof body.key !== "string" || !/^[a-z0-9_-]{1,80}$/.test(body.key) || body.value === undefined) {
         return json({ error: "Paramètre invalide." }, 400);
       }
       const serialized = JSON.stringify(body.value);
@@ -330,5 +333,28 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
     return json({ error: "Route introuvable." }, 404);
   } catch {
     return json({ error: "Une erreur est survenue. Réessaie dans un instant." }, 500);
+  }
+}
+
+export async function handlePublicMedia(request: Request, env: AdminEnv): Promise<Response> {
+  if (request.method !== "GET") return new Response("Method Not Allowed", { status: 405 });
+  const id = new URL(request.url).pathname.split("/").filter(Boolean)[1];
+  if (!id || !/^[a-f0-9-]{36}$/.test(id)) return new Response("Not Found", { status: 404 });
+  try {
+    const asset = await env.CONTENT_DB.prepare("SELECT object_key, content_type FROM media_assets WHERE id = ?")
+      .bind(id)
+      .first<{ object_key: string; content_type: string }>();
+    if (!asset) return new Response("Not Found", { status: 404 });
+    const object = await env.MEDIA_BUCKET.get(asset.object_key);
+    if (!object) return new Response("Not Found", { status: 404 });
+    return new Response(object.body, {
+      headers: {
+        "Content-Type": object.httpMetadata?.contentType ?? asset.content_type,
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch {
+    return new Response("Service Unavailable", { status: 503 });
   }
 }
