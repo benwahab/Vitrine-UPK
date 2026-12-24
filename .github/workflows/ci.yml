@@ -44,6 +44,18 @@ jobs:
           npx prettier --write docs/AI_HANDOFF.md docs/ARCHITECTURE.md docs/DEPLOYMENT.md docs/SECURITY.md tests/unit/contact-function.test.ts tests/unit/worker.test.ts
           git diff --no-ext-diff -- docs/AI_HANDOFF.md docs/ARCHITECTURE.md docs/DEPLOYMENT.md docs/SECURITY.md tests/unit/contact-function.test.ts tests/unit/worker.test.ts
 
+      - name: Upload Prettier-formatted files
+        uses: actions/upload-artifact@v4
+        with:
+          name: prettier-formatted-sources
+          path: |
+            docs/AI_HANDOFF.md
+            docs/ARCHITECTURE.md
+            docs/DEPLOYMENT.md
+            docs/SECURITY.md
+            tests/unit/contact-function.test.ts
+            tests/unit/worker.test.ts
+
       - name: Format
         run: npm run format:check
 
