@@ -32,8 +32,8 @@ describe("Worker Vitrine-UPK", () => {
       ASSETS: { fetch: vi.fn() },
       TURNSTILE_SECRET_KEY: "secret",
       RATE_LIMIT_SALT: "sel",
-      CONTACT_TO: "contact@example.com",
-      CONTACT_FROM: "no-reply@example.com",
+      CONTACT_TO: "universpk1@gmail.com",
+      CONTACT_FROM: "contact@universpk.com",
       EMAIL: { send: vi.fn() },
     } as never);
 
