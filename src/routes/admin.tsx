@@ -215,6 +215,48 @@ export default function AdminPage() {
     });
   }
 
+  function contentFields(): Array<{ key: string; value: string }> {
+    if (!draft) return [];
+    try {
+      const parsed: unknown = JSON.parse(draft.translations[activeLocale].content || "{}");
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+      return Object.entries(parsed as Record<string, unknown>).map(([key, value]) => ({
+        key,
+        value: typeof value === "string" ? value : JSON.stringify(value, null, 2),
+      }));
+    } catch {
+      return [];
+    }
+  }
+
+  function updateContentFields(fields: Array<{ key: string; value: string }>) {
+    const next: Record<string, unknown> = {};
+    for (const field of fields) {
+      const key = field.key.trim();
+      if (!key) continue;
+      try {
+        next[key] = JSON.parse(field.value);
+      } catch {
+        next[key] = field.value;
+      }
+    }
+    updateTranslation("content", JSON.stringify(next, null, 2));
+  }
+
+  function updateContentField(index: number, patch: Partial<{ key: string; value: string }>) {
+    const fields = contentFields();
+    fields[index] = { ...fields[index], ...patch };
+    updateContentFields(fields);
+  }
+
+  function addContentField() {
+    updateContentFields([...contentFields(), { key: "nouveauChamp", value: "" }]);
+  }
+
+  function removeContentField(index: number) {
+    updateContentFields(contentFields().filter((_, fieldIndex) => fieldIndex !== index));
+  }
+
   async function saveContent(status?: Status) {
     if (!draft) return;
     setSaving(true);
@@ -664,20 +706,29 @@ export default function AdminPage() {
                         />
                       </label>
                     </div>
-                    <label className="block text-sm font-medium text-ink">
-                      Sections et champs complémentaires (JSON)
-                      <textarea
-                        value={draft.translations[activeLocale].content}
-                        onChange={(event) => updateTranslation("content", event.target.value)}
-                        rows={8}
-                        spellCheck={false}
-                        className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-mono text-xs font-normal"
-                      />
-                      <span className="mt-1 block text-xs font-normal text-muted-ink">
-                        Ce champ permet de conserver les blocs structurés. Il sera remplacé par un
-                        éditeur visuel de sections dans la prochaine étape.
-                      </span>
-                    </label>
+                    <section className="space-y-3 rounded-xl border border-line bg-muted/30 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <h4 className="text-sm font-semibold text-ink">Sections et champs complémentaires</h4>
+                          <p className="mt-1 text-xs text-muted-ink">Modifie chaque champ séparément. Les valeurs complexes (listes et objets) restent éditables dans leur propre bloc.</p>
+                        </div>
+                        <button type="button" onClick={addContentField} className="rounded-lg border border-line bg-card px-3 py-2 text-xs font-semibold text-ink hover:bg-muted">Ajouter un champ</button>
+                      </div>
+                      {contentFields().map((field, index) => (
+                        <div key={index} className="grid gap-2 rounded-lg border border-line bg-card p-3 sm:grid-cols-[minmax(120px,0.35fr)_minmax(0,1fr)_auto]">
+                          <label className="text-xs font-semibold text-muted-ink">
+                            Clé du champ
+                            <input value={field.key} onChange={(event) => updateContentField(index, { key: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink" />
+                          </label>
+                          <label className="text-xs font-semibold text-muted-ink">
+                            Valeur (texte ou JSON pour une liste/un objet)
+                            <textarea value={field.value} onChange={(event) => updateContentField(index, { value: event.target.value })} rows={Math.min(6, Math.max(2, field.value.split("\\n").length))} className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink" />
+                          </label>
+                          <button type="button" onClick={() => removeContentField(index)} aria-label={`Supprimer le champ ${field.key}`} className="self-start rounded-lg px-2 py-2 text-xs font-semibold text-danger hover:bg-danger/5">Supprimer</button>
+                        </div>
+                      ))}
+                      {contentFields().length === 0 ? <p className="rounded-lg bg-card p-4 text-sm text-muted-ink">Aucun champ complémentaire. Ajoute un champ pour structurer cette page ou ce contenu.</p> : null}
+                    </section>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                       <label className="text-sm text-muted-ink">
