@@ -42,3 +42,9 @@ export function usePublicContent() {
 export function publicPage(pages: PublicPage[], slug: string) {
   return pages.find((page) => page.slug === slug);
 }
+
+/** Editable page copy with a source-code fallback. */
+export function publicPageText(page: PublicPage | undefined, key: string, fallback: string): string {
+  const value = page?.content[key];
+  return typeof value === "string" && value.trim() ? value : fallback;
+}
