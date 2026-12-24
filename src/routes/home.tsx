@@ -51,7 +51,7 @@ export default function HomePage() {
     let active = true;
     fetch("/api/public/content?locale=fr")
       .then((response) => (response.ok ? response.json() : null))
-       .then((data: { pages?: HomeContent[]; items?: HomeItem[] } | null) => {
+      .then((data: { pages?: HomeContent[]; items?: HomeItem[] } | null) => {
         if (!active || !data) return;
         const page = data.pages?.find((entry) => entry.slug === "home");
         if (page) setHomeContent(page);
@@ -84,8 +84,9 @@ export default function HomePage() {
     }));
   const featuredActivities = activityItems.length ? activityItems : activities;
 
-  const projectItem = homeItems.find((item) => item.type === "project" && item.featured)
-    ?? homeItems.find((item) => item.type === "project");
+  const projectItem =
+    homeItems.find((item) => item.type === "project" && item.featured) ??
+    homeItems.find((item) => item.type === "project");
   const projectDetails = projectItem?.content ?? {};
   const featuredProject = projectItem
     ? {
