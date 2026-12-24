@@ -245,7 +245,11 @@ export default function AdminPage() {
 
   function updateContentField(index: number, patch: Partial<{ key: string; value: string }>) {
     const fields = contentFields();
-    fields[index] = { ...fields[index], ...patch };
+    const current = fields[index] ?? { key: "", value: "" };
+    fields[index] = {
+      key: patch.key ?? current.key,
+      value: patch.value ?? current.value,
+    };
     updateContentFields(fields);
   }
 
