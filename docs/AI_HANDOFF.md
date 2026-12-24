@@ -13,17 +13,17 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 2. Décisions validées
 
-| Décision                                                                        | Statut                           |
-| ------------------------------------------------------------------------------- | -------------------------------- |
-| Stack React + React Router 7 (mode framework, `ssr: false`) + Vite + Tailwind 4 | appliquée                        |
-| Pré-rendu statique de toutes les pages                                          | appliqué                         |
-| Aucun dashboard, aucun espace de connexion, aucune base de données              | appliqué                         |
-| Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                         |
-| Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                         |
-| `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                         |
-| Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV              | appliqué                         |
-| Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir) |
-| Worker vitrine dédié, aucun DNS modifié                                        | code ajouté ; Cloudflare à finaliser |
+| Décision                                                                        | Statut                               |
+| ------------------------------------------------------------------------------- | ------------------------------------ |
+| Stack React + React Router 7 (mode framework, `ssr: false`) + Vite + Tailwind 4 | appliquée                            |
+| Pré-rendu statique de toutes les pages                                          | appliqué                             |
+| Aucun dashboard, aucun espace de connexion, aucune base de données              | appliqué                             |
+| Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                             |
+| Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                             |
+| `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                             |
+| Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV                | appliqué                             |
+| Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir)     |
+| Worker vitrine dédié, aucun DNS modifié                                         | code ajouté ; Cloudflare à finaliser |
 
 ## 3. Travaux terminés
 
@@ -48,8 +48,8 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire                    |
 | 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire                    |
 | 3   | Choisir le fournisseur d'e-mail et créer les secrets Cloudflare                  | propriétaire                    |
-| 4   | Créer le namespace KV dédié et configurer les secrets du Worker                            | propriétaire (accès Cloudflare) |
-| 5   | Associer `www.universpk.com` au Worker vitrine-upk                                     | **autorisation explicite**      |
+| 4   | Créer le namespace KV dédié et configurer les secrets du Worker                  | propriétaire (accès Cloudflare) |
+| 5   | Associer `www.universpk.com` au Worker vitrine-upk                               | **autorisation explicite**      |
 | 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                         |
 | 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                         |
 | 8   | Données structurées `Organization` (après coordonnées)                           | tâche 1                         |
