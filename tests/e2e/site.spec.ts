@@ -95,9 +95,9 @@ test("le thème sombre applique sa palette réelle", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("upk-theme", "dark"));
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  const darkBackground = await page.locator("body").evaluate((element) =>
-    getComputedStyle(element).backgroundColor,
-  );
+  const darkBackground = await page
+    .locator("body")
+    .evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(darkBackground).toBe("rgb(11, 11, 12)");
 
   const results = await new AxeBuilder({ page })
