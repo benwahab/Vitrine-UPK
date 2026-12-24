@@ -7,7 +7,6 @@ import { PageHero } from "~/components/page-hero";
 import { Section } from "~/components/section";
 import { APP_URL, contact } from "~/content/site";
 import { pageSeo } from "~/lib/seo";
-import { publicPageText } from "~/lib/public-content";
 
 const seo = pageSeo({
   title: "Contact",
@@ -41,7 +40,7 @@ export default function ContactPage() {
 
           <div className="space-y-5">
             <Card>
-              <h2 className="text-base font-semibold text-ink">{publicPageText(page, "detailsTitle", "Coordonnées")}</h2>
+              <h2 className="text-base font-semibold text-ink">Coordonnées</h2>
               <dl className="mt-4 space-y-4 text-sm">
                 {contact.email.value ? (
                   <div>
@@ -90,7 +89,7 @@ export default function ContactPage() {
             </Card>
 
             <Card>
-              <h2 className="text-base font-semibold text-ink">{publicPageText(page, "appTitle", "Application UPK")}</h2>
+              <h2 className="text-base font-semibold text-ink">Application UPK</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-ink">
                 L'application se trouve sur son propre domaine. Le site vitrine ne la remplace pas.
               </p>

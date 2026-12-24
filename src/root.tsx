@@ -1,0 +1,76 @@
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+} from "react-router";
+import type { Route } from "./+types/root";
+import { SiteLayout } from "~/layouts/site-layout";
+import appCss from "~/styles/app.css?url";
+
+export const links: Route.LinksFunction = () => [
+  { rel: "stylesheet", href: appCss },
+  { rel: "icon", href: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+  { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+];
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#ffffff" />
+        <script src="/theme-init.js" />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteLayout>
+      <Outlet />
+    </SiteLayout>
+  );
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  let title = "Une erreur est survenue";
+  let message = "Le contenu demandé n'a pas pu être affiché.";
+
+  if (isRouteErrorResponse(error)) {
+    if (error.status === 404) {
+      title = "Page introuvable";
+      message = "La page demandée n'existe pas ou a été déplacée.";
+    } else {
+      title = `Erreur ${error.status}`;
+      message = "La page n'a pas pu être affichée.";
+    }
+  }
+
+  return (
+    <SiteLayout>
+      <div className="mx-auto max-w-2xl px-5 py-24 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">Erreur</p>
+        <h1 className="mt-3 text-3xl font-bold text-ink">{title}</h1>
+        <p className="mt-4 text-muted-ink">{message}</p>
+        <a
+          href="/"
+          className="mt-8 inline-flex rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-brand-ink"
+        >
+          Revenir à l'accueil
+        </a>
+      </div>
+    </SiteLayout>
+  );
+}

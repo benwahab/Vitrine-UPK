@@ -6,7 +6,6 @@ import { Container } from "~/components/container";
 import { PageHero } from "~/components/page-hero";
 import { Section, SectionHeading } from "~/components/section";
 import { pageSeo } from "~/lib/seo";
-import { publicPageText } from "~/lib/public-content";
 
 const seo = pageSeo({
   title: "À propos",
@@ -55,8 +54,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               id="mission"
-              eyebrow={publicPageText(page, "missionEyebrow", "Mission")}
-              title={publicPageText(page, "missionTitle", "Rendre le local facile à trouver")}
+              eyebrow="Mission"
+              title="Rendre le local facile à trouver"
               description="UPK aide à trouver les bonnes adresses et à entrer directement en contact avec les établissements concernés."
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
@@ -76,8 +75,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               id="vision"
-              eyebrow={publicPageText(page, "visionEyebrow", "Vision")}
-              title={publicPageText(page, "visionTitle", "Un point de départ, pas une limite")}
+              eyebrow="Vision"
+              title="Un point de départ, pas une limite"
               description="UPK contribue à la visibilité des entreprises et accompagne la transformation numérique du commerce et des services."
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
@@ -98,8 +97,8 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             id="approche"
-            eyebrow={publicPageText(page, "approachEyebrow", "Notre approche")}
-            title={publicPageText(page, "approachTitle", "Trois principes qui guident le produit")}
+            eyebrow="Notre approche"
+            title="Trois principes qui guident le produit"
             description="Ces engagements sont appliqués dans l'application UPK et se retrouvent dans la façon dont nous présentons l'entreprise."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -116,7 +115,7 @@ export default function AboutPage() {
       <Section>
         <Container className="flex flex-col items-start gap-6 rounded-3xl border border-line bg-card p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-ink">{publicPageText(page, "ctaTitle", "Découvrir la plateforme")}</h2>
+            <h2 className="text-xl font-semibold text-ink">Découvrir la plateforme</h2>
             <p className="mt-2 max-w-xl text-sm text-muted-ink">
               Les modules disponibles sont détaillés dans la page Nos solutions.
             </p>

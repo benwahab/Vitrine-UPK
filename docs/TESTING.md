@@ -1,0 +1,131 @@
+# Tests — site vitrine Univers PK
+
+## 1. Commandes
+
+```bash
+npm run typecheck    # react-router typegen + tsc --noEmit
+npm run lint         # ESLint (TypeScript + règles React)
+npm run format:check # Prettier
+npm test             # Vitest (tests unitaires)
+npm run build        # build de production + postbuild
+npm run e2e          # Playwright (desktop + mobile)
+```
+
+## 2. Résultats mesurés (23 décembre 2026)
+
+| Contrôle               | Résultat                                                                  |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `npm run typecheck`    | OK — aucune erreur TypeScript                                             |
+| `npm run lint`         | OK — 0 erreur                                                             |
+| `npm run format:check` | OK                                                                        |
+| `npm test`             | **30 tests réussis** (3 fichiers)                                         |
+| `npm run build`        | OK — 10 pages pré-rendues, `404.html` et `sitemap.xml` générés            |
+| `npm run e2e`          | **26 tests réussis**, 2 ignorés (tests réservés à un profil) sur Chromium |
+
+Ces valeurs correspondent à des exécutions réelles sur la machine de développement. Elles
+doivent être reconduites après toute modification.
+
+## 3. Tests unitaires (`tests/unit/`)
+
+### `contact-validation.test.ts` (10 tests)
+
+Validation partagée navigateur/serveur :
+
+- message valide et normalisation des espaces ;
+- formulaire vide → erreurs sur les champs obligatoires ;
+- e-mail invalide ;
+- e-mail avec saut de ligne (injection d'en-tête) refusé ;
+- nom sur plusieurs lignes refusé ;
+- message trop court / trop long ;
+- caractères de contrôle refusés ;
+- organisation facultative ;
+- détection du champ piège.
+
+### `contact-function.test.ts` (16 tests)
+
+Fonction `handleContact` (code réel, dépendances réseau injectées) :
+
+- transmission d'un message valide, succès renvoyé seulement après envoi ;
+- origine non autorisée (403) et absence d'origine (403) ;
+- champ piège → 200 sans envoi ;
+- jeton Turnstile manquant (400) ou invalide (403) ;
+- erreurs de validation champ par champ (400) ;
+- limitation de fréquence : 5 envois puis 429 ;
+- échec d'envoi → 502, jamais de faux succès ;
+- configuration d'envoi absente → 503 ;
+- type de contenu non JSON (415), corps trop volumineux (413), méthode non POST (405) ;
+- fournisseur HTTP Resend : URL, `to`, `reply_to`, contenu du message ;
+- refus du fournisseur → 502 ; fournisseur inconnu → 502.
+
+### `seo.test.ts` (4 tests)
+
+- canonique sur `https://www.universpk.com` ;
+- jamais de canonique sur l'apex ;
+- pages en attente en `noindex,nofollow` ;
+- format des titres.
+
+## 4. Tests de bout en bout (`tests/e2e/site.spec.ts`)
+
+Profils : `desktop` (Chrome 1440×900) et `mobile` (Pixel 7).
+
+- accueil : titre principal et appel au contact ;
+- pour chaque page publique : titre `h1` attendu + canonique `www` ;
+- navigation principale (desktop) ;
+- menu mobile : ouverture, visibilité, navigation ;
+- URL inconnue : statut HTTP 404 et page dédiée ;
+- formulaire : erreurs client affichées, `aria-invalid`, message d'e-mail invalide ;
+- accessibilité : axe-core (WCAG 2.0/2.1 A et AA) sur `/` et `/contact`, en thème clair et en
+  thème sombre → **aucune violation**.
+
+## 5. Tests manuels à effectuer avant mise en production
+
+Non automatisables ou dépendants de la production :
+
+- [ ] envoi réel d'un message depuis un ordinateur, réception vérifiée dans la boîte cible ;
+- [ ] envoi réel depuis Android (clavier, autocomplétion, retour d'erreur) ;
+- [ ] envoi réel depuis iPhone ;
+- [ ] test de la limite de fréquence (6 envois successifs → message d'attente) ;
+- [ ] test Turnstile avec un jeton expiré ;
+- [ ] panne du fournisseur d'e-mail (clé invalide) → message d'erreur + repli `mailto` ;
+- [ ] vérification qu'aucun message n'est stocké (aucune table, aucun fichier, journaux sans
+      contenu) ;
+- [ ] lecture au clavier complète (Tab, Entrée, Échap sur le menu mobile) ;
+- [ ] affichage avec zoom 200 % ;
+- [ ] navigation avec JavaScript désactivé : le contenu pré-rendu reste lisible ;
+- [ ] `curl -sI https://www.universpk.com` : en-têtes de sécurité présents ;
+- [ ] console du navigateur : aucune violation CSP ;
+- [ ] Lighthouse sur la version publiée (performance, accessibilité, bonnes pratiques, SEO).
+
+## 6. Résultats Lighthouse
+
+Mesures réelles du 23 décembre 2026, Lighthouse 12, sur le build de production servi en local
+(`npx serve build/client`), Chromium fourni par Playwright.
+
+| Page       | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
+| ---------- | ------- | ----------: | ------------: | ---------------: | --: |
+| `/`        | mobile  |      **94** |       **100** |          **100** | 100 |
+| `/`        | desktop |     **100** |       **100** |          **100** | 100 |
+| `/contact` | mobile  |      **96** |       **100** |          **100** | 100 |
+
+Objectifs du cahier des charges : performance 90+, accessibilité 95+, bonnes pratiques 95+,
+SEO 95+. Ils sont atteints dans ces conditions.
+
+Limites de ces mesures :
+
+- elles portent sur un serveur local, sans le cache CDN de Cloudflare : les règles de
+  `public/_headers` (cache long sur `/assets/*`) ne s'appliquent pas ici, donc la performance
+  réelle en production devrait être au moins égale ;
+- elles ne remplacent pas une mesure sur `https://www.universpk.com` après publication, qui
+  reste à faire (voir `docs/AI_HANDOFF.md`, tâche 7) ;
+- la latence réseau est simulée par Lighthouse, elle n'est pas mesurée depuis le Niger.
+
+## 7. Intégration continue
+
+`.github/workflows/ci.yml` exécute, à chaque push et pull request sur `main` :
+
+1. `npm ci`, `typecheck`, `lint`, `format:check`, `npm test`, `npm run build` ;
+2. vérification de la présence de `sitemap.xml` et `404.html` ;
+3. Playwright (Chromium) avec rapport archivé en cas d'échec.
+
+Aucun déploiement automatique n'est configuré : la publication reste une action manuelle et
+autorisée.
