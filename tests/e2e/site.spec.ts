@@ -11,18 +11,28 @@ const pages = [
   { path: "/contact", heading: /Écrire à Univers PK/ },
 ];
 
-test("l'accueil présente l'entreprise et un appel au contact", async ({ page }) => {
+test(
+  "l'accueil présente l'entreprise et un appel au contact",
+  async ({ page }) => {
+
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Le numérique qui rapproche les opportunités",
   );
-  await expect(page.getByRole("link", { name: "Nous contacter" }).first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Nous contacter" }).first(),
+  ).toBeVisible();
 });
 
 for (const item of pages) {
-  test(`la page ${item.path} affiche son titre et une canonique www`, async ({ page }) => {
+  test(
+    `la page ${item.path} affiche son titre et une canonique www`,
+    async ({ page }) => {
+
     await page.goto(item.path);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(item.heading);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      item.heading,
+    );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://www.universpk.com${item.path === "/" ? "/" : item.path}`,
@@ -30,7 +40,10 @@ for (const item of pages) {
   });
 }
 
-test("la navigation principale mène à chaque page", async ({ page, isMobile }) => {
+test(
+  "la navigation principale mène à chaque page",
+  async ({ page, isMobile }) => {
+
   test.skip(isMobile, "Le menu mobile est testé séparément.");
   await page.goto("/");
   for (const label of [
@@ -48,35 +61,51 @@ test("la navigation principale mène à chaque page", async ({ page, isMobile })
   }
 });
 
-test("le menu mobile s'ouvre et permet de naviguer", async ({ page, isMobile }) => {
+test(
+  "le menu mobile s'ouvre et permet de naviguer",
+  async ({ page, isMobile }) => {
+
   test.skip(!isMobile, "Réservé au profil mobile.");
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Ouvrir le menu" });
   await toggle.click();
-  await expect(page.getByRole("navigation", { name: "Navigation mobile" })).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Navigation mobile" }),
+  ).toBeVisible();
   await page
     .getByRole("navigation", { name: "Navigation mobile" })
     .getByRole("link", { name: "Contact" })
     .click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Écrire à Univers PK");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Écrire à Univers PK",
+  );
 });
 
 test("une adresse inconnue affiche la page 404", async ({ page }) => {
   const response = await page.goto("/page-inexistante");
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Page introuvable");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Page introuvable",
+  );
 });
 
-test("le formulaire signale les champs invalides avant tout envoi", async ({ page }) => {
+test(
+  "le formulaire signale les champs invalides avant tout envoi",
+  async ({ page }) => {
+
   await page.goto("/contact");
   await page.getByRole("button", { name: "Envoyer le message" }).click();
-  await expect(page.getByRole("alert")).toContainText("Le message n'a pas été envoyé");
+  await expect(page.getByRole("alert")).toContainText(
+    "Le message n'a pas été envoyé",
+  );
   await expect(page.locator("#name")).toHaveAttribute("aria-invalid", "true");
 
   await page.locator("#name").fill("Aminata Diallo");
   await page.locator("#email").fill("aminata@exemple");
   await page.locator("#subject").fill("Demande d'information");
-  await page.locator("#message").fill("Bonjour, je souhaite en savoir plus sur la plateforme.");
+  await page
+    .locator("#message")
+    .fill("Bonjour, je souhaite en savoir plus sur la plateforme.");
   await page.getByRole("button", { name: "Envoyer le message" }).click();
   await expect(page.locator("#email-error")).toContainText("n'est pas valide");
 });
