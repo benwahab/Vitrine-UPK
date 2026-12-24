@@ -268,7 +268,13 @@ export async function handleContact(
     return respond(json({ error: "service_unavailable" }, 503));
   }
 
-  const rate = await checkRateLimit(request, env, startedAt);
+  let rate: "ok" | "limited" | "unavailable";
+  try {
+    rate = await checkRateLimit(request, env, startedAt);
+  } catch {
+    // Une panne KV ne doit jamais désactiver silencieusement l'anti-abus.
+    return respond(json({ error: "rate_limit_unavailable" }, 503));
+  }
   if (rate === "unavailable") {
     // Échec fermé : ne jamais accepter un message si la protection anti-abus
     // n'est pas disponible ou si le binding KV / son sel manque.
