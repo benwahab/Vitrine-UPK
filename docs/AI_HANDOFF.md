@@ -22,8 +22,8 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                             |
 | `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                             |
 | Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV                | appliqué                             |
-| Envoi natif Cloudflare Email Service depuis le binding `EMAIL`                 | configuré dans le dépôt               |
-| Expéditeur `contact@universpk.com` et destinataire `universpk1@gmail.com`      | validés et configurés                 |
+| Envoi natif Cloudflare Email Service depuis le binding `EMAIL`                  | configuré dans le dépôt              |
+| Expéditeur `contact@universpk.com` et destinataire `universpk1@gmail.com`       | validés et configurés                |
 | Worker vitrine dédié, aucun DNS modifié                                         | code ajouté ; Cloudflare à finaliser |
 
 ## 3. Travaux terminés
@@ -44,17 +44,17 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 4. Tâches restantes
 
-| #   | Tâche                                                                            | Bloqué par                      |
-| --- | -------------------------------------------------------------------------------- | ------------------------------- |
-| 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire                    |
-| 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire                    |
-| 3   | Configurer les secrets Turnstile et le sel anti-abus du Worker                    | propriétaire                    |
-| 5   | Associer `www.universpk.com` au Worker vitrine-upk                               | **autorisation explicite**      |
-| 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                         |
-| 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                         |
-| 8   | Données structurées `Organization` (après coordonnées)                           | tâche 1                         |
-| 9   | Compléter mentions légales et politique de confidentialité                       | tâches 1 et 2                   |
-| 10  | Publier une première actualité                                                   | propriétaire                    |
+| #   | Tâche                                                                            | Bloqué par                 |
+| --- | -------------------------------------------------------------------------------- | -------------------------- |
+| 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire               |
+| 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire               |
+| 3   | Configurer les secrets Turnstile et le sel anti-abus du Worker                   | propriétaire               |
+| 5   | Associer `www.universpk.com` au Worker vitrine-upk                               | **autorisation explicite** |
+| 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                    |
+| 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                    |
+| 8   | Données structurées `Organization` (après coordonnées)                           | tâche 1                    |
+| 9   | Compléter mentions légales et politique de confidentialité                       | tâches 1 et 2              |
+| 10  | Publier une première actualité                                                   | propriétaire               |
 
 ## 5. Problèmes connus
 
