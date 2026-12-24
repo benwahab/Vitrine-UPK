@@ -162,6 +162,22 @@ describe("handleContact", () => {
     expect(await response.json()).toEqual({ error: "rate_limit_unavailable" });
   });
 
+  it("échoue fermé si le service KV tombe en panne", async () => {
+    const unavailableKv = {
+      get: async () => {
+        throw new Error("KV indisponible");
+      },
+      put: async () => undefined,
+    };
+    const response = await handleContact(
+      makeRequest(VALID),
+      makeEnv({ RATE_LIMIT: unavailableKv }),
+      { verifyTurnstile: verified },
+    );
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "rate_limit_unavailable" });
+  });
+
   it("ne renvoie jamais un succès si l'envoi échoue", async () => {
     const response = await handleContact(makeRequest(VALID), makeEnv(), {
       verifyTurnstile: verified,
