@@ -3,9 +3,10 @@ import { Link, NavLink, useLocation } from "react-router";
 import { Container } from "~/components/container";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { nav, site } from "~/content/site";
+import { useI18n } from "~/lib/i18n";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);\n  const { t } = useI18n();
   const panelId = useId();
   const location = useLocation();
 
@@ -27,7 +28,7 @@ export function Header() {
           <span className="sr-only">{site.name}</span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label={t("navLabel")} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.to}>
@@ -54,7 +55,7 @@ export function Header() {
             className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink lg:hidden"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((value) => !value)}
           >
             <svg
@@ -72,7 +73,7 @@ export function Header() {
       </Container>
 
       <div id={panelId} hidden={!open} className="border-t border-line bg-surface lg:hidden">
-        <nav aria-label="Navigation mobile">
+        <nav aria-label={t("mobileNavLabel")}>
           <ul className="flex flex-col px-5 py-3 sm:px-8">
             {nav.map((item) => (
               <li key={item.to}>
