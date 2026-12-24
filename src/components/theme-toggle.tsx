@@ -16,11 +16,6 @@ export function ThemeToggle() {
   function toggle() {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("upk-theme", next);
-    } catch {
-      /* stockage indisponible : le thème reste valable pour la session */
-    }
     setTheme(next);
   }
 
