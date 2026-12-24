@@ -112,8 +112,13 @@ test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
   const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
   await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
-  await expect(page.getByRole("button", { name: "Activer le thème clair" })).toBeVisible();
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(11, 11, 12)",
+  );
+  await expect(
+    page.getByRole("button", { name: "Activer le thème clair" }),
+  ).toBeVisible();
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
