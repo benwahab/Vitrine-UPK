@@ -24,6 +24,7 @@ declare global {
 }
 
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAG_Ckie_PzKihpQh";
 const emptyForm: ContactInput & { [HONEYPOT_FIELD]: string } = {
   name: "",
   email: "",
@@ -42,7 +43,7 @@ export function ContactForm() {
   const [turnstileReady, setTurnstileReady] = useState(false);
   const turnstileContainer = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+  const siteKey = TURNSTILE_SITE_KEY;
 
   useEffect(() => {
     if (!siteKey || !turnstileContainer.current) return;
