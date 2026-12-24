@@ -35,6 +35,14 @@ jobs:
       - name: Installation reproductible
         run: npm ci
 
+      - name: Formater et capturer la page d’accueil
+        run: |
+          npx prettier --write src/routes/home.tsx
+          echo "FORMATTED_FILE_BEGIN:src/routes/home.tsx"
+          base64 -w0 src/routes/home.tsx
+          echo
+          echo "FORMATTED_FILE_END:src/routes/home.tsx"
+
       - name: Vérification TypeScript
         run: npm run typecheck
 
