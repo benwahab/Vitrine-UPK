@@ -44,11 +44,17 @@ export default function PrivacyPage() {
               sont ni revendues, ni utilisées pour de la prospection, ni exploitées à d'autres fins.
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold text-ink">Aucun stockage sur le site</h2>
+            <h2 className="mt-8 text-lg font-semibold text-ink">Contenus du site et messages</h2>
             <p>
-              Le site ne dispose ni de base de données, ni d'espace d'administration. Votre message
-              est transmis par e-mail à l'adresse de réception d'Univers PK, puis traité depuis la
-              messagerie habituelle de l'entreprise.
+              Les contenus éditoriaux de la vitrine (pages, traductions, activités, solutions,
+              réalisations et actualités) sont conservés dans une base de données dédiée. Les images
+              associées sont stockées dans un espace de fichiers distinct. L'accès à leur gestion
+              est protégé par Cloudflare Access.
+            </p>
+            <p>
+              En revanche, les messages envoyés par le formulaire de contact ne sont pas enregistrés
+              dans cette base : ils sont transmis par e-mail à l'adresse de réception d'Univers PK,
+              puis traités depuis la messagerie habituelle de l'entreprise.
             </p>
 
             <h2 className="mt-8 text-lg font-semibold text-ink">Prestataires</h2>
