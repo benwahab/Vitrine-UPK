@@ -106,7 +106,9 @@ test(
       .locator("#message")
       .fill("Bonjour, je souhaite en savoir plus sur la plateforme.");
     await page.getByRole("button", { name: "Envoyer le message" }).click();
-    await expect(page.locator("#email-error")).toContainText("n'est pas valide");
+    await expect(page.locator("#email-error")).toContainText(
+      "n'est pas valide",
+    );
   },
 );
 
