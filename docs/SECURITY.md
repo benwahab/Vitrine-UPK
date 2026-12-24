@@ -56,10 +56,14 @@ Le serveur revalide systématiquement, même si le navigateur a déjà validé.
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | Champ piège             | `website`, masqué en CSS, non focalisable ; s'il est rempli, la requête renvoie 200 sans envoi |
 | Turnstile               | Vérification serveur via `siteverify`, jeton obligatoire                                       |
-| Limitation de fréquence | KV : 5 envois par heure et par adresse IP **hachée** (SHA-256 + sel)                           |
+| Limitation de fréquence | KV : 5 envois par heure et par adresse IP **hachée** (SHA-256 + sel) ; refus 503 si KV ou le sel est absent/inaccessible |
 | Taille du corps         | 16 Ko maximum                                                                                  |
 | Type de contenu         | `application/json` obligatoire                                                                 |
 | Origine                 | `Origin` ou `Referer` doit figurer dans `ALLOWED_ORIGINS`                                      |
+
+Si le binding KV ou le sel de hachage est absent, le serveur échoue fermé (503) et n'envoie aucun e-mail. Une indisponibilité de KV pendant la lecture ou l'écriture doit également produire une erreur 503, jamais contourner la limite.
+
+La limite basée sur KV reste une protection anti-abus pratique, mais KV est éventuellement cohérent et ne fournit pas une incrémentation atomique : elle ne constitue donc pas un compteur strict face à des requêtes simultanées. Si une garantie stricte devient nécessaire, il faudra discuter d'un stockage atomique (par exemple Durable Objects) avant d'ajouter ce service.
 
 Aucun CAPTCHA visible n'est affiché tant que Turnstile fonctionne en mode invisible.
 
