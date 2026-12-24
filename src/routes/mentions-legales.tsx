@@ -16,12 +16,14 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function LegalNoticePage() {
+  const { pages } = usePublicContent();
+  const page = publicPage(pages, "mentions-legales");
   return (
     <>
       <PageHero
-        eyebrow="Informations légales"
-        title="Mentions légales"
-        description="Les mentions légales identifient l'éditeur du site, son hébergeur et les conditions d'utilisation."
+        eyebrow={page?.eyebrow || "Informations légales"}
+        title={page?.title || "Mentions légales"}
+        description={page?.description || "Les mentions légales identifient l'éditeur du site, son hébergeur et les conditions d'utilisation."}
       />
 
       <Section>

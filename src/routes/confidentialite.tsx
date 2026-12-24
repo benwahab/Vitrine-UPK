@@ -17,12 +17,14 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function PrivacyPage() {
+  const { pages } = usePublicContent();
+  const page = publicPage(pages, "confidentialite");
   return (
     <>
       <PageHero
-        eyebrow="Confidentialité"
-        title="Politique de confidentialité"
-        description="Ce site vitrine collecte le minimum d'informations nécessaires pour répondre aux messages reçus."
+        eyebrow={page?.eyebrow || "Confidentialité"}
+        title={page?.title || "Politique de confidentialité"}
+        description={page?.description || "Ce site vitrine collecte le minimum d'informations nécessaires pour répondre aux messages reçus."}
       />
 
       <Section>

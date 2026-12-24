@@ -18,12 +18,14 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function ContactPage() {
+  const { pages } = usePublicContent();
+  const page = publicPage(pages, "contact");
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Écrire à Univers PK"
-        description="Une question, une suggestion, une correction ou un partenariat ? Le formulaire transmet votre message directement à l'équipe."
+        eyebrow={page?.eyebrow || "Contact"}
+        title={page?.title || "Écrire à Univers PK"}
+        description={page?.description || "Une question, une suggestion, une correction ou un partenariat ? Le formulaire transmet votre message directement à l'équipe."}
       />
 
       <Section>

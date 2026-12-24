@@ -35,12 +35,14 @@ const commitments = [
 ];
 
 export default function AboutPage() {
+  const { pages } = usePublicContent();
+  const page = publicPage(pages, "a-propos");
   return (
     <>
       <PageHero
-        eyebrow="À propos"
-        title="Rapprocher les personnes des services qui les entourent"
-        description="Univers PK conçoit et exploite une plateforme numérique de découverte locale. Notre travail consiste à rendre l'offre de proximité lisible, accessible et à jour."
+        eyebrow={page?.eyebrow || "À propos"}
+        title={page?.title || "Rapprocher les personnes des services qui les entourent"}
+        description={page?.description || "Univers PK conçoit et exploite une plateforme numérique de découverte locale. Notre travail consiste à rendre l'offre de proximité lisible, accessible et à jour."}
       />
 
       <Section ariaLabelledBy="mission">
