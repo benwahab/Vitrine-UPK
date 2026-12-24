@@ -147,6 +147,21 @@ describe("handleContact", () => {
     expect(await limited.json()).toEqual({ error: "rate_limited" });
   });
 
+  it("refuse l'envoi si la limitation de fréquence est indisponible", async () => {
+    const response = await handleContact(
+      makeRequest(VALID),
+      makeEnv({ RATE_LIMIT: undefined }),
+      {
+        verifyTurnstile: verified,
+        sendEmail: async () => {
+          throw new Error("aucun e-mail ne doit être envoyé");
+        },
+      },
+    );
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "rate_limit_unavailable" });
+  });
+
   it("ne renvoie jamais un succès si l'envoi échoue", async () => {
     const response = await handleContact(makeRequest(VALID), makeEnv(), {
       verifyTurnstile: verified,
