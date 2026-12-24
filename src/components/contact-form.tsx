@@ -24,7 +24,7 @@ declare global {
 }
 
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-const TURNSTILE_SITE_KEY = "0x4AAAAAAG_Ckie_PzKihpQh";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGfayMcjfgHyi06o";
 const emptyForm: ContactInput & { [HONEYPOT_FIELD]: string } = {
   name: "",
   email: "",
