@@ -11,10 +11,7 @@ const pages = [
   { path: "/contact", heading: /Écrire à Univers PK/ },
 ];
 
-test(
-  "l'accueil présente l'entreprise et un appel au contact",
-  async ({ page }) => {
-
+test("l'accueil présente l'entreprise et un appel au contact", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Le numérique qui rapproche les opportunités",
@@ -28,22 +25,19 @@ for (const item of pages) {
   test(
     `la page ${item.path} affiche son titre et une canonique www`,
     async ({ page }) => {
-
-    await page.goto(item.path);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      item.heading,
-    );
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      `https://www.universpk.com${item.path === "/" ? "/" : item.path}`,
-    );
-  });
+      await page.goto(item.path);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(
+        item.heading,
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `https://www.universpk.com${item.path === "/" ? "/" : item.path}`,
+      );
+    },
+  );
 }
 
-test(
-  "la navigation principale mène à chaque page",
-  async ({ page, isMobile }) => {
-
+test("la navigation principale mène à chaque page", async ({ page, isMobile }) => {
   test.skip(isMobile, "Le menu mobile est testé séparément.");
   await page.goto("/");
   for (const label of [
@@ -61,10 +55,7 @@ test(
   }
 });
 
-test(
-  "le menu mobile s'ouvre et permet de naviguer",
-  async ({ page, isMobile }) => {
-
+test("le menu mobile s'ouvre et permet de naviguer", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Réservé au profil mobile.");
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Ouvrir le menu" });
@@ -89,10 +80,7 @@ test("une adresse inconnue affiche la page 404", async ({ page }) => {
   );
 });
 
-test(
-  "le formulaire signale les champs invalides avant tout envoi",
-  async ({ page }) => {
-
+test("le formulaire signale les champs invalides avant tout envoi", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Envoyer le message" }).click();
   await expect(page.getByRole("alert")).toContainText(
