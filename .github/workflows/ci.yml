@@ -54,6 +54,14 @@ jobs:
           test -f build/client/404.html
           grep -q "https://www.universpk.com/" build/client/sitemap.xml
 
+      - name: Archive du build pour déploiement direct Cloudflare
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitrine-upk-build
+          path: build/client/
+          if-no-files-found: error
+          retention-days: 3
+
   e2e:
     name: Parcours utilisateurs (Playwright)
     runs-on: ubuntu-latest
