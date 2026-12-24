@@ -42,7 +42,7 @@ jobs:
         run: npm run lint
 
       - name: Diagnostic Prettier output
-        run: npx prettier tests/e2e/site.spec.ts
+        run: npx prettier public/theme-init.js
 
       - name: Format
         run: npm run format:check
