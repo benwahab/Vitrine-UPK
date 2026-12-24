@@ -5,12 +5,12 @@
 
 ## 1. Cibles impératives
 
-| Ressource | Destination |
-| --- | --- |
-| Dépôt | benwahab/Vitrine-UPK |
-| Branche | main uniquement |
-| Worker vitrine | vitrine-upk |
-| Site vitrine | https://www.universpk.com |
+| Ressource             | Destination                        |
+| --------------------- | ---------------------------------- |
+| Dépôt                 | benwahab/Vitrine-UPK               |
+| Branche               | main uniquement                    |
+| Worker vitrine        | vitrine-upk                        |
+| Site vitrine          | https://www.universpk.com          |
 | Application existante | https://universpk.com → Worker upk |
 
 Ne jamais modifier le Worker upk ni l'association de l'apex universpk.com.
@@ -69,13 +69,13 @@ raccordé avant la vérification.
 
 La cible souhaitée est benwahab/Vitrine-UPK, branche main, Worker vitrine-upk.
 
-| Paramètre | Valeur |
-| --- | --- |
-| Repository | benwahab/Vitrine-UPK |
-| Branch | main |
-| Build command | npm ci && npm run build |
-| Deploy command | npx wrangler deploy |
-| Worker | vitrine-upk |
+| Paramètre      | Valeur                  |
+| -------------- | ----------------------- |
+| Repository     | benwahab/Vitrine-UPK    |
+| Branch         | main                    |
+| Build command  | npm ci && npm run build |
+| Deploy command | npx wrangler deploy     |
+| Worker         | vitrine-upk             |
 
 La connexion Workers Builds et le jeton dédié doivent être vérifiés. Ne pas réutiliser le
 jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré.
@@ -84,16 +84,16 @@ jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré
 
 À configurer dans le Worker Cloudflare, jamais dans Git :
 
-| Nom | Type | Rôle |
-| --- | --- | --- |
-| TURNSTILE_SECRET_KEY | secret | Vérification serveur Turnstile |
-| EMAIL_API_KEY | secret | Clé API Resend ou Brevo |
-| RATE_LIMIT_SALT | secret | Sel du hachage d'IP |
-| CONTACT_TO | variable | Adresse de réception à confirmer |
-| CONTACT_FROM | variable | Expéditeur vérifié |
-| EMAIL_PROVIDER | variable | resend ou brevo |
-| ALLOWED_ORIGINS | variable | https://www.universpk.com |
-| VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile |
+| Nom                     | Type              | Rôle                             |
+| ----------------------- | ----------------- | -------------------------------- |
+| TURNSTILE_SECRET_KEY    | secret            | Vérification serveur Turnstile   |
+| EMAIL_API_KEY           | secret            | Clé API Resend ou Brevo          |
+| RATE_LIMIT_SALT         | secret            | Sel du hachage d'IP              |
+| CONTACT_TO              | variable          | Adresse de réception à confirmer |
+| CONTACT_FROM            | variable          | Expéditeur vérifié               |
+| EMAIL_PROVIDER          | variable          | resend ou brevo                  |
+| ALLOWED_ORIGINS         | variable          | https://www.universpk.com        |
+| VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile           |
 
 Créer un namespace KV dédié à la vitrine, sans réutiliser celui d'un autre projet :
 
@@ -134,6 +134,7 @@ sécurité et l'envoi réel d'un e-mail. Effectuer aussi un test mobile Android.
 ## 9. Retour arrière
 
 En cas de problème après le transfert de www :
+
 1. retirer www.universpk.com du Worker vitrine-upk ;
 2. réassocier uniquement www au Worker upk selon l'état consigné avant l'opération ;
 3. vérifier l'application sur www et sur l'apex ;
