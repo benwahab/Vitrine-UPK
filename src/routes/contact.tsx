@@ -26,7 +26,10 @@ export default function ContactPage() {
       <PageHero
         eyebrow={page?.eyebrow || "Contact"}
         title={page?.title || "Écrire à Univers PK"}
-        description={page?.description || "Une question, une suggestion, une correction ou un partenariat ? Le formulaire transmet votre message directement à l'équipe."}
+        description={
+          page?.description ||
+          "Une question, une suggestion, une correction ou un partenariat ? Le formulaire transmet votre message directement à l'équipe."
+        }
       />
 
       <Section>

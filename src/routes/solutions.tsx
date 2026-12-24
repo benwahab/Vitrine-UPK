@@ -27,7 +27,10 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow={page?.eyebrow || "Nos solutions"}
         title={page?.title || "UPK, la plateforme de découverte locale"}
-        description={page?.description || "Une application web installable qui rassemble les commerces, les produits, les professionnels et les services, avec une recherche classée par distance."}
+        description={
+          page?.description ||
+          "Une application web installable qui rassemble les commerces, les produits, les professionnels et les services, avec une recherche classée par distance."
+        }
         actions={
           <>
             <ExternalButton href={APP_URL} variant="primary">
@@ -46,7 +49,15 @@ export default function SolutionsPage() {
             description="Cette liste décrit les fonctions accessibles dans l'application en production. Elle n'annonce aucune fonctionnalité en préparation."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {(items.some((item) => item.type === "solution") ? items.filter((item) => item.type === "solution").map((item) => ({ title: item.title, description: item.description || item.summary })) : solutionModules).map((module) => (
+            {(items.some((item) => item.type === "solution")
+              ? items
+                  .filter((item) => item.type === "solution")
+                  .map((item) => ({
+                    title: item.title,
+                    description: item.description || item.summary,
+                  }))
+              : solutionModules
+            ).map((module) => (
               <Card key={module.title}>
                 <CardTitle>{module.title}</CardTitle>
                 <CardText>{module.description}</CardText>

@@ -25,7 +25,10 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow={page?.eyebrow || "Confidentialité"}
         title={page?.title || "Politique de confidentialité"}
-        description={page?.description || "Ce site vitrine collecte le minimum d'informations nécessaires pour répondre aux messages reçus."}
+        description={
+          page?.description ||
+          "Ce site vitrine collecte le minimum d'informations nécessaires pour répondre aux messages reçus."
+        }
       />
 
       <Section>

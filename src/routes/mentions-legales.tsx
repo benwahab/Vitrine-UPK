@@ -24,7 +24,10 @@ export default function LegalNoticePage() {
       <PageHero
         eyebrow={page?.eyebrow || "Informations légales"}
         title={page?.title || "Mentions légales"}
-        description={page?.description || "Les mentions légales identifient l'éditeur du site, son hébergeur et les conditions d'utilisation."}
+        description={
+          page?.description ||
+          "Les mentions légales identifient l'éditeur du site, son hébergeur et les conditions d'utilisation."
+        }
       />
 
       <Section>

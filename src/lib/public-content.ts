@@ -33,7 +33,9 @@ export function usePublicContent() {
         setItems(data.items ?? []);
       })
       .catch(() => undefined);
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
   return { pages, items };
 }

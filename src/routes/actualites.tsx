@@ -25,12 +25,18 @@ export default function NewsPage() {
       <PageHero
         eyebrow={page?.eyebrow || "Actualités"}
         title={page?.title || "Les nouvelles d'Univers PK"}
-        description={page?.description || "Cette page accueille les informations importantes de l'entreprise : évolutions de la plateforme, ouvertures et annonces officielles."}
+        description={
+          page?.description ||
+          "Cette page accueille les informations importantes de l'entreprise : évolutions de la plateforme, ouvertures et annonces officielles."
+        }
       />
 
       <Section>
         <Container>
-          {(items.some((item) => item.type === "news") ? items.filter((item) => item.type === "news") : news).length === 0 ? (
+          {(items.some((item) => item.type === "news")
+            ? items.filter((item) => item.type === "news")
+            : news
+          ).length === 0 ? (
             <Card className="mx-auto max-w-2xl text-center">
               <h2 className="text-lg font-semibold text-ink">
                 Aucune actualité publiée pour le moment
@@ -48,7 +54,17 @@ export default function NewsPage() {
             </Card>
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
-              {(items.some((item) => item.type === "news") ? items.filter((item) => item.type === "news").map((item) => ({ slug: item.slug, title: item.title, date: typeof item.content.date === "string" ? item.content.date : "", summary: item.summary || item.description })) : news).map((item) => (
+              {(items.some((item) => item.type === "news")
+                ? items
+                    .filter((item) => item.type === "news")
+                    .map((item) => ({
+                      slug: item.slug,
+                      title: item.title,
+                      date: typeof item.content.date === "string" ? item.content.date : "",
+                      summary: item.summary || item.description,
+                    }))
+                : news
+              ).map((item) => (
                 <li key={item.slug}>
                   <Card>
                     <time className="text-xs text-muted-ink" dateTime={item.date}>
