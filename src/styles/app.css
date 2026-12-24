@@ -1,8 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-/* Seul le sous-ensemble latin est servi : le site est en français.
-   Les fichiers cyrillique, grec et vietnamien d'Inter sont écartés pour alléger le chargement. */
+/* Inter couvre le latin ; les systèmes arabophones fournissent un glyphe de repli lisible. */
 @font-face {
   font-family: "Inter Variable";
   font-style: normal;
@@ -32,7 +31,7 @@
   --color-danger: var(--upk-danger);
   --color-success: var(--upk-success);
 
-  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", Inter, Tahoma, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-soft: var(--upk-shadow-md);
   --shadow-subtle: var(--upk-shadow-sm);
@@ -78,6 +77,14 @@
   p {
     text-wrap: pretty;
   }
+}
+
+[dir="rtl"] {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] body {
+  text-align: start;
 }
 
 @layer components {
