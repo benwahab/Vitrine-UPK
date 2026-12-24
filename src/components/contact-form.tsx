@@ -41,6 +41,7 @@ export function ContactForm() {
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
   const turnstileContainer = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const siteKey = TURNSTILE_SITE_KEY;
@@ -56,9 +57,15 @@ export function ContactForm() {
         sitekey: siteKey,
         theme: "auto",
         language: "fr",
-        callback: (token: string) => setTurnstileToken(token),
+        callback: (token: string) => {
+          setTurnstileToken(token);
+          setTurnstileFailed(false);
+        },
         "expired-callback": () => setTurnstileToken(null),
-        "error-callback": () => setTurnstileToken(null),
+        "error-callback": () => {
+          setTurnstileToken(null);
+          setTurnstileFailed(true);
+        },
       });
       setTurnstileReady(true);
     }
@@ -70,8 +77,16 @@ export function ContactForm() {
       const script = existing ?? document.createElement("script");
       script.src = TURNSTILE_SRC;
       script.async = true;
-      script.addEventListener("load", render);
+      script.addEventListener("load", render, { once: true });
+      script.addEventListener(
+        "error",
+        () => {
+          if (!cancelled) setTurnstileFailed(true);
+        },
+        { once: true },
+      );
       if (!existing) document.head.appendChild(script);
+      else if (existing.dataset.loaded === "true") render();
     }
 
     return () => {
@@ -311,6 +326,16 @@ export function ContactForm() {
       </div>
 
       {siteKey ? <div ref={turnstileContainer} /> : null}
+      {turnstileFailed ? (
+        <p role="alert" className="text-sm text-danger">
+          La vérification anti-robot n'a pas pu se charger. Vérifiez votre connexion et actualisez
+          la page. Pour nous joindre entre-temps, écrivez directement à{" "}
+          <a className="font-semibold underline" href={`mailto:${contact.email.value}`}>
+            {contact.email.value}
+          </a>
+          .
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap items-center gap-4">
         <Button
