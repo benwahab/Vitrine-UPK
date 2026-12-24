@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocation } from "react-router";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { I18nProvider, useI18n } from "~/lib/i18n";
@@ -17,16 +18,25 @@ function SkipLink() {
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
   return (
     <I18nProvider>
-      <div className="flex min-h-dvh flex-col">
-        <SkipLink />
-        <Header />
-        <main id="contenu" className="flex-1">
+      {isAdmin ? (
+        <main id="contenu" className="min-h-dvh">
           {children}
         </main>
-        <Footer />
-      </div>
+      ) : (
+        <div className="flex min-h-dvh flex-col">
+          <SkipLink />
+          <Header />
+          <main id="contenu" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
+      )}
     </I18nProvider>
   );
 }
