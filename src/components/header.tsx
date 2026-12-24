@@ -6,7 +6,8 @@ import { nav, site } from "~/content/site";
 import { useI18n } from "~/lib/i18n";
 
 export function Header() {
-  const [open, setOpen] = useState(false);\n  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const { t } = useI18n();
   const panelId = useId();
   const location = useLocation();
   const navLabel = (to: string) => ({
