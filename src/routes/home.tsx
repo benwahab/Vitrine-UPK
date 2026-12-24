@@ -33,17 +33,29 @@ type HomeContent = {
   slug?: string;
 };
 
+type HomeItem = {
+  type: string;
+  slug: string;
+  title: string;
+  summary: string;
+  description: string;
+  content?: Record<string, unknown>;
+  featured?: boolean;
+};
+
 export default function HomePage() {
   const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
+  const [homeItems, setHomeItems] = useState<HomeItem[]>([]);
 
   useEffect(() => {
     let active = true;
     fetch("/api/public/content?locale=fr")
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { pages?: HomeContent[] } | null) => {
-        if (!active || !data?.pages) return;
-        const page = data.pages.find((entry) => entry.slug === "home");
+       .then((data: { pages?: HomeContent[]; items?: HomeItem[] } | null) => {
+        if (!active || !data) return;
+        const page = data.pages?.find((entry) => entry.slug === "home");
         if (page) setHomeContent(page);
+        if (data.items) setHomeItems(data.items);
       })
       .catch(() => undefined);
     return () => {
@@ -55,8 +67,35 @@ export default function HomePage() {
     const value = homeContent?.content?.[key];
     return typeof value === "string" ? value : fallback;
   };
-  const featuredProject = projects[0];
-  const featuredModules = solutionModules.slice(0, 3);
+  const solutionItems = homeItems
+    .filter((item) => item.type === "solution")
+    .slice(0, 3)
+    .map((item) => ({ title: item.title, description: item.description || item.summary }));
+  const featuredModules = solutionItems.length ? solutionItems : solutionModules.slice(0, 3);
+
+  const activityItems = homeItems
+    .filter((item) => item.type === "activity")
+    .map((item) => ({
+      title: item.title,
+      description: item.description || item.summary,
+      highlights: Array.isArray(item.content?.highlights)
+        ? item.content.highlights.filter((value): value is string => typeof value === "string")
+        : [],
+    }));
+  const featuredActivities = activityItems.length ? activityItems : activities;
+
+  const projectItem = homeItems.find((item) => item.type === "project" && item.featured)
+    ?? homeItems.find((item) => item.type === "project");
+  const projectDetails = projectItem?.content ?? {};
+  const featuredProject = projectItem
+    ? {
+        name: projectItem.title,
+        summary: projectItem.summary || projectItem.description,
+        goal: typeof projectDetails.goal === "string" ? projectDetails.goal : "",
+        problem: typeof projectDetails.problem === "string" ? projectDetails.problem : "",
+        status: "en-production" as const,
+      }
+    : projects[0];
 
   return (
     <>
@@ -203,7 +242,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {activities.map((activity, index) => (
+            {featuredActivities.map((activity, index) => (
               <article
                 key={activity.title}
                 className="rounded-2xl border border-white/15 bg-white/[0.04] p-6 transition-colors hover:border-brand/60 hover:bg-white/[0.07]"
