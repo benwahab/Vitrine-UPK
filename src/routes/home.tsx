@@ -138,9 +138,9 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <SectionHeading
               id="solutions-preview"
-              eyebrow="{copy("solutionsEyebrow", "Nos solutions")}"
-              title="{copy("solutionsTitle", "Tout un territoire à portée de recherche")}"
-              description="{copy("solutionsDescription", "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.")}"
+              eyebrow={copy("solutionsEyebrow", "Nos solutions")}
+              title={copy("solutionsTitle", "Tout un territoire à portée de recherche")}
+              description={copy("solutionsDescription", "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.")}
             />
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
