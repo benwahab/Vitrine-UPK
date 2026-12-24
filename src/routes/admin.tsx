@@ -20,7 +20,14 @@ type ItemSummary = PageSummary & {
 type AdminData = {
   pages: PageSummary[];
   items: ItemSummary[];
-  media: Array<{ id: string; filename: string; contentType: string; sizeBytes: number; altText: string; createdAt: string }>;
+  media: Array<{
+    id: string;
+    filename: string;
+    contentType: string;
+    sizeBytes: number;
+    altText: string;
+    createdAt: string;
+  }>;
 };
 type Translation = {
   locale: Locale;
@@ -141,7 +148,14 @@ export default function AdminPage() {
     try {
       const result = await api<{
         page?: { id: string; slug: string; status: Status; sort_order: number };
-        item?: { id: string; slug: string; status: Status; sort_order: number; type: ItemType; featured: number };
+        item?: {
+          id: string;
+          slug: string;
+          status: Status;
+          sort_order: number;
+          type: ItemType;
+          featured: number;
+        };
         translations: Array<{
           locale: Locale;
           title: string;
@@ -170,9 +184,10 @@ export default function AdminPage() {
           description: translation.description ?? "",
           seoTitle: translation.seoTitle ?? "",
           seoDescription: translation.seoDescription ?? "",
-          content: typeof translation.content === "string"
-            ? JSON.stringify(JSON.parse(translation.content), null, 2)
-            : "{}",
+          content:
+            typeof translation.content === "string"
+              ? JSON.stringify(JSON.parse(translation.content), null, 2)
+              : "{}",
         };
       }
       setDraft(next);
@@ -184,7 +199,7 @@ export default function AdminPage() {
   }, []);
 
   function updateDraft<K extends keyof Draft>(key: K, value: Draft[K]) {
-    setDraft((current) => current ? { ...current, [key]: value } : current);
+    setDraft((current) => (current ? { ...current, [key]: value } : current));
   }
 
   function updateTranslation<K extends keyof Translation>(key: K, value: Translation[K]) {
@@ -237,14 +252,18 @@ export default function AdminPage() {
           body: JSON.stringify(payload),
         },
       );
-      setNotice(status === "published" || (!status && draft.status === "published")
-        ? "Contenu marqué comme publié."
-        : "Modifications enregistrées.");
+      setNotice(
+        status === "published" || (!status && draft.status === "published")
+          ? "Contenu marqué comme publié."
+          : "Modifications enregistrées.",
+      );
       setDraft(null);
       setSelectedId(null);
       await refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Impossible d'enregistrer les modifications.");
+      setError(
+        cause instanceof Error ? cause.message : "Impossible d'enregistrer les modifications.",
+      );
     } finally {
       setSaving(false);
     }
@@ -311,11 +330,17 @@ export default function AdminPage() {
       <div className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">Univers PK</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
+              Univers PK
+            </p>
             <h1 className="mt-1 text-2xl font-bold text-ink">Administration de la vitrine</h1>
             <p className="mt-1 text-sm text-muted-ink">Gestion des pages, contenus et médias</p>
           </div>
-          <button type="button" onClick={() => void refresh()} className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-muted">
+          <button
+            type="button"
+            onClick={() => void refresh()}
+            className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-muted"
+          >
             Actualiser
           </button>
         </div>
@@ -323,7 +348,9 @@ export default function AdminPage() {
 
       <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-7 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-line bg-card p-3">
-          <p className="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">Contenus</p>
+          <p className="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
+            Contenus
+          </p>
           <nav className="space-y-1">
             {tabButton("pages", "Pages du site")}
             {tabButton("activity", "Activités")}
@@ -333,20 +360,37 @@ export default function AdminPage() {
             {tabButton("media", "Médiathèque")}
           </nav>
           <div className="mt-5 rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-ink">
-            Les changements sont enregistrés en brouillon ou publiés depuis chaque fiche. Les contenus non traduits restent incomplets dans leur langue.
+            Les changements sont enregistrés en brouillon ou publiés depuis chaque fiche. Les
+            contenus non traduits restent incomplets dans leur langue.
           </div>
         </aside>
 
         <section className="min-w-0">
-          {error ? <div role="alert" className="mb-4 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">{error}</div> : null}
-          {notice ? <div role="status" className="mb-4 rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink">{notice}</div> : null}
+          {error ? (
+            <div
+              role="alert"
+              className="mb-4 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger"
+            >
+              {error}
+            </div>
+          ) : null}
+          {notice ? (
+            <div
+              role="status"
+              className="mb-4 rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink"
+            >
+              {notice}
+            </div>
+          ) : null}
 
           {activeTab === "media" ? (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-semibold text-ink">Médiathèque</h2>
-                  <p className="mt-1 text-sm text-muted-ink">Images hébergées dans le stockage privé de la vitrine.</p>
+                  <p className="mt-1 text-sm text-muted-ink">
+                    Images hébergées dans le stockage privé de la vitrine.
+                  </p>
                 </div>
               </div>
               <form onSubmit={uploadImage} className="rounded-2xl border border-line bg-card p-5">
@@ -354,27 +398,56 @@ export default function AdminPage() {
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <label className="text-sm font-medium text-ink">
                     Fichier (JPG, PNG, WebP ou AVIF, 8 Mo max)
-                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)} className="mt-2 block w-full text-sm text-muted-ink" />
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      onChange={(event) => setImageFile(event.currentTarget.files?.[0] ?? null)}
+                      className="mt-2 block w-full text-sm text-muted-ink"
+                    />
                   </label>
                   <label className="text-sm font-medium text-ink">
                     Texte alternatif
-                    <input value={imageAlt} onChange={(event) => setImageAlt(event.currentTarget.value)} maxLength={500} required className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" placeholder="Décris brièvement l’image" />
+                    <input
+                      value={imageAlt}
+                      onChange={(event) => setImageAlt(event.currentTarget.value)}
+                      maxLength={500}
+                      required
+                      className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                      placeholder="Décris brièvement l’image"
+                    />
                   </label>
                 </div>
-                <button disabled={saving || !imageFile} className="mt-4 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50">
+                <button
+                  disabled={saving || !imageFile}
+                  className="mt-4 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50"
+                >
                   {saving ? "Envoi…" : "Ajouter à la médiathèque"}
                 </button>
               </form>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {data.media.map((media) => (
                   <article key={media.id} className="rounded-xl border border-line bg-card p-3">
-                    <img src={`/media/${media.id}`} alt={media.altText} className="aspect-video w-full rounded-lg object-cover" />
+                    <img
+                      src={`/media/${media.id}`}
+                      alt={media.altText}
+                      className="aspect-video w-full rounded-lg object-cover"
+                    />
                     <p className="mt-3 truncate text-sm font-semibold text-ink">{media.filename}</p>
-                    <p className="mt-1 text-xs text-muted-ink">{Math.ceil(media.sizeBytes / 1024)} Ko · {media.contentType}</p>
-                    <button type="button" onClick={() => void navigator.clipboard.writeText(`/media/${media.id}`)} className="mt-2 text-xs font-semibold text-brand-text hover:underline">Copier l’adresse du média</button>
+                    <p className="mt-1 text-xs text-muted-ink">
+                      {Math.ceil(media.sizeBytes / 1024)} Ko · {media.contentType}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void navigator.clipboard.writeText(`/media/${media.id}`)}
+                      className="mt-2 text-xs font-semibold text-brand-text hover:underline"
+                    >
+                      Copier l’adresse du média
+                    </button>
                   </article>
                 ))}
-                {data.media.length === 0 ? <p className="text-sm text-muted-ink">Aucune image enregistrée pour le moment.</p> : null}
+                {data.media.length === 0 ? (
+                  <p className="text-sm text-muted-ink">Aucune image enregistrée pour le moment.</p>
+                ) : null}
               </div>
             </div>
           ) : (
@@ -382,22 +455,49 @@ export default function AdminPage() {
               <div className="rounded-2xl border border-line bg-card p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-semibold text-ink">{activeTab === "pages" ? "Pages du site" : typeNames[activeTab]}</h2>
+                    <h2 className="font-semibold text-ink">
+                      {activeTab === "pages" ? "Pages du site" : typeNames[activeTab]}
+                    </h2>
                     <p className="mt-1 text-xs text-muted-ink">{entries.length} élément(s)</p>
                   </div>
-                  <button type="button" onClick={startNew} className="rounded-lg bg-action px-3 py-2 text-xs font-semibold text-action-ink">Nouveau</button>
+                  <button
+                    type="button"
+                    onClick={startNew}
+                    className="rounded-lg bg-action px-3 py-2 text-xs font-semibold text-action-ink"
+                  >
+                    Nouveau
+                  </button>
                 </div>
                 <div className="mt-4 space-y-2">
                   {entries.map((entry) => (
-                    <button key={entry.id} type="button" onClick={() => void openEntry(activeTab === "pages" ? "page" : "item", entry.id)} className={`w-full rounded-xl border p-3 text-left transition-colors ${selectedId === entry.id ? "border-brand bg-brand/5" : "border-line hover:bg-muted"}`}>
-                      <span className="block truncate text-sm font-semibold text-ink">{entry.slug}</span>
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() =>
+                        void openEntry(activeTab === "pages" ? "page" : "item", entry.id)
+                      }
+                      className={`w-full rounded-xl border p-3 text-left transition-colors ${selectedId === entry.id ? "border-brand bg-brand/5" : "border-line hover:bg-muted"}`}
+                    >
+                      <span className="block truncate text-sm font-semibold text-ink">
+                        {entry.slug}
+                      </span>
                       <span className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-ink">
                         <span>{entry.translationCount}/3 langues</span>
-                        <span>{entry.status === "published" ? "Publié" : entry.status === "archived" ? "Archivé" : "Brouillon"}</span>
+                        <span>
+                          {entry.status === "published"
+                            ? "Publié"
+                            : entry.status === "archived"
+                              ? "Archivé"
+                              : "Brouillon"}
+                        </span>
                       </span>
                     </button>
                   ))}
-                  {!loading && entries.length === 0 ? <p className="rounded-xl bg-muted p-4 text-sm text-muted-ink">Aucun contenu dans cette rubrique.</p> : null}
+                  {!loading && entries.length === 0 ? (
+                    <p className="rounded-xl bg-muted p-4 text-sm text-muted-ink">
+                      Aucun contenu dans cette rubrique.
+                    </p>
+                  ) : null}
                   {loading ? <p className="p-4 text-sm text-muted-ink">Chargement…</p> : null}
                 </div>
               </div>
@@ -406,23 +506,43 @@ export default function AdminPage() {
                 {!draft ? (
                   <div className="flex min-h-64 flex-col items-center justify-center text-center">
                     <h3 className="font-semibold text-ink">Choisis un contenu à modifier</h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-ink">Sélectionne un élément dans la liste ou crée une nouvelle fiche.</p>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-ink">
+                      Sélectionne un élément dans la liste ou crée une nouvelle fiche.
+                    </p>
                   </div>
                 ) : (
                   <form onSubmit={(event) => void save(event)} className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <h3 className="text-lg font-semibold text-ink">{draft.id ? "Modifier le contenu" : "Créer un contenu"}</h3>
-                        <p className="mt-1 text-xs text-muted-ink">{draft.kind === "page" ? "Page éditoriale" : typeNames[draft.type]}</p>
+                        <h3 className="text-lg font-semibold text-ink">
+                          {draft.id ? "Modifier le contenu" : "Créer un contenu"}
+                        </h3>
+                        <p className="mt-1 text-xs text-muted-ink">
+                          {draft.kind === "page" ? "Page éditoriale" : typeNames[draft.type]}
+                        </p>
                       </div>
-                      <button type="button" onClick={() => setDraft(null)} className="text-sm text-muted-ink hover:text-ink">Fermer</button>
+                      <button
+                        type="button"
+                        onClick={() => setDraft(null)}
+                        className="text-sm text-muted-ink hover:text-ink"
+                      >
+                        Fermer
+                      </button>
                     </div>
 
                     {draft.kind === "item" ? (
                       <label className="block text-sm font-medium text-ink">
                         Catégorie
-                        <select value={draft.type} onChange={(event) => updateDraft("type", event.target.value as ItemType)} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5">
-                          {Object.entries(typeNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                        <select
+                          value={draft.type}
+                          onChange={(event) => updateDraft("type", event.target.value as ItemType)}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5"
+                        >
+                          {Object.entries(typeNames).map(([value, label]) => (
+                            <option key={value} value={value}>
+                              {label}
+                            </option>
+                          ))}
                         </select>
                       </label>
                     ) : null}
@@ -430,24 +550,50 @@ export default function AdminPage() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="block text-sm font-medium text-ink">
                         Identifiant URL (slug)
-                        <input value={draft.slug} onChange={(event) => updateDraft("slug", event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" placeholder="exemple-de-page" />
+                        <input
+                          value={draft.slug}
+                          onChange={(event) =>
+                            updateDraft(
+                              "slug",
+                              event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+                            )
+                          }
+                          required
+                          pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                          placeholder="exemple-de-page"
+                        />
                       </label>
                       <label className="block text-sm font-medium text-ink">
                         Ordre d’affichage
-                        <input type="number" value={draft.sortOrder} onChange={(event) => updateDraft("sortOrder", Number(event.target.value))} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <input
+                          type="number"
+                          value={draft.sortOrder}
+                          onChange={(event) => updateDraft("sortOrder", Number(event.target.value))}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                     </div>
 
                     {draft.kind === "item" ? (
                       <label className="flex items-center gap-2 text-sm text-ink">
-                        <input type="checkbox" checked={draft.featured} onChange={(event) => updateDraft("featured", event.target.checked)} />
+                        <input
+                          type="checkbox"
+                          checked={draft.featured}
+                          onChange={(event) => updateDraft("featured", event.target.checked)}
+                        />
                         Mettre en avant
                       </label>
                     ) : null}
 
                     <div className="flex flex-wrap gap-2 border-b border-line pb-3">
                       {locales.map((locale) => (
-                        <button key={locale} type="button" onClick={() => setActiveLocale(locale)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${activeLocale === locale ? "bg-brand/10 text-brand-text" : "text-muted-ink hover:bg-muted"}`}>
+                        <button
+                          key={locale}
+                          type="button"
+                          onClick={() => setActiveLocale(locale)}
+                          className={`rounded-lg px-3 py-2 text-sm font-semibold ${activeLocale === locale ? "bg-brand/10 text-brand-text" : "text-muted-ink hover:bg-muted"}`}
+                        >
                           {localeNames[locale]}
                         </button>
                       ))}
@@ -456,51 +602,112 @@ export default function AdminPage() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="block text-sm font-medium text-ink">
                         Titre
-                        <input value={draft.translations[activeLocale].title} onChange={(event) => updateTranslation("title", event.target.value)} required={activeLocale === "fr"} maxLength={300} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <input
+                          value={draft.translations[activeLocale].title}
+                          onChange={(event) => updateTranslation("title", event.target.value)}
+                          required={activeLocale === "fr"}
+                          maxLength={300}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                       <label className="block text-sm font-medium text-ink">
                         Surtitre
-                        <input value={draft.translations[activeLocale].eyebrow} onChange={(event) => updateTranslation("eyebrow", event.target.value)} maxLength={200} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <input
+                          value={draft.translations[activeLocale].eyebrow}
+                          onChange={(event) => updateTranslation("eyebrow", event.target.value)}
+                          maxLength={200}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                     </div>
                     {draft.kind === "item" ? (
                       <label className="block text-sm font-medium text-ink">
                         Résumé
-                        <textarea value={draft.translations[activeLocale].summary} onChange={(event) => updateTranslation("summary", event.target.value)} rows={2} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <textarea
+                          value={draft.translations[activeLocale].summary}
+                          onChange={(event) => updateTranslation("summary", event.target.value)}
+                          rows={2}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                     ) : null}
                     <label className="block text-sm font-medium text-ink">
                       Description
-                      <textarea value={draft.translations[activeLocale].description} onChange={(event) => updateTranslation("description", event.target.value)} rows={4} required={activeLocale === "fr"} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                      <textarea
+                        value={draft.translations[activeLocale].description}
+                        onChange={(event) => updateTranslation("description", event.target.value)}
+                        rows={4}
+                        required={activeLocale === "fr"}
+                        className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                      />
                     </label>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="block text-sm font-medium text-ink">
                         Titre SEO
-                        <input value={draft.translations[activeLocale].seoTitle} onChange={(event) => updateTranslation("seoTitle", event.target.value)} maxLength={300} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <input
+                          value={draft.translations[activeLocale].seoTitle}
+                          onChange={(event) => updateTranslation("seoTitle", event.target.value)}
+                          maxLength={300}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                       <label className="block text-sm font-medium text-ink">
                         Description SEO
-                        <textarea value={draft.translations[activeLocale].seoDescription} onChange={(event) => updateTranslation("seoDescription", event.target.value)} rows={2} maxLength={500} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal" />
+                        <textarea
+                          value={draft.translations[activeLocale].seoDescription}
+                          onChange={(event) =>
+                            updateTranslation("seoDescription", event.target.value)
+                          }
+                          rows={2}
+                          maxLength={500}
+                          className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-normal"
+                        />
                       </label>
                     </div>
                     <label className="block text-sm font-medium text-ink">
                       Sections et champs complémentaires (JSON)
-                      <textarea value={draft.translations[activeLocale].content} onChange={(event) => updateTranslation("content", event.target.value)} rows={8} spellCheck={false} className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-mono text-xs font-normal" />
-                      <span className="mt-1 block text-xs font-normal text-muted-ink">Ce champ permet de conserver les blocs structurés. Il sera remplacé par un éditeur visuel de sections dans la prochaine étape.</span>
+                      <textarea
+                        value={draft.translations[activeLocale].content}
+                        onChange={(event) => updateTranslation("content", event.target.value)}
+                        rows={8}
+                        spellCheck={false}
+                        className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-mono text-xs font-normal"
+                      />
+                      <span className="mt-1 block text-xs font-normal text-muted-ink">
+                        Ce champ permet de conserver les blocs structurés. Il sera remplacé par un
+                        éditeur visuel de sections dans la prochaine étape.
+                      </span>
                     </label>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                       <label className="text-sm text-muted-ink">
                         Statut
-                        <select value={draft.status} onChange={(event) => updateDraft("status", event.target.value as Status)} className="ml-2 rounded-lg border border-line bg-surface px-2 py-1.5 text-ink">
+                        <select
+                          value={draft.status}
+                          onChange={(event) => updateDraft("status", event.target.value as Status)}
+                          className="ml-2 rounded-lg border border-line bg-surface px-2 py-1.5 text-ink"
+                        >
                           <option value="draft">Brouillon</option>
                           <option value="published">Publié</option>
                           <option value="archived">Archivé</option>
                         </select>
                       </label>
                       <div className="flex gap-2">
-                        <button type="button" disabled={saving} onClick={() => void saveContent("draft")} className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-50">Enregistrer en brouillon</button>
-                        <button type="submit" disabled={saving} className="rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50">{saving ? "Enregistrement…" : "Enregistrer"}</button>
+                        <button
+                          type="button"
+                          disabled={saving}
+                          onClick={() => void saveContent("draft")}
+                          className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-50"
+                        >
+                          Enregistrer en brouillon
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={saving}
+                          className="rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50"
+                        >
+                          {saving ? "Enregistrement…" : "Enregistrer"}
+                        </button>
                       </div>
                     </div>
                   </form>

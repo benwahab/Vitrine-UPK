@@ -4,12 +4,7 @@ import { Badge, Card, CardText, CardTitle } from "~/components/card";
 import { ButtonLink, ExternalButton } from "~/components/button";
 import { Container } from "~/components/container";
 import { Section, SectionHeading } from "~/components/section";
-import {
-  activities,
-  projectStatusLabels,
-  projects,
-  solutionModules,
-} from "~/content/content";
+import { activities, projectStatusLabels, projects, solutionModules } from "~/content/content";
 import { APP_URL, site } from "~/content/site";
 import { buildSeo, seoLinkDescriptors, seoMetaDescriptors } from "~/lib/seo";
 
@@ -28,8 +23,6 @@ export function links(): ReturnType<Route.LinksFunction> {
     buildSeo({ title: site.name, description: site.description, path: "/" }),
   );
 }
-
-
 
 export default function HomePage() {
   const featuredProject = projects[0];
@@ -99,9 +92,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-ink">Univers PK</p>
-                  <p className="mt-1 text-sm text-muted-ink">
-                    Découvrez la plateforme UPK
-                  </p>
+                  <p className="mt-1 text-sm text-muted-ink">Découvrez la plateforme UPK</p>
                 </div>
               </div>
               <ExternalButton href={APP_URL} className="w-full sm:w-auto">
@@ -172,8 +163,8 @@ export default function HomePage() {
               Concevoir, exploiter, accompagner
             </h2>
             <p className="mt-5 text-base leading-relaxed text-surface/70">
-              Univers PK développe sa plateforme et accompagne les professionnels qui
-              souhaitent être visibles là où leurs clients cherchent.
+              Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent
+              être visibles là où leurs clients cherchent.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -185,16 +176,16 @@ export default function HomePage() {
                 <p className="text-xs font-bold tracking-[0.18em] text-brand">
                   DOMAINE 0{index + 1}
                 </p>
-                <h3 className="mt-6 text-lg font-semibold text-surface">
-                  {activity.title}
-                </h3>
+                <h3 className="mt-6 text-lg font-semibold text-surface">{activity.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-surface/70">
                   {activity.description}
                 </p>
                 <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-surface/75">
                   {activity.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
-                      <span className="text-brand" aria-hidden="true">↗</span>
+                      <span className="text-brand" aria-hidden="true">
+                        ↗
+                      </span>
                       {highlight}
                     </li>
                   ))}
@@ -220,9 +211,8 @@ export default function HomePage() {
                   Une plateforme déjà en production.
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-muted-ink">
-                  La plateforme est en ligne et accessible publiquement. Les informations
-                  publiées dans l'application sont maintenues par les professionnels et
-                  l'équipe UPK.
+                  La plateforme est en ligne et accessible publiquement. Les informations publiées
+                  dans l'application sont maintenues par les professionnels et l'équipe UPK.
                 </p>
                 <Link
                   to="/realisations"
@@ -238,9 +228,7 @@ export default function HomePage() {
                     Projet phare
                   </span>
                 </div>
-                <h3 className="mt-7 text-2xl font-bold text-ink">
-                  {featuredProject.name}
-                </h3>
+                <h3 className="mt-7 text-2xl font-bold text-ink">{featuredProject.name}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-ink">
                   {featuredProject.summary}
                 </p>

@@ -5,9 +5,10 @@ type StaticAssets = {
   fetch(request: Request): Promise<Response>;
 };
 
-type VitrineEnv = ContactEnv & AdminEnv & {
-  ASSETS: StaticAssets;
-};
+type VitrineEnv = ContactEnv &
+  AdminEnv & {
+    ASSETS: StaticAssets;
+  };
 
 /**
  * Worker autonome de Vitrine-UPK.

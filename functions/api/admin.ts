@@ -18,7 +18,9 @@ interface ContentDatabase {
 }
 
 interface MediaBucket {
-  get(key: string): Promise<{ body: ReadableStream<Uint8Array>; httpMetadata?: { contentType?: string } } | null>;
+  get(
+    key: string,
+  ): Promise<{ body: ReadableStream<Uint8Array>; httpMetadata?: { contentType?: string } } | null>;
   put(
     key: string,
     value: ArrayBuffer,
@@ -84,7 +86,14 @@ function parseTranslations(value: unknown): TranslationInput[] | null {
   for (const item of value) {
     if (!isRecord(item) || !isLocale(item.locale) || seen.has(item.locale)) return null;
     seen.add(item.locale);
-    const fields = ["title", "eyebrow", "summary", "description", "seoTitle", "seoDescription"] as const;
+    const fields = [
+      "title",
+      "eyebrow",
+      "summary",
+      "description",
+      "seoTitle",
+      "seoDescription",
+    ] as const;
     const translated: TranslationInput = { locale: item.locale };
     for (const field of fields) {
       if (item[field] !== undefined) {
@@ -252,12 +261,19 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
         env.CONTENT_DB.prepare(
           "SELECT c.id, c.type, c.slug, c.status, c.sort_order AS sortOrder, c.featured, c.updated_at AS updatedAt, (SELECT COUNT(*) FROM content_translations t WHERE t.content_id=c.id) AS translationCount FROM content_items c ORDER BY c.type, c.sort_order, c.slug",
         ).all(),
-        env.CONTENT_DB.prepare("SELECT setting_key AS key, value_json AS value FROM site_settings ORDER BY setting_key").all(),
+        env.CONTENT_DB.prepare(
+          "SELECT setting_key AS key, value_json AS value FROM site_settings ORDER BY setting_key",
+        ).all(),
         env.CONTENT_DB.prepare(
           "SELECT id, filename, content_type AS contentType, size_bytes AS sizeBytes, alt_text AS altText, created_at AS createdAt FROM media_assets ORDER BY created_at DESC LIMIT 100",
         ).all(),
       ]);
-      return json({ pages: pages.results, items: items.results, settings: settings.results, media: media.results });
+      return json({
+        pages: pages.results,
+        items: items.results,
+        settings: settings.results,
+        media: media.results,
+      });
     }
 
     if (method === "GET" && /^\/admin\/api\/(pages|items)\/[a-f0-9-]+$/.test(path)) {
@@ -271,7 +287,9 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
         if (!page) return json({ error: "Page introuvable." }, 404);
         const translations = await env.CONTENT_DB.prepare(
           "SELECT locale, title, eyebrow, description, content_json AS content, seo_title AS seoTitle, seo_description AS seoDescription FROM page_translations WHERE page_id = ? ORDER BY locale",
-        ).bind(id).all();
+        )
+          .bind(id)
+          .all();
         return json({ page, translations: translations.results });
       }
       const item = await env.CONTENT_DB.prepare("SELECT * FROM content_items WHERE id = ?")
@@ -280,7 +298,9 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       if (!item) return json({ error: "Contenu introuvable." }, 404);
       const translations = await env.CONTENT_DB.prepare(
         "SELECT locale, title, summary, description, body_json AS content, seo_title AS seoTitle, seo_description AS seoDescription FROM content_translations WHERE content_id = ? ORDER BY locale",
-      ).bind(id).all();
+      )
+        .bind(id)
+        .all();
       return json({ item, translations: translations.results });
     }
 
@@ -296,7 +316,10 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       const file = form.get("file");
       const altText = text(form.get("altText"), 500);
       if (!(file instanceof File) || !altText || !IMAGE_TYPES.has(file.type)) {
-        return json({ error: "Choisis une image JPG, PNG, WebP ou AVIF et renseigne son texte alternatif." }, 400);
+        return json(
+          { error: "Choisis une image JPG, PNG, WebP ou AVIF et renseigne son texte alternatif." },
+          400,
+        );
       }
       if (file.size < 1 || file.size > MAX_IMAGE_BYTES) {
         return json({ error: "L’image doit peser moins de 8 Mo." }, 400);
@@ -310,21 +333,33 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       });
       await env.CONTENT_DB.prepare(
         "INSERT INTO media_assets (id, object_key, filename, content_type, size_bytes, alt_text) VALUES (?, ?, ?, ?, ?, ?)",
-      ).bind(id, objectKey, file.name.slice(0, 255), file.type, file.size, altText).run();
-      await audit(env.CONTENT_DB, actor, "upload", "media", id, { contentType: file.type, sizeBytes: file.size });
+      )
+        .bind(id, objectKey, file.name.slice(0, 255), file.type, file.size, altText)
+        .run();
+      await audit(env.CONTENT_DB, actor, "upload", "media", id, {
+        contentType: file.type,
+        sizeBytes: file.size,
+      });
       return json({ id, objectKey, url: `/media/${id}`, filename: file.name, altText }, 201);
     }
 
     if (method === "POST" && path === "/admin/api/settings") {
       const body = await readJson(request);
-      if (!body || typeof body.key !== "string" || !/^[a-z0-9_-]{1,80}$/.test(body.key) || body.value === undefined) {
+      if (
+        !body ||
+        typeof body.key !== "string" ||
+        !/^[a-z0-9_-]{1,80}$/.test(body.key) ||
+        body.value === undefined
+      ) {
         return json({ error: "Paramètre invalide." }, 400);
       }
       const serialized = JSON.stringify(body.value);
       if (serialized.length > 20_000) return json({ error: "Paramètre trop volumineux." }, 400);
       await env.CONTENT_DB.prepare(
         "INSERT INTO site_settings (setting_key, value_json) VALUES (?, ?) ON CONFLICT(setting_key) DO UPDATE SET value_json=excluded.value_json, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
-      ).bind(body.key, serialized).run();
+      )
+        .bind(body.key, serialized)
+        .run();
       await audit(env.CONTENT_DB, actor, "update", "setting", body.key);
       return json({ key: body.key });
     }
@@ -340,7 +375,9 @@ export async function handlePublicMedia(request: Request, env: AdminEnv): Promis
   const id = new URL(request.url).pathname.split("/").filter(Boolean)[1];
   if (!id || !/^[a-f0-9-]{36}$/.test(id)) return new Response("Not Found", { status: 404 });
   try {
-    const asset = await env.CONTENT_DB.prepare("SELECT object_key, content_type FROM media_assets WHERE id = ?")
+    const asset = await env.CONTENT_DB.prepare(
+      "SELECT object_key, content_type FROM media_assets WHERE id = ?",
+    )
       .bind(id)
       .first<{ object_key: string; content_type: string }>();
     if (!asset) return new Response("Not Found", { status: 404 });
