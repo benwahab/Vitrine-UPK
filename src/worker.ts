@@ -11,8 +11,8 @@ type VitrineEnv = ContactEnv & AdminEnv & {
 
 /**
  * Worker autonome de Vitrine-UPK.
- * Les pages sont servies comme assets statiques ; seule l'API de contact
- * est exécutée par le Worker. Aucun lien avec le Worker de l'application UPK.
+ * Les pages restent des assets statiques ; les API du formulaire et de
+ * l'administration ainsi que les médias passent par ce Worker.
  */
 const worker = {
   async fetch(request: Request, env: VitrineEnv): Promise<Response> {
@@ -20,6 +20,14 @@ const worker = {
 
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
+    }
+
+    if (url.pathname.startsWith("/admin/api/")) {
+      return handleAdminApi(request, env);
+    }
+
+    if (url.pathname.startsWith("/media/")) {
+      return handlePublicMedia(request, env);
     }
 
     return env.ASSETS.fetch(request);
