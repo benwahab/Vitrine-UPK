@@ -12,14 +12,14 @@
 
 ## 2. Stack retenue
 
-| Choix                                               | Version | Rôle |
-| --------------------------------------------------- | ------- | ---- |
-| React + React Router (mode framework, `ssr: false`) | 7.18.x  | Pages pré-rendues en HTML au build. |
-| TypeScript strict                                   | 5.9.x   | Vérification statique stricte. |
-| Vite                                                | 7.3.x   | Build dans `build/client`. |
-| Tailwind CSS                                        | 4.2.x   | Design system et jetons de thème. |
-| Vitest + Testing Library                            | 5.1.x   | Tests unitaires du validateur, de l'API et du Worker. |
-| Playwright + axe-core                               | 1.66.x  | Parcours utilisateurs, responsive et accessibilité. |
+| Choix                                               | Version | Rôle                                                        |
+| --------------------------------------------------- | ------- | ----------------------------------------------------------- |
+| React + React Router (mode framework, `ssr: false`) | 7.18.x  | Pages pré-rendues en HTML au build.                         |
+| TypeScript strict                                   | 5.9.x   | Vérification statique stricte.                              |
+| Vite                                                | 7.3.x   | Build dans `build/client`.                                  |
+| Tailwind CSS                                        | 4.2.x   | Design system et jetons de thème.                           |
+| Vitest + Testing Library                            | 5.1.x   | Tests unitaires du validateur, de l'API et du Worker.       |
+| Playwright + axe-core                               | 1.66.x  | Parcours utilisateurs, responsive et accessibilité.         |
 | Cloudflare Workers + Static Assets                  | —       | Sert les fichiers statiques et exécute `POST /api/contact`. |
 
 Le monorepo de l'application UPK n'est pas reproduit : il n'y a qu'une application, un
@@ -49,18 +49,18 @@ Vitrine-UPK/
 
 ## 4. Pages et routes
 
-| Route               | Fichier                       | Rôle |
-| ------------------- | ----------------------------- | ---- |
-| `/`                 | `routes/home.tsx`             | Accueil |
-| `/a-propos`         | `routes/a-propos.tsx`         | Mission, vision, approche |
-| `/activites`        | `routes/activites.tsx`        | Domaines d'intervention |
-| `/solutions`        | `routes/solutions.tsx`        | Solutions numériques |
+| Route               | Fichier                       | Rôle                               |
+| ------------------- | ----------------------------- | ---------------------------------- |
+| `/`                 | `routes/home.tsx`             | Accueil                            |
+| `/a-propos`         | `routes/a-propos.tsx`         | Mission, vision, approche          |
+| `/activites`        | `routes/activites.tsx`        | Domaines d'intervention            |
+| `/solutions`        | `routes/solutions.tsx`        | Solutions numériques               |
 | `/realisations`     | `routes/realisations.tsx`     | Projets et réalisations documentés |
-| `/actualites`       | `routes/actualites.tsx`       | Actualités |
-| `/contact`          | `routes/contact.tsx`          | Formulaire et coordonnées |
-| `/mentions-legales` | `routes/mentions-legales.tsx` | Informations légales à confirmer |
-| `/confidentialite`  | `routes/confidentialite.tsx`  | Données traitées |
-| `*`                 | `routes/not-found.tsx`        | Page 404 |
+| `/actualites`       | `routes/actualites.tsx`       | Actualités                         |
+| `/contact`          | `routes/contact.tsx`          | Formulaire et coordonnées          |
+| `/mentions-legales` | `routes/mentions-legales.tsx` | Informations légales à confirmer   |
+| `/confidentialite`  | `routes/confidentialite.tsx`  | Données traitées                   |
+| `*`                 | `routes/not-found.tsx`        | Page 404                           |
 
 Les routes publiques sont pré-rendues dans `build/client`. La page `404.html` est produite par
 `scripts/postbuild.mjs` et servie par le comportement `not_found_handling = "404-page"` des
@@ -105,14 +105,14 @@ configurés dans le Worker Cloudflare, jamais dans le dépôt.
 
 ## 8. Décisions d'architecture
 
-| Décision | Motif |
-| -------- | ----- |
-| Pré-rendu statique | Aucun serveur Node à maintenir, temps de réponse minimal, SEO complet. |
+| Décision                  | Motif                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| Pré-rendu statique        | Aucun serveur Node à maintenir, temps de réponse minimal, SEO complet.             |
 | Worker avec Static Assets | Un seul Worker dédié sert le site et le formulaire ; pas de projet Pages distinct. |
-| Pas de CMS ni dashboard | Les contenus sont versionnés dans Git, conformément au cahier des charges. |
-| Un seul endpoint serveur | Le formulaire est la seule fonctionnalité nécessitant du code serveur. |
-| Turnstile + honeypot + KV | Protection anti-abus sans CAPTCHA intrusif en usage normal. |
-| Fournisseur e-mail HTTP | Resend ou Brevo, à choisir avant la mise en service. |
+| Pas de CMS ni dashboard   | Les contenus sont versionnés dans Git, conformément au cahier des charges.         |
+| Un seul endpoint serveur  | Le formulaire est la seule fonctionnalité nécessitant du code serveur.             |
+| Turnstile + honeypot + KV | Protection anti-abus sans CAPTCHA intrusif en usage normal.                        |
+| Fournisseur e-mail HTTP   | Resend ou Brevo, à choisir avant la mise en service.                               |
 
 ## 9. Limites connues
 
