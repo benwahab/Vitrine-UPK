@@ -1,5 +1,4 @@
 type Locale = "fr" | "en" | "ar";
-type ContentType = "activity" | "solution" | "project" | "news";
 type ContentStatus = "draft" | "published" | "archived";
 
 interface D1Result<T> {
