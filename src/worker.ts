@@ -1,5 +1,5 @@
 import { handleContact, type ContactEnv } from "../functions/api/contact";
-import { handleAdminApi, handlePublicMedia, type AdminEnv } from "../functions/api/admin";
+import { handleAdminApi, handlePublicContent, handlePublicMedia, type AdminEnv } from "../functions/api/admin";
 
 type StaticAssets = {
   fetch(request: Request): Promise<Response>;
@@ -18,6 +18,10 @@ type VitrineEnv = ContactEnv &
 const worker = {
   async fetch(request: Request, env: VitrineEnv): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/public/content") {
+      return handlePublicContent(request, env);
+    }
 
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);

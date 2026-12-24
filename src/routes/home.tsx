@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Route } from "./+types/home";
 import { Link } from "react-router";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
@@ -24,7 +25,36 @@ export function links(): ReturnType<Route.LinksFunction> {
   );
 }
 
+type HomeContent = {
+  title?: string;
+  eyebrow?: string;
+  description?: string;
+  content?: Record<string, unknown>;
+  slug?: string;
+};
+
 export default function HomePage() {
+  const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/content?locale=fr")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { pages?: HomeContent[] } | null) => {
+        if (!active || !data?.pages) return;
+        const page = data.pages.find((entry) => entry.slug === "home");
+        if (page) setHomeContent(page);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const copy = (key: string, fallback: string) => {
+    const value = homeContent?.content?.[key];
+    return typeof value === "string" ? value : fallback;
+  };
   const featuredProject = projects[0];
   const featuredModules = solutionModules.slice(0, 3);
 
@@ -48,20 +78,20 @@ export default function HomePage() {
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[min(62vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/10"
           />
-          <Badge tone="brand">Univers PK · Niger</Badge>
+          <Badge tone="brand">{homeContent?.eyebrow || "Univers PK · Niger"}</Badge>
           <h1 className="mx-auto mt-7 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            {site.tagline}
+            {homeContent?.title || site.tagline}
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-muted-ink sm:text-lg">
-            {site.description}
+            {homeContent?.description || site.description}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <ButtonLink to="/solutions">
-              Découvrir nos solutions
+              {copy("heroPrimary", "Découvrir nos solutions")}
               <span aria-hidden="true">↗</span>
             </ButtonLink>
             <ButtonLink to="/contact" variant="secondary">
-              Nous contacter
+              {copy("heroSecondary", "Nous contacter")}
             </ButtonLink>
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-ink">
@@ -92,11 +122,11 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-ink">Univers PK</p>
-                  <p className="mt-1 text-sm text-muted-ink">Découvrez la plateforme UPK</p>
+                  <p className="mt-1 text-sm text-muted-ink">{copy("appDescription", "Découvrez la plateforme UPK")}</p>
                 </div>
               </div>
               <ExternalButton href={APP_URL} className="w-full sm:w-auto">
-                Ouvrir l'application UPK <span aria-hidden="true">↗</span>
+                {copy("appCta", "Ouvrir l'application UPK")} <span aria-hidden="true">↗</span>
               </ExternalButton>
             </div>
           </div>
@@ -108,9 +138,9 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <SectionHeading
               id="solutions-preview"
-              eyebrow="Nos solutions"
-              title="Tout un territoire à portée de recherche"
-              description="Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services."
+              eyebrow="{copy("solutionsEyebrow", "Nos solutions")}"
+              title="{copy("solutionsTitle", "Tout un territoire à portée de recherche")}"
+              description="{copy("solutionsDescription", "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.")}"
             />
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -154,13 +184,13 @@ export default function HomePage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Nos activités
+              {copy("activitiesEyebrow", "Nos activités")}
             </p>
             <h2
               id="activities-preview"
               className="mt-3 text-3xl font-bold tracking-tight text-surface sm:text-4xl"
             >
-              Concevoir, exploiter, accompagner
+              {copy("activitiesTitle", "Concevoir, exploiter, accompagner")}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-surface/70">
               Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent
@@ -202,13 +232,13 @@ export default function HomePage() {
             <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
-                  Réalisation
+                  {copy("projectEyebrow", "Réalisation")}
                 </p>
                 <h2
                   id="project-preview"
                   className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl"
                 >
-                  Une plateforme déjà en production.
+                  {copy("projectTitle", "Une plateforme déjà en production.")}
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-muted-ink">
                   La plateforme est en ligne et accessible publiquement. Les informations publiées
@@ -268,18 +298,18 @@ export default function HomePage() {
               }}
             />
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Parlons de votre projet
+              {copy("contactEyebrow", "Parlons de votre projet")}
             </p>
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold sm:text-4xl">
-              Un projet, une question, un partenariat ?
+              {copy("contactTitle", "Un projet, une question, un partenariat ?")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-surface/75">
-              Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.
+              {copy("contactDescription", "Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.")}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink to="/contact">Écrire à Univers PK</ButtonLink>
+              <ButtonLink to="/contact">{copy("contactPrimary", "Écrire à Univers PK")}</ButtonLink>
               <ButtonLink to="/a-propos" variant="secondary">
-                En savoir plus
+                {copy("contactSecondary", "En savoir plus")}
               </ButtonLink>
             </div>
           </div>
