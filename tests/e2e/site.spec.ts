@@ -78,13 +78,13 @@ test("le formulaire signale les champs invalides avant tout envoi", async ({ pag
 test(
   "aucune violation d'accessibilité détectable sur l'accueil et le contact",
   async ({ page }) => {
-  for (const path of ["/", "/contact"]) {
-    await page.goto(path);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .analyze();
-    expect(results.violations, `violations sur ${path}`).toEqual([]);
-    }
+    for (const path of ["/", "/contact"]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      expect(results.violations, `violations sur ${path}`).toEqual([]);
+      }
   },
 );
 
