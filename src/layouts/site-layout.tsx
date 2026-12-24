@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Footer } from "~/components/footer";
+import { I18nProvider } from "~/lib/i18n";
 import { Header } from "~/components/header";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
