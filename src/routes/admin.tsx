@@ -713,25 +713,64 @@ export default function AdminPage() {
                     <section className="space-y-3 rounded-xl border border-line bg-muted/30 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h4 className="text-sm font-semibold text-ink">Sections et champs complémentaires</h4>
-                          <p className="mt-1 text-xs text-muted-ink">Modifie chaque champ séparément. Les valeurs complexes (listes et objets) restent éditables dans leur propre bloc.</p>
+                          <h4 className="text-sm font-semibold text-ink">
+                            Sections et champs complémentaires
+                          </h4>
+                          <p className="mt-1 text-xs text-muted-ink">
+                            Modifie chaque champ séparément. Les valeurs complexes (listes et
+                            objets) restent éditables dans leur propre bloc.
+                          </p>
                         </div>
-                        <button type="button" onClick={addContentField} className="rounded-lg border border-line bg-card px-3 py-2 text-xs font-semibold text-ink hover:bg-muted">Ajouter un champ</button>
+                        <button
+                          type="button"
+                          onClick={addContentField}
+                          className="rounded-lg border border-line bg-card px-3 py-2 text-xs font-semibold text-ink hover:bg-muted"
+                        >
+                          Ajouter un champ
+                        </button>
                       </div>
                       {contentFields().map((field, index) => (
-                        <div key={index} className="grid gap-2 rounded-lg border border-line bg-card p-3 sm:grid-cols-[minmax(120px,0.35fr)_minmax(0,1fr)_auto]">
+                        <div
+                          key={index}
+                          className="grid gap-2 rounded-lg border border-line bg-card p-3 sm:grid-cols-[minmax(120px,0.35fr)_minmax(0,1fr)_auto]"
+                        >
                           <label className="text-xs font-semibold text-muted-ink">
                             Clé du champ
-                            <input value={field.key} onChange={(event) => updateContentField(index, { key: event.target.value })} className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink" />
+                            <input
+                              value={field.key}
+                              onChange={(event) =>
+                                updateContentField(index, { key: event.target.value })
+                              }
+                              className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink"
+                            />
                           </label>
                           <label className="text-xs font-semibold text-muted-ink">
                             Valeur (texte ou JSON pour une liste/un objet)
-                            <textarea value={field.value} onChange={(event) => updateContentField(index, { value: event.target.value })} rows={Math.min(6, Math.max(2, field.value.split("\\n").length))} className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink" />
+                            <textarea
+                              value={field.value}
+                              onChange={(event) =>
+                                updateContentField(index, { value: event.target.value })
+                              }
+                              rows={Math.min(6, Math.max(2, field.value.split("\\n").length))}
+                              className="mt-1 w-full rounded-lg border border-line bg-surface px-2.5 py-2 text-sm font-normal text-ink"
+                            />
                           </label>
-                          <button type="button" onClick={() => removeContentField(index)} aria-label={`Supprimer le champ ${field.key}`} className="self-start rounded-lg px-2 py-2 text-xs font-semibold text-danger hover:bg-danger/5">Supprimer</button>
+                          <button
+                            type="button"
+                            onClick={() => removeContentField(index)}
+                            aria-label={`Supprimer le champ ${field.key}`}
+                            className="self-start rounded-lg px-2 py-2 text-xs font-semibold text-danger hover:bg-danger/5"
+                          >
+                            Supprimer
+                          </button>
                         </div>
                       ))}
-                      {contentFields().length === 0 ? <p className="rounded-lg bg-card p-4 text-sm text-muted-ink">Aucun champ complémentaire. Ajoute un champ pour structurer cette page ou ce contenu.</p> : null}
+                      {contentFields().length === 0 ? (
+                        <p className="rounded-lg bg-card p-4 text-sm text-muted-ink">
+                          Aucun champ complémentaire. Ajoute un champ pour structurer cette page ou
+                          ce contenu.
+                        </p>
+                      ) : null}
                     </section>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
