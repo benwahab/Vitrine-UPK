@@ -1,4 +1,4 @@
-import { usePublicContent, publicPage } from "~/lib/public-content";
+import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/activites";
 import { Link } from "react-router";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
@@ -74,7 +74,7 @@ export default function ActivitiesPage() {
           </ul>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-ink">
-            Pour savoir comment ces activités se traduisent dans le produit, consultez la page{" "}
+            {publicPageText(page, "footer_note", "Pour savoir comment ces activités se traduisent dans le produit, consultez la page")}{" "}
             <Link to="/solutions" className="font-semibold text-brand-text hover:underline">
               Nos solutions
             </Link>
