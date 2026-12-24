@@ -21,9 +21,9 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                         |
 | Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                         |
 | `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                         |
-| Formulaire : Cloudflare Pages Function + Turnstile + honeypot + KV              | appliqué                         |
+| Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV              | appliqué                         |
 | Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir) |
-| Aucune mutation Cloudflare, aucun DNS modifié                                   | respecté                         |
+| Worker vitrine dédié, aucun DNS modifié                                        | code ajouté ; Cloudflare à finaliser |
 
 ## 3. Travaux terminés
 
@@ -48,7 +48,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire                    |
 | 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire                    |
 | 3   | Choisir le fournisseur d'e-mail et créer les secrets Cloudflare                  | propriétaire                    |
-| 4   | Créer le projet Pages, le namespace KV et les secrets                            | propriétaire (accès Cloudflare) |
+| 4   | Créer le namespace KV dédié et configurer les secrets du Worker                            | propriétaire (accès Cloudflare) |
 | 5   | Associer `www.universpk.com` au projet Pages                                     | **autorisation explicite**      |
 | 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                         |
 | 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                         |
@@ -63,13 +63,13 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    (`docs/DEPLOYMENT.md` §8 et §10).
 2. **Le formulaire ne peut pas envoyer d'e-mail sans secrets.** Sans `TURNSTILE_SECRET_KEY`,
    l'endpoint renvoie 503 : c'est volontaire (échec explicite plutôt que faux succès).
-3. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
+3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.\n4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
-4. **Lighthouse mesuré en local uniquement** : mobile 94/100/100/100 et desktop
+5. **Lighthouse mesuré en local uniquement** : mobile 94/100/100/100 et desktop
    100/100/100/100 sur l'accueil. La mesure sur le domaine publié reste à faire.
-5. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
+6. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler pages dev` est nécessaire).
-6. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
+7. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
    `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
    orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
 
@@ -84,7 +84,7 @@ npm run dev                 # http://localhost:5173
 npm run typecheck && npm run lint && npm test && npm run build && npm run e2e
 ```
 
-Pour tester l'endpoint localement : `npm run build && npx wrangler pages dev build/client`
+Pour tester l'endpoint localement : `npm run build && npx wrangler dev`
 avec un fichier `.dev.vars`.
 
 ## 7. Règles à ne jamais enfreindre
