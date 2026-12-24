@@ -200,8 +200,7 @@ export default function AdminPage() {
     });
   }
 
-  async function save(event: FormEvent<HTMLFormElement>, status?: Status) {
-    event.preventDefault();
+  async function saveContent(status?: Status) {
     if (!draft) return;
     setSaving(true);
     setError("");
@@ -220,7 +219,9 @@ export default function AdminPage() {
           seoDescription: translation.seoDescription,
           content: JSON.parse(translation.content || "{}") as unknown,
         }));
-      if (translations.length === 0) throw new Error("Renseigne au moins le titre ou la description en français.");
+      if (translations.length === 0) {
+        throw new Error("Renseigne au moins le titre ou la description en français.");
+      }
       const payload = {
         slug: draft.slug,
         status: status ?? draft.status,
@@ -236,7 +237,9 @@ export default function AdminPage() {
           body: JSON.stringify(payload),
         },
       );
-      setNotice(status === "published" ? "Contenu marqué comme publié." : "Modifications enregistrées.");
+      setNotice(status === "published" || (!status && draft.status === "published")
+        ? "Contenu marqué comme publié."
+        : "Modifications enregistrées.");
       setDraft(null);
       setSelectedId(null);
       await refresh();
@@ -245,6 +248,11 @@ export default function AdminPage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void saveContent();
   }
 
   async function uploadImage(event: FormEvent<HTMLFormElement>) {
@@ -491,11 +499,8 @@ export default function AdminPage() {
                         </select>
                       </label>
                       <div className="flex gap-2">
-                        <button type="button" disabled={saving} onClick={(event) => {
-                          const form = event.currentTarget.form;
-                          if (form) void save(new Event("submit", { cancelable: true }) as unknown as FormEvent<HTMLFormElement>, "draft");
-                        }} className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-50">Enregistrer en brouillon</button>
-                        <button type="submit" disabled={saving} onClick={() => updateDraft("status", "published")} className="rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50">{saving ? "Enregistrement…" : "Enregistrer"}</button>
+                        <button type="button" disabled={saving} onClick={() => void saveContent("draft")} className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-50">Enregistrer en brouillon</button>
+                        <button type="submit" disabled={saving} className="rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50">{saving ? "Enregistrement…" : "Enregistrer"}</button>
                       </div>
                     </div>
                   </form>
