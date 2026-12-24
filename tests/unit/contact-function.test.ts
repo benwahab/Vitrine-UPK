@@ -24,8 +24,8 @@ class MemoryKv {
 function makeEnv(overrides: Partial<ContactEnv> = {}): ContactEnv {
   return {
     TURNSTILE_SECRET_KEY: "secret",
-    CONTACT_TO: "destinataire@example.com",
-    CONTACT_FROM: "no-reply@universpk.com",
+    CONTACT_TO: "universpk1@gmail.com",
+    CONTACT_FROM: "contact@universpk.com",
     RATE_LIMIT_SALT: "sel",
     RATE_LIMIT: new MemoryKv(),
     EMAIL: { send: async () => undefined },
@@ -220,46 +220,28 @@ describe("handleContact", () => {
   });
 });
 
-describe("handleContact — fournisseur HTTP", () => {
-  it("transmet via Resend quand aucun binding e-mail n'est disponible", async () => {
-    const calls: { url: string; init: RequestInit }[] = [];
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-      calls.push({ url: String(input), init: init ?? {} });
-      return new Response(JSON.stringify({ id: "email_123" }), { status: 200 });
-    }) as typeof fetch;
+describe("handleContact — Cloudflare Email Service", () => {
+  it("transmet le message via le binding natif Cloudflare", async () => {
+    const sent: EmailMessage[] = [];
+    const env = makeEnv({
+      EMAIL: {
+        send: async (message) => {
+          sent.push(message);
+          return { messageId: "cloudflare-message-id" };
+        },
+      },
+    });
 
-    try {
-      const env = makeEnv({ EMAIL: undefined, EMAIL_PROVIDER: "resend", EMAIL_API_KEY: "cle-api" });
-      const response = await handleContact(makeRequest(VALID), env, { verifyTurnstile: verified });
-      expect(response.status).toBe(200);
-      expect(calls).toHaveLength(1);
-      expect(calls[0]?.url).toBe("https://api.resend.com/emails");
-      const body = JSON.parse(String(calls[0]?.init.body)) as Record<string, unknown>;
-      expect(body.to).toEqual(["destinataire@example.com"]);
-      expect(body.reply_to).toBe("aminata.diallo@example.com");
-      expect(body.text).toContain("Aminata Diallo");
-    } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
+    const response = await handleContact(makeRequest(VALID), env, {
+      verifyTurnstile: verified,
+    });
 
-  it("renvoie 502 quand le fournisseur rejette l'envoi", async () => {
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = (async () => new Response("refus", { status: 401 })) as typeof fetch;
-    try {
-      const env = makeEnv({ EMAIL: undefined, EMAIL_PROVIDER: "brevo", EMAIL_API_KEY: "cle-api" });
-      const response = await handleContact(makeRequest(VALID), env, { verifyTurnstile: verified });
-      expect(response.status).toBe(502);
-      expect(await response.json()).toEqual({ error: "delivery_failed" });
-    } finally {
-      globalThis.fetch = originalFetch;
-    }
-  });
-
-  it("renvoie 502 quand le fournisseur configuré est inconnu", async () => {
-    const env = makeEnv({ EMAIL: undefined, EMAIL_PROVIDER: "inconnu", EMAIL_API_KEY: "cle-api" });
-    const response = await handleContact(makeRequest(VALID), env, { verifyTurnstile: verified });
-    expect(response.status).toBe(502);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.from).toBe("contact@universpk.com");
+    expect(sent[0]?.to).toBe("universpk1@gmail.com");
+    expect(sent[0]?.replyTo).toBe("aminata.diallo@example.com");
+    expect(sent[0]?.text).toContain("Aminata Diallo");
   });
 });
