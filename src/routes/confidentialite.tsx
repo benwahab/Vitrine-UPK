@@ -60,9 +60,9 @@ export default function PrivacyPage() {
 
             <h2 className="mt-8 text-lg font-semibold text-ink">Cookies</h2>
             <p>
-              Le site ne dépose aucun cookie publicitaire ni traceur soumis à consentement. Le
-              thème clair ou sombre suit le réglage de votre appareil. Vous pouvez le modifier
-              pour la session en cours ; ce choix n'est pas enregistré dans votre navigateur.
+              Le site ne dépose aucun cookie publicitaire ni traceur soumis à consentement. Le thème clair ou
+              sombre suit le réglage de votre appareil. Vous pouvez le modifier pour la session en cours ; ce
+              choix n'est pas enregistré dans votre navigateur.
             </p>
 
             <h2 className="mt-8 text-lg font-semibold text-ink">Vos droits</h2>
