@@ -269,6 +269,11 @@ export async function handleContact(
   }
 
   const rate = await checkRateLimit(request, env, startedAt);
+  if (rate === "unavailable") {
+    // Échec fermé : ne jamais accepter un message si la protection anti-abus
+    // n'est pas disponible ou si le binding KV / son sel manque.
+    return respond(json({ error: "rate_limit_unavailable" }, 503));
+  }
   if (rate === "limited") {
     return respond(json({ error: "rate_limited" }, 429));
   }
