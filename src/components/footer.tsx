@@ -1,9 +1,16 @@
 import { Link } from "react-router";
 import { Container } from "~/components/container";
 import { APP_URL, contact, nav, site, socials } from "~/content/site";
+import { useI18n } from "~/lib/i18n";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useI18n();
+  const navLabel = (to: string) => ({
+    "/": t("home"), "/a-propos": t("about"), "/activites": t("activities"),
+    "/solutions": t("solutions"), "/realisations": t("projects"),
+    "/actualites": t("news"), "/contact": t("contact"),
+  })[to] ?? to;
 
   return (
     <footer className="mt-8 border-t border-line bg-muted/60">
@@ -21,13 +28,13 @@ export function Footer() {
 
         <nav aria-label="Plan du site">
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-            Navigation
+            {t("siteMap")}
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             {nav.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-ink transition-colors hover:text-brand-text">
-                  {item.label}
+                  {navLabel(item.to)}
                 </Link>
               </li>
             ))}
@@ -35,7 +42,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">Contact</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">{t("contact")}</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {contact.email.value ? (
               <li>
@@ -62,7 +69,7 @@ export function Footer() {
             ) : null}
             <li>
               <a href={APP_URL} className="text-ink hover:text-brand-text">
-                Accéder à l'application UPK
+                {t("appLink")}
               </a>
             </li>
           </ul>
@@ -85,17 +92,17 @@ export function Footer() {
 
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-            Informations légales
+            {t("legalInfo")}
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <Link to="/mentions-legales" className="text-ink hover:text-brand-text">
-                Mentions légales
+                {t("legal")}
               </Link>
             </li>
             <li>
               <Link to="/confidentialite" className="text-ink hover:text-brand-text">
-                Politique de confidentialité
+                {t("privacy")}
               </Link>
             </li>
           </ul>
@@ -105,9 +112,9 @@ export function Footer() {
       <div className="border-t border-line">
         <Container className="flex flex-col gap-2 py-6 text-xs text-muted-ink sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name}. Tous droits réservés.
+            © {year} {site.name}. {t("rights")}
           </p>
-          <p>L'application UPK est disponible sur universpk.com.</p>
+          <p>{t("appAvailable")}</p>
         </Container>
       </div>
     </footer>
