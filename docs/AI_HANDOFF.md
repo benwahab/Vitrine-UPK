@@ -22,7 +22,8 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                             |
 | `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                             |
 | Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV                | appliqué                             |
-| Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir)     |
+| Envoi natif Cloudflare Email Service depuis le binding `EMAIL`                 | configuré dans le dépôt               |
+| Expéditeur `contact@universpk.com` et destinataire `universpk1@gmail.com`      | validés et configurés                 |
 | Worker vitrine dédié, aucun DNS modifié                                         | code ajouté ; Cloudflare à finaliser |
 
 ## 3. Travaux terminés
@@ -47,8 +48,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | --- | -------------------------------------------------------------------------------- | ------------------------------- |
 | 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire                    |
 | 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire                    |
-| 3   | Choisir le fournisseur d'e-mail et créer les secrets Cloudflare                  | propriétaire                    |
-| 4   | Créer le namespace KV dédié et configurer les secrets du Worker                  | propriétaire (accès Cloudflare) |
+| 3   | Configurer les secrets Turnstile et le sel anti-abus du Worker                    | propriétaire                    |
 | 5   | Associer `www.universpk.com` au Worker vitrine-upk                               | **autorisation explicite**      |
 | 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                         |
 | 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                         |
@@ -61,8 +61,11 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 1. **`www.universpk.com` appartient actuellement au Worker `upk`.** Le transférer vers le Worker vitrine-upk
    est une mutation de production : elle exige une autorisation et un plan de retour arrière
    (`docs/DEPLOYMENT.md` §8 et §10).
-2. **Le formulaire ne peut pas envoyer d'e-mail sans secrets.** Sans `TURNSTILE_SECRET_KEY`,
-   l'endpoint renvoie 503 : c'est volontaire (échec explicite plutôt que faux succès).
+2. **Le formulaire ne peut pas envoyer tant que les secrets de protection ne sont pas
+   configurés.** Sans `TURNSTILE_SECRET_KEY` ou sans KV/sel anti-abus, l'endpoint renvoie
+   503 : c'est volontaire (échec explicite plutôt que faux succès). Cloudflare Email Sending
+   est activé pour `universpk.com`, et les enregistrements DNS du sous-domaine d'envoi sont
+   au statut `ready`.
 3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.
 4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
