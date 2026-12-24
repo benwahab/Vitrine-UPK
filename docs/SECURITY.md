@@ -15,12 +15,12 @@ déploiement, ses propres en-têtes et sa propre configuration.
 
 ## 2. Secrets
 
-| Nom                                                               | Type          | Où                                                                 |
-| ----------------------------------------------------------------- | ------------- | ------------------------------------------------------------------ |
-| `TURNSTILE_SECRET_KEY`                                            | secret        | Cloudflare (Worker vitrine-upk > Settings > Variables and Secrets) |
-| `RATE_LIMIT_SALT`                                                 | secret        | Cloudflare                                                         |
-| `CONTACT_TO`, `CONTACT_FROM`, `ALLOWED_ORIGINS` | configuration | `wrangler.toml` / Cloudflare                                     |
-| `VITE_TURNSTILE_SITE_KEY`                                         | public        | `.env` de build (clé publique Turnstile)                           |
+| Nom                                             | Type          | Où                                                                 |
+| ----------------------------------------------- | ------------- | ------------------------------------------------------------------ |
+| `TURNSTILE_SECRET_KEY`                          | secret        | Cloudflare (Worker vitrine-upk > Settings > Variables and Secrets) |
+| `RATE_LIMIT_SALT`                               | secret        | Cloudflare                                                         |
+| `CONTACT_TO`, `CONTACT_FROM`, `ALLOWED_ORIGINS` | configuration | `wrangler.toml` / Cloudflare                                       |
+| `VITE_TURNSTILE_SITE_KEY`                       | public        | `.env` de build (clé publique Turnstile)                           |
 
 Règles :
 
