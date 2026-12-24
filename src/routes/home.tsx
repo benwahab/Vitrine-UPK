@@ -29,11 +29,7 @@ export function links(): ReturnType<Route.LinksFunction> {
   );
 }
 
-const facts = [
-  { label: "Terrain", value: "Le Niger, avec l'ambition d'autres marchés" },
-  { label: "Langues", value: "Français, anglais, arabe" },
-  { label: "Accès", value: "Application web installable, mode hors ligne" },
-];
+
 
 export default function HomePage() {
   const featuredProject = projects[0];
