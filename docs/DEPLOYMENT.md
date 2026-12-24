@@ -21,6 +21,7 @@ www.universpk.com et universpk.com sont actuellement associés au Worker existan
 Déplacer www vers vitrine-upk est une mutation de production.
 
 Avant ce transfert :
+
 1. relire les domaines personnalisés et routes du Worker upk ;
 2. consigner l'état permettant un retour arrière ;
 3. vérifier la vitrine sur son URL workers.dev ;
