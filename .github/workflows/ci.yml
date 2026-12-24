@@ -41,6 +41,9 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: Diagnostic Prettier exact
+        run: npx prettier public/theme-init.js
+
       - name: Format
         run: npm run format:check
 
