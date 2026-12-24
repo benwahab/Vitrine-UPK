@@ -252,9 +252,7 @@ export default function HomePage() {
                   DOMAINE 0{index + 1}
                 </p>
                 <h3 className="mt-6 text-lg font-semibold text-white">{activity.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
-                  {activity.description}
-                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{activity.description}</p>
                 <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-xs text-white/75">
                   {activity.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
