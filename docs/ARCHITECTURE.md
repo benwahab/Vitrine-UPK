@@ -86,7 +86,7 @@ Requête entrante
        │         3. limitation KV (5 envois/heure/IP hachée)
        │         4. vérification Turnstile
        │         5. validation serveur
-       │         6. envoi e-mail via Resend ou Brevo
+       │         6. envoi e-mail via le binding natif Cloudflare Email Service (`EMAIL`)
        └─ toutes les autres routes
             └─ binding ASSETS → build/client
 ```
@@ -112,7 +112,7 @@ configurés dans le Worker Cloudflare, jamais dans le dépôt.
 | Pas de CMS ni dashboard   | Les contenus sont versionnés dans Git, conformément au cahier des charges.         |
 | Un seul endpoint serveur  | Le formulaire est la seule fonctionnalité nécessitant du code serveur.             |
 | Turnstile + honeypot + KV | Protection anti-abus sans CAPTCHA intrusif en usage normal.                        |
-| Fournisseur e-mail HTTP   | Resend ou Brevo, à choisir avant la mise en service.                               |
+| Cloudflare Email Service  | Binding natif `EMAIL`, sans fournisseur tiers ni clé API e-mail.                   |
 
 ## 9. Limites connues
 
