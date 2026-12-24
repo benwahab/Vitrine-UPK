@@ -35,17 +35,6 @@ jobs:
       - name: Installation reproductible
         run: npm ci
 
-      - name: Formater et capturer les fichiers modifiés
-        run: |
-          files="functions/api/admin.ts src/lib/i18n.tsx src/routes/admin.tsx src/routes/confidentialite.tsx src/routes/home.tsx src/worker.ts"
-          npx prettier --write $files
-          for file in $files; do
-            echo "FORMATTED_FILE_BEGIN:$file"
-            base64 -w0 "$file"
-            echo
-            echo "FORMATTED_FILE_END:$file"
-          done
-
       - name: Vérification TypeScript
         run: npm run typecheck
 
@@ -117,7 +106,6 @@ jobs:
           retention-days: 7
 
   deploy:
-    if: ${{ false }} # Keep production deployment disabled until public content is wired to D1.
     name: Déploiement direct du Worker Cloudflare
     runs-on: ubuntu-latest
     needs: [quality, e2e]

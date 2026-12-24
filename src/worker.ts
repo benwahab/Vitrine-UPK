@@ -1,5 +1,10 @@
 import { handleContact, type ContactEnv } from "../functions/api/contact";
-import { handleAdminApi, handlePublicContent, handlePublicMedia, type AdminEnv } from "../functions/api/admin";
+import {
+  handleAdminApi,
+  handlePublicContent,
+  handlePublicMedia,
+  type AdminEnv,
+} from "../functions/api/admin";
 
 type StaticAssets = {
   fetch(request: Request): Promise<Response>;

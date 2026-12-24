@@ -122,7 +122,9 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-ink">Univers PK</p>
-                  <p className="mt-1 text-sm text-muted-ink">{copy("appDescription", "Découvrez la plateforme UPK")}</p>
+                  <p className="mt-1 text-sm text-muted-ink">
+                    {copy("appDescription", "Découvrez la plateforme UPK")}
+                  </p>
                 </div>
               </div>
               <ExternalButton href={APP_URL} className="w-full sm:w-auto">
@@ -140,7 +142,10 @@ export default function HomePage() {
               id="solutions-preview"
               eyebrow={copy("solutionsEyebrow", "Nos solutions")}
               title={copy("solutionsTitle", "Tout un territoire à portée de recherche")}
-              description={copy("solutionsDescription", "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.")}
+              description={copy(
+                "solutionsDescription",
+                "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.",
+              )}
             />
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -304,7 +309,10 @@ export default function HomePage() {
               {copy("contactTitle", "Un projet, une question, un partenariat ?")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-surface/75">
-              {copy("contactDescription", "Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.")}
+              {copy(
+                "contactDescription",
+                "Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.",
+              )}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink to="/contact">{copy("contactPrimary", "Écrire à Univers PK")}</ButtonLink>

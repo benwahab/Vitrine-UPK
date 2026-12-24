@@ -395,7 +395,6 @@ export async function handlePublicMedia(request: Request, env: AdminEnv): Promis
   }
 }
 
-
 export async function handlePublicContent(request: Request, env: AdminEnv): Promise<Response> {
   if (request.method !== "GET") {
     return new Response("Method Not Allowed", {
