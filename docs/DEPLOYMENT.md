@@ -85,14 +85,14 @@ jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré
 
 À configurer dans le Worker Cloudflare, jamais dans Git :
 
-| Nom                     | Type              | Rôle                             |
-| ----------------------- | ----------------- | -------------------------------- |
-| TURNSTILE_SECRET_KEY    | secret            | Vérification serveur Turnstile   |
-| RATE_LIMIT_SALT         | secret            | Sel du hachage d'IP              |
-| CONTACT_TO              | variable          | universpk1@gmail.com             |
-| CONTACT_FROM            | variable          | contact@universpk.com            |
-| ALLOWED_ORIGINS         | variable          | https://www.universpk.com        |
-| VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile           |
+| Nom                     | Type              | Rôle                           |
+| ----------------------- | ----------------- | ------------------------------ |
+| TURNSTILE_SECRET_KEY    | secret            | Vérification serveur Turnstile |
+| RATE_LIMIT_SALT         | secret            | Sel du hachage d'IP            |
+| CONTACT_TO              | variable          | universpk1@gmail.com           |
+| CONTACT_FROM            | variable          | contact@universpk.com          |
+| ALLOWED_ORIGINS         | variable          | https://www.universpk.com      |
+| VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile         |
 
 Créer un namespace KV dédié à la vitrine, sans réutiliser celui d'un autre projet :
 
