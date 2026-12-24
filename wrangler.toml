@@ -13,9 +13,9 @@ run_worker_first = ["/api/*"]
 
 # Namespace à créer dans Cloudflare avant d'activer le formulaire.
 # Sans ce binding, l'API échoue volontairement en 503 (fail closed).
-# [[kv_namespaces]]
-# binding = "RATE_LIMIT"
-# id = "<ID_DU_NAMESPACE_KV>"
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "754f62930de7479eb4bfe7a60c7f8483"
 
 # Secrets à configurer dans le Worker (jamais dans le dépôt) :
 # TURNSTILE_SECRET_KEY, EMAIL_API_KEY, RATE_LIMIT_SALT.
