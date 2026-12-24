@@ -5,10 +5,9 @@ describe("Worker Vitrine-UPK", () => {
   it("sert les routes statiques via le binding ASSETS", async () => {
     const assetResponse = new Response("page vitrine", { status: 200 });
     const fetchAssets = vi.fn(async () => assetResponse);
-    const response = await worker.fetch(
-      new Request("https://www.universpk.com/a-propos"),
-      { ASSETS: { fetch: fetchAssets } } as never,
-    );
+    const response = await worker.fetch(new Request("https://www.universpk.com/a-propos"), {
+      ASSETS: { fetch: fetchAssets },
+    } as never);
 
     expect(response).toBe(assetResponse);
     expect(fetchAssets).toHaveBeenCalledOnce();
@@ -29,17 +28,14 @@ describe("Worker Vitrine-UPK", () => {
         turnstileToken: "token",
       }),
     });
-    const response = await worker.fetch(
-      request,
-      {
-        ASSETS: { fetch: vi.fn() },
-        TURNSTILE_SECRET_KEY: "secret",
-        RATE_LIMIT_SALT: "sel",
-        CONTACT_TO: "contact@example.com",
-        CONTACT_FROM: "no-reply@example.com",
-        EMAIL: { send: vi.fn() },
-      } as never,
-    );
+    const response = await worker.fetch(request, {
+      ASSETS: { fetch: vi.fn() },
+      TURNSTILE_SECRET_KEY: "secret",
+      RATE_LIMIT_SALT: "sel",
+      CONTACT_TO: "contact@example.com",
+      CONTACT_FROM: "no-reply@example.com",
+      EMAIL: { send: vi.fn() },
+    } as never);
 
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "rate_limit_unavailable" });
