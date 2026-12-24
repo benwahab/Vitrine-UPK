@@ -18,9 +18,8 @@ déploiement, ses propres en-têtes et sa propre configuration.
 | Nom                                                               | Type          | Où                                                                 |
 | ----------------------------------------------------------------- | ------------- | ------------------------------------------------------------------ |
 | `TURNSTILE_SECRET_KEY`                                            | secret        | Cloudflare (Worker vitrine-upk > Settings > Variables and Secrets) |
-| `EMAIL_API_KEY`                                                   | secret        | Cloudflare                                                         |
 | `RATE_LIMIT_SALT`                                                 | secret        | Cloudflare                                                         |
-| `CONTACT_TO`, `CONTACT_FROM`, `EMAIL_PROVIDER`, `ALLOWED_ORIGINS` | configuration | Cloudflare                                                         |
+| `CONTACT_TO`, `CONTACT_FROM`, `ALLOWED_ORIGINS` | configuration | `wrangler.toml` / Cloudflare                                     |
 | `VITE_TURNSTILE_SITE_KEY`                                         | public        | `.env` de build (clé publique Turnstile)                           |
 
 Règles :
@@ -74,9 +73,8 @@ Aucun CAPTCHA visible n'est affiché tant que Turnstile fonctionne en mode invis
   expiration d'une heure.
 - Les journaux ne contiennent ni nom, ni e-mail, ni contenu du message : uniquement
   `requestId`, statut HTTP et durée.
-- Le contenu des messages est conservé par la messagerie du destinataire et par le fournisseur
-  d'envoi, selon leurs propres conditions de conservation (à documenter dans la politique de
-  confidentialité une fois le fournisseur choisi).
+- Le contenu des messages est conservé par la messagerie du destinataire et traité par Cloudflare
+  Email Service selon ses conditions de service et de conservation.
 
 ## 7. En-têtes HTTP (`public/_headers`)
 
@@ -114,8 +112,7 @@ journaux Cloudflare, sans donnée personnelle.
 
 ## 10. À faire avant la mise en production
 
-1. Créer les secrets Cloudflare et vérifier qu'ils ne sont pas accessibles en prévisualisation
-   publique.
+1. Configurer les secrets Cloudflare `TURNSTILE_SECRET_KEY` et `RATE_LIMIT_SALT`.
 2. Activer Turnstile sur le domaine `www.universpk.com` uniquement.
 3. Vérifier la CSP en conditions réelles (aucune erreur dans la console du navigateur).
 4. Tester la limitation de fréquence avec une adresse IP réelle.
