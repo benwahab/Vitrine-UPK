@@ -101,8 +101,9 @@ test("le thème sombre applique sa palette réelle", async ({ page }) => {
 });
 
 test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
-  await page.addInitScript(() => localStorage.removeItem("upk-theme"));
   await page.goto("/");
+  await page.evaluate(() => localStorage.removeItem("upk-theme"));
+  await page.reload();
   const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
   await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
