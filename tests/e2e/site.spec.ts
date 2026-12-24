@@ -87,7 +87,7 @@ test("aucune violation d'accessibilité détectable sur l'accueil et le contact"
   }
 });
 
-test("le thème sombre applique réellement sa palette et reste mémorisé", async ({ page }) => {
+test("le thème sombre applique sa palette réelle", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("upk-theme", "dark"));
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -102,9 +102,7 @@ test("le thème sombre applique réellement sa palette et reste mémorisé", asy
   expect(results.violations).toEqual([]);
 });
 
-test("le bouton de thème bascule la palette et conserve le choix après rechargement", async ({
-  page,
-}) => {
+test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem("upk-theme"));
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
