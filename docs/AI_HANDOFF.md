@@ -49,7 +49,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire                    |
 | 3   | Choisir le fournisseur d'e-mail et créer les secrets Cloudflare                  | propriétaire                    |
 | 4   | Créer le namespace KV dédié et configurer les secrets du Worker                            | propriétaire (accès Cloudflare) |
-| 5   | Associer `www.universpk.com` au projet Pages                                     | **autorisation explicite**      |
+| 5   | Associer `www.universpk.com` au Worker vitrine-upk                                     | **autorisation explicite**      |
 | 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                         |
 | 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                         |
 | 8   | Données structurées `Organization` (après coordonnées)                           | tâche 1                         |
@@ -58,17 +58,18 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 5. Problèmes connus
 
-1. **`www.universpk.com` appartient actuellement au Worker `upk`.** L'associer au projet Pages
+1. **`www.universpk.com` appartient actuellement au Worker `upk`.** Le transférer vers le Worker vitrine-upk
    est une mutation de production : elle exige une autorisation et un plan de retour arrière
    (`docs/DEPLOYMENT.md` §8 et §10).
 2. **Le formulaire ne peut pas envoyer d'e-mail sans secrets.** Sans `TURNSTILE_SECRET_KEY`,
    l'endpoint renvoie 503 : c'est volontaire (échec explicite plutôt que faux succès).
-3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.\n4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
+3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.
+4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
 5. **Lighthouse mesuré en local uniquement** : mobile 94/100/100/100 et desktop
    100/100/100/100 sur l'accueil. La mesure sur le domaine publié reste à faire.
 6. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
-   (`npm install-scripts approve esbuild workerd` si `wrangler pages dev` est nécessaire).
+   (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
 7. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
    `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
    orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
