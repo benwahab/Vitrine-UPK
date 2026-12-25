@@ -1,4 +1,4 @@
-import { usePublicContent, publicPage } from "~/lib/public-content";
+import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/actualites";
 import { ButtonLink } from "~/components/button";
 import { Card } from "~/components/card";
@@ -20,6 +20,7 @@ export const links: Route.LinksFunction = seo.links;
 export default function NewsPage() {
   const { pages, items } = usePublicContent();
   const page = publicPage(pages, "actualites");
+  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
   return (
     <>
       <PageHero
@@ -39,16 +40,15 @@ export default function NewsPage() {
           ).length === 0 ? (
             <Card className="mx-auto max-w-2xl text-center">
               <h2 className="text-lg font-semibold text-ink">
-                Aucune actualité publiée pour le moment
+                {text("empty_title", "Aucune actualité publiée pour le moment")}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-ink">
-                Les actualités sont publiées uniquement lorsqu'une information est confirmée. En
-                attendant, vous pouvez découvrir la plateforme ou nous écrire directement.
+                {text("empty_description", "Les actualités sont publiées uniquement lorsqu'une information est confirmée. En attendant, vous pouvez découvrir nos solutions ou nous écrire directement.")}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <ButtonLink to="/solutions">Découvrir nos solutions</ButtonLink>
+                <ButtonLink to="/solutions">{text("empty_primary_label", "Découvrir nos solutions")}</ButtonLink>
                 <ButtonLink to="/contact" variant="secondary">
-                  Nous contacter
+                  {text("empty_secondary_label", "Nous contacter")}
                 </ButtonLink>
               </div>
             </Card>
