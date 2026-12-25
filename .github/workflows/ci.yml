@@ -46,7 +46,7 @@ jobs:
 
       - name: Format
         run: |
-          npx prettier --write functions/api/admin.ts src/routes/admin.tsx src/worker.ts
+          npx prettier --write functions/api/admin-auth.ts functions/api/admin.ts src/routes/admin.tsx src/worker.ts
           npm run format:check
 
       - name: Tests unitaires
