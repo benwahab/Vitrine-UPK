@@ -75,14 +75,10 @@ export default function AboutPage() {
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                Notre travail couvre tout le parcours d'un projet : comprendre le besoin, concevoir
-                une expérience, développer la solution, la mettre en service et accompagner son
-                évolution.
+                {text("mission_paragraph_1", "Notre travail couvre tout le parcours d'un projet : comprendre le besoin, concevoir une expérience, développer la solution, la mettre en service et accompagner son évolution.")}
               </p>
               <p>
-                Nous développons aussi nos propres produits, que nous exploitons et améliorons
-                continuellement. Votre guide local est l'un des premiers projets issus de cette
-                démarche.
+                {text("mission_paragraph_2", "Nous développons aussi nos propres produits, que nous exploitons et améliorons continuellement. Votre guide local est l'un des premiers projets issus de cette démarche.")}
               </p>
             </div>
           </div>
@@ -100,12 +96,10 @@ export default function AboutPage() {
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                Chaque projet est une occasion d'apprendre, d'innover et de développer des
-                compétences réutilisables dans de nouveaux contextes.
+                {text("vision_paragraph_1", "Chaque projet est une occasion d'apprendre, d'innover et de développer des compétences réutilisables dans de nouveaux contextes.")}
               </p>
               <p>
-                Notre ambition est de bâtir des solutions durables, de développer des collaborations
-                solides et d'accompagner la transformation numérique de nos clients et partenaires.
+                {text("vision_paragraph_2", "Notre ambition est de bâtir des solutions durables, de développer des collaborations solides et d'accompagner la transformation numérique de nos clients et partenaires.")}
               </p>
             </div>
           </div>
@@ -148,9 +142,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink to="/contact">Parler de votre projet</ButtonLink>
+            <ButtonLink to="/contact">{text("cta_primary_label", "Parler de votre projet")}</ButtonLink>
             <ButtonLink to="/realisations" variant="secondary">
-              Nos réalisations
+              {text("cta_secondary_label", "Nos réalisations")}
             </ButtonLink>
           </div>
         </Container>
