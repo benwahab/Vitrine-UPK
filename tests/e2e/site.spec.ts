@@ -2,9 +2,18 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/", heading: /Nous concevons des solutions numériques qui font avancer vos projets/ },
-  { path: "/a-propos", heading: /Une entreprise numérique qui transforme les idées en solutions concrètes/ },
-  { path: "/activites", heading: /Les compétences pour faire aboutir vos projets numériques/ },
+  {
+    path: "/",
+    heading: /Nous concevons des solutions numériques qui font avancer vos projets/,
+  },
+  {
+    path: "/a-propos",
+    heading: /Une entreprise numérique qui transforme les idées en solutions concrètes/,
+  },
+  {
+    path: "/activites",
+    heading: /Les compétences pour faire aboutir vos projets numériques/,
+  },
   { path: "/solutions", heading: /UPK, la plateforme de découverte locale/ },
   { path: "/realisations", heading: /Nos projets/ },
   { path: "/actualites", heading: /Les nouvelles d'Univers PK/ },
