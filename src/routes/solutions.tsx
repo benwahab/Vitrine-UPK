@@ -129,8 +129,7 @@ export default function SolutionsPage() {
             {[
               {
                 title: text("audience_1_title", "Entreprises"),
-                description:
-                  text(
+                description: text(
                     "audience_1_description",
                     "Des outils numériques pour améliorer les opérations, les services et la relation avec les clients.",
                   ),
