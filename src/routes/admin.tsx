@@ -107,7 +107,7 @@ export const meta: Route.MetaFunction = () => [
   { name: "robots", content: "noindex, nofollow" },
 ];
 
-export default function AdminPage() {
+function AdminDashboard() {
   const [data, setData] = useState<AdminData>({
     pages: [],
     items: [],
@@ -1068,5 +1068,171 @@ export default function AdminPage() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+
+export default function AdminPage() {
+  const [authenticated, setAuthenticated] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState<"email" | "code">("email");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    void fetch("/admin/api/auth/session", { credentials: "same-origin" })
+      .then((response) => response.json() as Promise<{ authenticated?: boolean }>)
+      .then((result) => {
+        if (active) setAuthenticated(result.authenticated === true);
+      })
+      .catch(() => {
+        if (active) setError("Impossible de vérifier la session. Réessaie.");
+      })
+      .finally(() => {
+        if (active) setChecking(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function submitAuth(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      const response = await fetch(
+        step === "email" ? "/admin/api/auth/request" : "/admin/api/auth/verify",
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(step === "email" ? { email } : { email, code }),
+        },
+      );
+      const result = (await response.json()) as { error?: string; message?: string };
+      if (!response.ok) throw new Error(result.error ?? "La demande a échoué.");
+      if (step === "email") {
+        setStep("code");
+        setMessage(result.message ?? "Consulte ta boîte e-mail pour recevoir le code.");
+      } else {
+        setAuthenticated(true);
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Une erreur est survenue.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function logout() {
+    await fetch("/admin/api/auth/logout", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    setAuthenticated(false);
+    setStep("email");
+    setCode("");
+    setMessage("Tu es déconnecté.");
+  }
+
+  if (checking) {
+    return (
+      <main className="flex min-h-[80vh] items-center justify-center bg-muted/40 px-5">
+        <p className="text-sm text-muted-ink" role="status">Vérification de la session…</p>
+      </main>
+    );
+  }
+
+  if (!authenticated) {
+    return (
+      <main className="flex min-h-[85vh] items-center justify-center bg-muted/40 px-5 py-12">
+        <section className="w-full max-w-md rounded-3xl border border-line bg-card p-7 shadow-xl sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">Univers PK</p>
+          <h1 className="mt-3 text-2xl font-bold text-ink">Accès à l’administration</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-ink">
+            {step === "email"
+              ? "Saisis ton adresse e-mail administrateur. Nous t’enverrons un code de connexion à usage unique."
+              : "Un code à six chiffres a été envoyé si cette adresse est autorisée. Saisis-le pour ouvrir le tableau de bord."}
+          </p>
+          <form onSubmit={(event) => void submitAuth(event)} className="mt-7 space-y-4">
+            {step === "email" ? (
+              <label className="block text-sm font-medium text-ink">
+                Adresse e-mail
+                <input
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal"
+                  placeholder="adresse@exemple.com"
+                />
+              </label>
+            ) : (
+              <>
+                <p className="rounded-xl bg-muted px-4 py-3 text-sm text-ink">{email}</p>
+                <label className="block text-sm font-medium text-ink">
+                  Code de vérification
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    minLength={6}
+                    maxLength={6}
+                    required
+                    value={code}
+                    onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                    className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3 text-center text-2xl font-semibold tracking-[0.4em]"
+                    placeholder="••••••"
+                  />
+                </label>
+              </>
+            )}
+            {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
+            {message ? <p role="status" className="text-sm text-muted-ink">{message}</p> : null}
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full rounded-xl bg-action px-4 py-3 font-semibold text-action-ink disabled:opacity-50"
+            >
+              {busy ? "Veuillez patienter…" : step === "email" ? "Recevoir mon code" : "Vérifier le code"}
+            </button>
+            {step === "code" ? (
+              <button
+                type="button"
+                onClick={() => { setStep("email"); setCode(""); setError(""); setMessage(""); }}
+                className="w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink"
+              >
+                Changer d’adresse e-mail
+              </button>
+            ) : null}
+          </form>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex items-center justify-end border-b border-line bg-surface px-5 py-3 sm:px-8">
+        <button
+          type="button"
+          onClick={() => void logout()}
+          className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted"
+        >
+          Se déconnecter
+        </button>
+      </div>
+      <AdminDashboard />
+    </>
   );
 }
