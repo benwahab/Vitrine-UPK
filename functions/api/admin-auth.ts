@@ -96,12 +96,18 @@ export async function handleAdminAuth(request: Request, env: AdminAuthEnv): Prom
         const record = { hash: await sha256(email + ":" + code + ":" + env.RATE_LIMIT_SALT), attempts: 0, createdAt: Date.now() };
         await env.RATE_LIMIT.put("admin:otp", JSON.stringify(record), { expirationTtl: OTP_TTL });
         await env.RATE_LIMIT.put("admin:request:cooldown", "1", { expirationTtl: 60 });
-        await env.EMAIL.send({
-          to: ADMIN_EMAIL,
-          from: env.CONTACT_FROM,
-          subject: "Votre code de connexion — Univers PK",
-          text: "Votre code de connexion à l’administration Univers PK est : " + code + "\n\nCe code expire dans 5 minutes et ne peut être utilisé qu’une seule fois. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.",
-        });
+        try {
+          await env.EMAIL.send({
+            to: ADMIN_EMAIL,
+            from: env.CONTACT_FROM,
+            subject: "Votre code de connexion — Univers PK",
+            text: "Votre code de connexion à l’administration Univers PK est : " + code + "\n\nCe code expire dans 5 minutes et ne peut être utilisé qu’une seule fois. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.",
+          });
+        } catch {
+          await env.RATE_LIMIT.delete("admin:otp");
+          await env.RATE_LIMIT.delete("admin:request:cooldown");
+          return json({ error: "Impossible d’envoyer le code pour le moment." }, 502);
+        }
       }
     }
     return json({ ok: true, message: "Si cette adresse est autorisée, un code de connexion vient d’être envoyé." });
