@@ -54,7 +54,7 @@ const marqueeWords = [
   "Partenariats",
 ];
 
-const signals = ["Concevoir", "Développer", "Exploiter"];
+const defaultSignals = ["Concevoir", "Développer", "Exploiter"];
 
 export default function HomePage() {
   const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
@@ -78,8 +78,16 @@ export default function HomePage() {
 
   const copy = (key: string, fallback: string) => {
     const value = homeContent?.content?.[key];
-    return typeof value === "string" ? value : fallback;
+    return typeof value === "string" && value.trim() ? value : fallback;
   };
+  const list = (key: string, fallback: string[]) => {
+    const value = homeContent?.content?.[key];
+    return Array.isArray(value)
+      ? value.filter((entry): entry is string => typeof entry === "string" && entry.trim())
+      : fallback;
+  };
+  const signals = list("companySignals", defaultSignals);
+  const marquee = list("companyMarqueeWords", marqueeWords);
   const companyExpertises = [
     {
       title: copy("companyExpertise1Title", "Conception et conseil numérique"),
@@ -213,7 +221,7 @@ export default function HomePage() {
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
-                {marqueeWords.map((word) => (
+                {marquee.map((word) => ((
                   <span
                     key={`${copy}-${word}`}
                     className="flex items-center gap-8 pr-8 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-muted-ink"
@@ -347,7 +355,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Badge tone="success">{projectStatusLabels[featuredProject.status]}</Badge>
                   <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted-ink">
-                    Projet phare
+                    {copy("projectFeaturedLabel", "Projet phare")}
                   </span>
                 </div>
                 <h3 className="mt-5 text-2xl font-semibold text-ink">{featuredProject.name}</h3>
@@ -370,7 +378,7 @@ export default function HomePage() {
                 </dl>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <ButtonLink to="/realisations" variant="secondary">
-                    Découvrir la réalisation
+                    {copy("projectLinkLabel", "Découvrir la réalisation")}
                   </ButtonLink>
                 </div>
               </div>
