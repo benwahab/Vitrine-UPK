@@ -319,7 +319,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       if (!media) return json({ error: "Image introuvable." }, 404);
       await env.MEDIA_BUCKET.delete(media.object_key);
       await env.CONTENT_DB.prepare("DELETE FROM media_assets WHERE id = ?").bind(mediaMatch[1]).run();
-      await audit(env.CONTENT_DB, actor, "delete", "media", mediaMatch[1]);
+      await audit(env.CONTENT_DB, actor, "delete", "media", mediaMatch[1]!);
       return json({ deleted: true });
     }
 
