@@ -71,7 +71,7 @@ function sessionCookie(token: string, maxAge: number): string {
 }
 
 function originAllowed(request: Request): boolean {
-  return request.headers.get("origin") === "https://www.universpk.com";
+  return request.headers.get("origin") === "https://admin.universpk.com";
 }
 
 async function rateLimit(

@@ -30,11 +30,11 @@ function setup() {
   return { env, values, send };
 }
 
-function post(path: string, body: unknown, cookie?: string) {
-  return new Request("https://www.universpk.com" + path, {
+function post(path: string, body: unknown, cookie?: string, origin = "https://admin.universpk.com") {
+  return new Request("https://admin.universpk.com" + path, {
     method: "POST",
     headers: {
-      origin: "https://www.universpk.com",
+      origin,
       "content-type": "application/json",
       "cf-connecting-ip": "192.0.2.10",
       ...(cookie ? { cookie } : {}),
@@ -67,7 +67,7 @@ describe("authentification administrateur par code e-mail", () => {
     expect(cookie).toContain("Secure");
     const token = cookie.match(/__Host-universpk_admin=([^;]+)/)?.[1];
     expect(token).toBeTruthy();
-    const sessionRequest = new Request("https://www.universpk.com/admin/api/auth/session", {
+    const sessionRequest = new Request("https://admin.universpk.com/admin/api/auth/session", {
       headers: { cookie: "__Host-universpk_admin=" + token },
     });
     expect(await readAdminSession(sessionRequest, env)).toEqual({ email: ADMIN_EMAIL });
@@ -77,6 +77,13 @@ describe("authentification administrateur par code e-mail", () => {
       env,
     );
     expect(replay?.status).toBe(401);
+  });
+
+  it("refuse les requêtes OTP provenant de l'ancien hôte public", async () => {
+    const { env, send } = setup();
+    const response = await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }, undefined, "https://www.universpk.com"), env);
+    expect(response?.status).toBe(403);
+    expect(send).not.toHaveBeenCalled();
   });
 
   it("ne révèle pas si une adresse est autorisée", async () => {

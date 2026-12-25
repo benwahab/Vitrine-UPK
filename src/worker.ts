@@ -104,7 +104,34 @@ async function isMaintenanceEnabled(env: VitrineEnv): Promise<boolean> {
  */
 const worker = {
   async fetch(request: Request, env: VitrineEnv): Promise<Response> {
-    const url = new URL(request.url);
+    let url = new URL(request.url);
+    const hostname = url.hostname.toLowerCase();
+
+    if (
+      hostname === "www.universpk.com" &&
+      (url.pathname === "/admin" || url.pathname === "/admin/") &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const destination = new URL("https://admin.universpk.com/");
+      destination.search = url.search;
+      return Response.redirect(destination, 301);
+    }
+
+    if (hostname === "admin.universpk.com") {
+      if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) {
+        url = new URL("/admin", url);
+        request = new Request(url, request);
+      }
+      if (url.pathname.startsWith("/admin/api/")) return handleAdminApi(request, env);
+      if (
+        url.pathname === "/admin" ||
+        url.pathname.startsWith("/admin/") ||
+        url.pathname.startsWith("/assets/") ||
+        url.pathname === "/favicon.ico" ||
+        url.pathname === "/robots.txt"
+      ) return env.ASSETS.fetch(request);
+      return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    }
 
     if (url.pathname.startsWith("/admin")) {
       if (url.pathname.startsWith("/admin/api/")) return handleAdminApi(request, env);

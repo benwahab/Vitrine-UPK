@@ -35,7 +35,7 @@ export interface AdminEnv extends AdminAuthEnv {
   MEDIA_BUCKET: MediaBucket;
 }
 
-const SITE_ORIGIN = "https://www.universpk.com";
+const ADMIN_ORIGIN = "https://admin.universpk.com";
 const MAX_JSON_BYTES = 1_000_000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
@@ -251,7 +251,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
   const session = await readAdminSession(request, env);
   if (!session) return json({ error: "Session administrateur requise." }, 401);
   const actor = session.email;
-  if (method !== "GET" && request.headers.get("origin") !== SITE_ORIGIN) {
+  if (method !== "GET" && request.headers.get("origin") !== ADMIN_ORIGIN) {
     return json({ error: "Origine non autorisée." }, 403);
   }
 
