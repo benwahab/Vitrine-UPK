@@ -717,7 +717,7 @@ export default function AdminPage() {
                       <button type="button" onClick={() => setPreviewOpen(true)} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted">Aperçu</button>
                       <button
                         type="button"
-                        onClick={() => setDraft(null)
+                        onClick={() => setDraft(null)}
                         className="text-sm text-muted-ink hover:text-ink"
                       >
                         Fermer
