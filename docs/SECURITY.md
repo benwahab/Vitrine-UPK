@@ -78,21 +78,27 @@ Aucun CAPTCHA visible n'est affiché tant que Turnstile fonctionne en mode invis
 
 ## 7. En-têtes HTTP (`public/_headers`)
 
-| En-tête                      | Valeur                                                                                                                                                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Content-Security-Policy`    | `default-src 'self'` ; `script-src 'self' https://challenges.cloudflare.com` ; `style-src 'self' 'unsafe-inline'` ; `img-src 'self' data:` ; `connect-src 'self' https://challenges.cloudflare.com` ; `frame-ancestors 'none'` ; `object-src 'none'` |
-| `Strict-Transport-Security`  | `max-age=31536000; includeSubDomains`                                                                                                                                                                                                                |
-| `X-Content-Type-Options`     | `nosniff`                                                                                                                                                                                                                                            |
-| `X-Frame-Options`            | `DENY`                                                                                                                                                                                                                                               |
-| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                                                                                                                                                                                                    |
-| `Permissions-Policy`         | `geolocation=(), microphone=(), camera=(), payment=()`                                                                                                                                                                                               |
-| `Cross-Origin-Opener-Policy` | `same-origin`                                                                                                                                                                                                                                        |
+| En-tête                      | Valeur                                                                                                                                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Content-Security-Policy`    | `default-src 'self'` ; `script-src 'self' <empreintes sha256 des scripts inline> https://challenges.cloudflare.com` ; `style-src 'self' 'unsafe-inline'` ; `img-src 'self' data:` ; `connect-src 'self' https://challenges.cloudflare.com` ; `frame-ancestors 'none'` ; `object-src 'none'` |
+| `Strict-Transport-Security`  | `max-age=31536000; includeSubDomains`                                                                                                                                                                                                                                                       |
+| `X-Content-Type-Options`     | `nosniff`                                                                                                                                                                                                                                                                                   |
+| `X-Frame-Options`            | `DENY`                                                                                                                                                                                                                                                                                      |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                                                                                                                                                                                                                                           |
+| `Permissions-Policy`         | `geolocation=(), microphone=(), camera=(), payment=()`                                                                                                                                                                                                                                      |
+| `Cross-Origin-Opener-Policy` | `same-origin`                                                                                                                                                                                                                                                                               |
 
 Remarques :
 
-- `'unsafe-inline'` n'est autorisé que pour les **styles** (attribut `style` de la page
-  d'accueil). Aucun script inline n'est utilisé : le thème est appliqué par
-  `public/theme-init.js`, fichier séparé, précisément pour rester compatible avec cette CSP.
+- `'unsafe-inline'` n'est autorisé que pour les **styles** (attribut `style` des visuels).
+  Aucun `'unsafe-inline'` n'est accordé aux scripts.
+- React Router écrit le contexte d'hydratation dans des scripts inline : `scripts/postbuild.mjs`
+  calcule l'empreinte SHA-256 de chacun d'eux (toutes pages confondues) et l'ajoute à
+  `script-src` dans `build/client/_headers`. Sans ces empreintes, le navigateur bloque
+  l'hydratation et la page reste inerte malgré un rendu correct. La CI vérifie leur présence.
+- Cloudflare Web Analytics est injecté par la zone sur les réponses HTML ; la CSP le bloque
+  volontairement (aucun traceur tiers sans consentement). Le seul effet visible est un message
+  dans la console du navigateur.
 - La CSP doit être revérifiée si Turnstile ou un outil d'analyse est ajouté.
 - `X-Frame-Options: DENY` et `frame-ancestors 'none'` empêchent toute intégration du site dans
   une iframe tierce.

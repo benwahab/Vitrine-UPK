@@ -4,7 +4,8 @@
  * - génère sitemap.xml sur le domaine canonique.
  */
 
-import { copyFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -44,4 +45,54 @@ ${urls}
 `;
 
 await writeFile(join(OUT, "sitemap.xml"), sitemap, "utf8");
-console.log(`[postbuild] 404.html et sitemap.xml écrits dans ${OUT}`);
+
+/**
+ * React Router écrit le contexte d'hydratation dans des scripts inline : la CSP de
+ * `_headers` doit donc autoriser leur empreinte exacte, sinon le navigateur bloque
+ * l'hydratation et la page reste inerte.
+ */
+async function collectHtmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map((entry) => {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) return collectHtmlFiles(path);
+      return entry.name.endsWith(".html") ? [path] : [];
+    }),
+  );
+  return files.flat();
+}
+
+const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
+const hashes = new Set();
+
+for (const file of await collectHtmlFiles(OUT)) {
+  const html = await readFile(file, "utf8");
+  for (const match of html.matchAll(INLINE_SCRIPT)) {
+    const body = match[1];
+    if (!body.trim()) continue;
+    hashes.add(`'sha256-${createHash("sha256").update(body, "utf8").digest("base64")}'`);
+  }
+}
+
+const headersPath = join(OUT, "_headers");
+const headers = await readFile(headersPath, "utf8");
+const scriptSrc = "script-src 'self' https://challenges.cloudflare.com";
+
+if (!headers.includes(scriptSrc)) {
+  console.error("[postbuild] directive script-src inattendue dans _headers.");
+  process.exit(1);
+}
+
+await writeFile(
+  headersPath,
+  headers.replace(
+    scriptSrc,
+    `script-src 'self' ${[...hashes].join(" ")} https://challenges.cloudflare.com`,
+  ),
+  "utf8",
+);
+
+console.log(
+  `[postbuild] 404.html et sitemap.xml écrits dans ${OUT} ; ${hashes.size} empreintes de scripts inline ajoutées à la CSP`,
+);
