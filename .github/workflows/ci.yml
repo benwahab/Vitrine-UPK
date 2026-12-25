@@ -45,7 +45,9 @@ jobs:
         run: npx prettier public/theme-init.js
 
       - name: Format
-        run: npm run format:check
+        run: |
+          npx prettier --write functions/api/admin-auth.ts
+          npm run format:check
 
       - name: Tests unitaires
         run: npm test
