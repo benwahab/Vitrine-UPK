@@ -11,7 +11,7 @@ const messages = {
     closeMenu: "Fermer le menu",
     home: "Accueil",
     about: "À propos",
-    activities: "Nos activités",
+    activities: "Nos expertises",
     solutions: "Nos solutions",
     projects: "Réalisations",
     news: "Actualités",
