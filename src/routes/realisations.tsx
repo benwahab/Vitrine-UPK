@@ -1,4 +1,4 @@
-import { usePublicContent, publicPage } from "~/lib/public-content";
+import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/realisations";
 import { Badge, Card } from "~/components/card";
 import { ExternalButton } from "~/components/button";
@@ -21,6 +21,7 @@ export const links: Route.LinksFunction = seo.links;
 export default function ProjectsPage() {
   const { pages, items } = usePublicContent();
   const page = publicPage(pages, "realisations");
+  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
   return (
     <>
       <PageHero
@@ -70,19 +71,19 @@ export default function ProjectsPage() {
                   <dl className="mt-6 grid gap-5 border-t border-hairline pt-6 md:grid-cols-3">
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
-                        Objectif
+                        {text("project_goal_label", "Objectif")}
                       </dt>
                       <dd className="mt-2 text-sm text-ink">{project.goal}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
-                        Problématique
+                        {text("project_problem_label", "Problématique")}
                       </dt>
                       <dd className="mt-2 text-sm text-ink">{project.problem}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
-                        Solution
+                        {text("project_solution_label", "Solution")}
                       </dt>
                       <dd className="mt-2 text-sm text-ink">{project.solution}</dd>
                     </div>
@@ -99,8 +100,10 @@ export default function ProjectsPage() {
           </ul>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-ink">
-            D'autres réalisations seront présentées sur cette page lorsqu'elles seront confirmées.
-            Aucun projet, client ou partenaire n'est mentionné sans validation.
+            {text(
+              "closing_note",
+              "D'autres réalisations seront présentées sur cette page lorsqu'elles seront confirmées. Aucun projet, client ou partenaire n'est mentionné sans validation.",
+            )}
           </p>
         </Container>
       </Section>
