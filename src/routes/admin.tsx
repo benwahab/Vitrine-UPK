@@ -149,7 +149,8 @@ export default function AdminPage() {
 
   const entries = useMemo(() => {
     if (activeTab === "media" || activeTab === "settings") return [];
-    const source = activeTab === "pages" ? data.pages : data.items.filter((item) => item.type === activeTab);
+    const source =
+      activeTab === "pages" ? data.pages : data.items.filter((item) => item.type === activeTab);
     return statusFilter === "all" ? source : source.filter((entry) => entry.status === statusFilter);
   }, [activeTab, data, statusFilter]);
 
@@ -685,7 +686,9 @@ export default function AdminPage() {
                     </h2>
                     <p className="mt-1 text-xs text-muted-ink">{entries.length} élément(s)</p>
                   </div>
-                  <label className="sr-only" htmlFor="admin-status-filter">Filtrer par statut</label>
+                  <label className="sr-only" htmlFor="admin-status-filter">
+                    Filtrer par statut
+                  </label>
                   <select
                     id="admin-status-filter"
                     value={statusFilter}
