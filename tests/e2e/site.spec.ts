@@ -163,3 +163,30 @@ test.describe("mouvement", () => {
     await context.close();
   });
 });
+
+
+test("l’administration demande un code e-mail avant d’afficher le tableau de bord", async ({ page }) => {
+  await page.route("**/admin/api/auth/session", (route) =>
+    route.fulfill({ json: { authenticated: false, email: null } }),
+  );
+  await page.route("**/admin/api/auth/request", (route) =>
+    route.fulfill({ json: { ok: true, message: "Un code vient d’être envoyé." } }),
+  );
+  await page.route("**/admin/api/auth/verify", (route) =>
+    route.fulfill({ json: { ok: true } }),
+  );
+  await page.route("**/admin/api/content", (route) =>
+    route.fulfill({ json: { pages: [], items: [], media: [], settings: [] } }),
+  );
+
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { name: "Accès à l’administration" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Administration de la vitrine" })).toHaveCount(0);
+  await page.getByLabel("Adresse e-mail").fill("universpk1@gmail.com");
+  await page.getByRole("button", { name: "Recevoir mon code" }).click();
+  await expect(page.getByText("Un code vient d’être envoyé.")).toBeVisible();
+  await page.getByLabel("Code de vérification").fill("123456");
+  await page.getByRole("button", { name: "Vérifier le code" }).click();
+  await expect(page.getByRole("heading", { name: "Administration de la vitrine" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Se déconnecter" })).toBeVisible();
+});
