@@ -25,7 +25,11 @@ export default function ActivitiesPage() {
   const expertiseItems = activities.map((activity, index) => ({
     title: text(`expertise_${index + 1}_title`, activity.title),
     description: text(`expertise_${index + 1}_description`, activity.description),
-    highlights: activity.highlights,
+    highlights: Array.isArray(page?.content[`expertise_${index + 1}_highlights`])
+      ? (page.content[`expertise_${index + 1}_highlights`] as unknown[]).filter(
+          (highlight): highlight is string => typeof highlight === "string",
+        )
+      : activity.highlights,
   }));
 
   return (
