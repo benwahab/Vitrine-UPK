@@ -3,11 +3,11 @@ import type { Route } from "./+types/home";
 import { Link } from "react-router";
 import { AmbientGlobe } from "~/components/ambient-globe";
 import { Badge, Card, CardMedia, CardText, CardTitle } from "~/components/card";
-import { ButtonLink, ExternalButton } from "~/components/button";
+import { ButtonLink } from "~/components/button";
 import { Container } from "~/components/container";
 import { Section, SectionHeading } from "~/components/section";
 import { projectStatusLabels, projects } from "~/content/content";
-import { APP_URL, site } from "~/content/site";
+import { site } from "~/content/site";
 import { buildSeo, seoLinkDescriptors, seoMetaDescriptors } from "~/lib/seo";
 
 export function meta(): ReturnType<Route.MetaFunction> {
