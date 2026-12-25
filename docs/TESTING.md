@@ -116,7 +116,7 @@ Mesure sur le domaine publié (`https://www.universpk.com`, 25 décembre 2026) :
 
 | Page | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
 | ---- | ------- | ----------: | ------------: | ---------------: | --: |
-| `/`  | mobile  |      **91** |       **100** |           **93** | 100 |
+| `/`  | mobile  |   **89-91** |       **100** |           **93** | 100 |
 | `/`  | desktop |      **99** |       **100** |           **93** | 100 |
 
 LCP 2,97 s (mobile) et 0,75 s (desktop), CLS 0. Les 93 en bonnes pratiques viennent

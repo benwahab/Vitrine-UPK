@@ -98,21 +98,28 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    View Transitions, keyframes), sans bibliothèque ni écouteur de défilement. Le titre du héros
    n'est pas animé sur mobile pour préserver le LCP. Voir `docs/ARCHITECTURE.md` §5.4.
 7. **Lighthouse** : en local, accueil mobile 94/100/96/100 et desktop 100/100/96/100 (CLS 0).
-   Sur le domaine publié le 25/12/2026 : mobile 91/100/93/100, desktop 99/100/93/100.
+   Sur le domaine publié le 25/12/2026, après la couche de mouvement : mobile 89-91/100/93/100,
+   desktop 99/100/93/100 (LCP 3,1 s, TTFB 40 ms). Le budget restant est consommé par le CSS
+   (43 Ko) et la police Inter (48 Ko) sous étranglement 4G simulé.
    Le 93 en bonnes pratiques vient de deux scripts injectés par la zone Cloudflare que la CSP
    bloque volontairement (voir `docs/TESTING.md` §6).
-8. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
+8. **Ne pas inliner la feuille de style dans le HTML.** Tentative faite le 25/12/2026 :
+   remplacer le `<link rel="stylesheet">` par un `<style>` dans chaque page pré-rendue casse
+   l'hydratation (React Router possède ce lien via `links()` ; erreur React #418, bascule de
+   thème et menu inertes). L'optimisation a été annulée. Si le LCP doit encore baisser,
+   passer par un sous-ensemble critique en plus du lien, jamais à sa place.
+9. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-9. **Tableau de bord `/admin` autorisé par le propriétaire (25/12/2026).** La branche `main`
-   contient une route `/admin` (gestion des pages, contenus, médias), une base D1
-   (`migrations/0001_admin_content.sql`) et `/api/public/content` qui alimente le site. Le
-   cahier des charges §6 interdisait tout dashboard : le propriétaire a levé cette règle pour
-   pouvoir gérer les informations affichées. Les tables créées sont `site_pages`,
-   `page_translations`, `content_items`, `content_translations`, `media_assets`, `site_settings`
-   et `admin_audit_log` : **aucune table de messages de contact**, le §7.6 (aucun stockage des
-   demandes) reste donc respecté. L'authentification de l'admin et la rétention des données du
-   dashboard restent à documenter dans `docs/SECURITY.md`.
-10. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
+10. **Tableau de bord `/admin` autorisé par le propriétaire (25/12/2026).** La branche `main`
+    contient une route `/admin` (gestion des pages, contenus, médias), une base D1
+    (`migrations/0001_admin_content.sql`) et `/api/public/content` qui alimente le site. Le
+    cahier des charges §6 interdisait tout dashboard : le propriétaire a levé cette règle pour
+    pouvoir gérer les informations affichées. Les tables créées sont `site_pages`,
+    `page_translations`, `content_items`, `content_translations`, `media_assets`, `site_settings`
+    et `admin_audit_log` : **aucune table de messages de contact**, le §7.6 (aucun stockage des
+    demandes) reste donc respecté. L'authentification de l'admin et la rétention des données du
+    dashboard restent à documenter dans `docs/SECURITY.md`.
+11. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
     `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
     orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
 
