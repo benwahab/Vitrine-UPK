@@ -84,14 +84,20 @@ export default function ContactPage() {
                 ) : null}
               </dl>
               <p className="mt-4 text-xs leading-relaxed text-muted-ink">
-                {text("contact_details_note", "Le téléphone, WhatsApp et l'adresse postale seront affichés dès qu'ils seront confirmés.")}
+                {text(
+                  "contact_details_note",
+                  "Le téléphone, WhatsApp et l'adresse postale seront affichés dès qu'ils seront confirmés.",
+                )}
               </p>
             </Card>
 
             <Card>
               <h2 className="text-base font-semibold text-ink">{text("contact_product_title", "Un de nos produits")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-ink">
-                {text("contact_product_description", "Découvrez également l'un des premiers produits conçus et exploités par Univers PK.")}
+                {text(
+                  "contact_product_description",
+                  "Découvrez également l'un des premiers produits conçus et exploités par Univers PK.",
+                )}
               </p>
               <a
                 href={APP_URL}
