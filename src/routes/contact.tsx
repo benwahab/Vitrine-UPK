@@ -28,7 +28,7 @@ export default function ContactPage() {
         title={page?.title || "Écrire à Univers PK"}
         description={
           page?.description ||
-          "Une question, une suggestion, une correction ou un partenariat ? Le formulaire transmet votre message directement à l'équipe."
+          "Vous souhaitez faire développer une solution numérique, obtenir des informations sur Univers PK ou proposer un partenariat ? Écrivez-nous : notre équipe vous répondra."
         }
       />
 
