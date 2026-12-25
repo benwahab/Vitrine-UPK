@@ -1,4 +1,4 @@
-import { ADMIN_EMAIL, handleAdminAuth, readAdminSession, type AdminAuthEnv } from "./admin-auth";
+import { handleAdminAuth, readAdminSession, type AdminAuthEnv } from "./admin-auth";
 type Locale = "fr" | "en" | "ar";
 type ContentStatus = "draft" | "published" | "archived";
 
