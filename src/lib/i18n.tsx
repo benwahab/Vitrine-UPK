@@ -22,7 +22,7 @@ const messages = {
     privacy: "Politique de confidentialité",
     appLink: "Découvrir notre première application",
     rights: "Tous droits réservés.",
-    appAvailable: "L'application UPK est disponible sur universpk.com.",
+    appAvailable: "Notre première application est accessible sur universpk.com.",
     optional: "(facultatif)",
   },
   en: {
