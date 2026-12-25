@@ -126,6 +126,8 @@ export default function AdminPage() {
   const [notice, setNotice] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageAlt, setImageAlt] = useState("");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [deletingMediaId, setDeletingMediaId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -351,6 +353,14 @@ export default function AdminPage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function deleteMedia(id: string) {
+    if (!window.confirm("Supprimer définitivement cette image de la médiathèque ?")) return;
+    setDeletingMediaId(id); setError(""); setNotice("");
+    try { await api(`/admin/api/media/${id}`, { method: "DELETE" }); setNotice("Image supprimée de la médiathèque."); await refresh(); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Impossible de supprimer cette image."); }
+    finally { setDeletingMediaId(null); }
   }
 
   async function saveSetting(event: FormEvent<HTMLFormElement>) {
@@ -615,6 +625,7 @@ export default function AdminPage() {
                     <p className="mt-1 text-xs text-muted-ink">
                       {Math.ceil(media.sizeBytes / 1024)} Ko · {media.contentType}
                     </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => void navigator.clipboard.writeText(`/media/${media.id}`)}
@@ -622,6 +633,8 @@ export default function AdminPage() {
                     >
                       Copier l’adresse du média
                     </button>
+                    <button type="button" disabled={deletingMediaId === media.id} onClick={() => void deleteMedia(media.id)} className="text-xs font-semibold text-danger hover:underline disabled:opacity-50">{deletingMediaId === media.id ? "Suppression…" : "Supprimer"}</button>
+                    </div>
                   </article>
                 ))}
                 {data.media.length === 0 ? (
@@ -700,13 +713,16 @@ export default function AdminPage() {
                           {draft.kind === "page" ? "Page éditoriale" : typeNames[draft.type]}
                         </p>
                       </div>
+                      <div className="flex items-center gap-3">
+                      <button type="button" onClick={() => setPreviewOpen(true)} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted">Aperçu</button>
                       <button
                         type="button"
-                        onClick={() => setDraft(null)}
+                        onClick={() => setDraft(null)
                         className="text-sm text-muted-ink hover:text-ink"
                       >
                         Fermer
                       </button>
+                      </div>
                     </div>
 
                     {draft.kind === "item" ? (
@@ -944,6 +960,15 @@ export default function AdminPage() {
           )}
         </section>
       </div>
+      {previewOpen && draft ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="draft-preview-title">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-surface p-6 shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-line pb-4"><div><p className="text-xs font-bold uppercase tracking-wider text-brand-text">Aperçu non publié</p><h2 id="draft-preview-title" className="mt-1 text-xl font-bold text-ink">{draft.slug || "Nouveau contenu"}</h2></div><button type="button" onClick={() => setPreviewOpen(false)} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink">Fermer</button></div>
+            <article className="mt-6"><p className="text-sm font-semibold text-brand-text">{draft.translations[activeLocale].eyebrow}</p><h1 className="mt-2 text-3xl font-bold text-ink">{draft.translations[activeLocale].title || "Titre non renseigné"}</h1>{draft.translations[activeLocale].summary ? <p className="mt-3 text-lg text-muted-ink">{draft.translations[activeLocale].summary}</p> : null}<p className="mt-4 whitespace-pre-wrap leading-relaxed text-ink">{draft.translations[activeLocale].description || "Aucune description renseignée."}</p><pre className="mt-5 overflow-x-auto rounded-xl bg-muted p-4 text-xs text-ink">{draft.translations[activeLocale].content}</pre></article>
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted-ink">Aperçu privé à cette session. Rien n’est publié avant l’enregistrement avec le statut « Publié ».</p>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
