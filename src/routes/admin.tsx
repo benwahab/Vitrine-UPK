@@ -357,17 +357,27 @@ export default function AdminPage() {
 
   async function deleteMedia(id: string) {
     if (!window.confirm("Supprimer définitivement cette image de la médiathèque ?")) return;
-    setDeletingMediaId(id); setError(""); setNotice("");
-    try { await api(`/admin/api/media/${id}`, { method: "DELETE" }); setNotice("Image supprimée de la médiathèque."); await refresh(); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : "Impossible de supprimer cette image."); }
-    finally { setDeletingMediaId(null); }
+    setDeletingMediaId(id);
+    setError("");
+    setNotice("");
+    try {
+      await api(`/admin/api/media/${id}`, { method: "DELETE" });
+      setNotice("Image supprimée de la médiathèque.");
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Impossible de supprimer cette image.");
+    } finally {
+      setDeletingMediaId(null);
+    }
   }
 
   async function saveSetting(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const key = settingKey.trim();
     if (!/^[a-z0-9_-]{1,80}$/.test(key)) {
-      setError("La clé doit contenir uniquement des lettres minuscules, chiffres, tirets ou tirets bas.");
+      setError(
+        "La clé doit contenir uniquement des lettres minuscules, chiffres, tirets ou tirets bas.",
+      );
       return;
     }
     let value: unknown;
@@ -413,7 +423,10 @@ export default function AdminPage() {
 
   function startNew() {
     const kind: Kind = activeTab === "pages" ? "page" : "item";
-    const type: ItemType = activeTab === "pages" || activeTab === "media" || activeTab === "settings" ? "activity" : activeTab;
+    const type: ItemType =
+      activeTab === "pages" || activeTab === "media" || activeTab === "settings"
+        ? "activity"
+        : activeTab;
     setDraft(emptyDraft(kind, type));
     setSelectedId(null);
     setActiveLocale("fr");
@@ -504,7 +517,10 @@ export default function AdminPage() {
                   Enregistre les paramètres structurés utilisés par les fonctions du site.
                 </p>
               </div>
-              <form onSubmit={(event) => void saveSetting(event)} className="rounded-2xl border border-line bg-card p-5">
+              <form
+                onSubmit={(event) => void saveSetting(event)}
+                className="rounded-2xl border border-line bg-card p-5"
+              >
                 <h3 className="font-semibold text-ink">Ajouter ou modifier un paramètre</h3>
                 <div className="mt-4 grid gap-4">
                   <label className="block text-sm font-medium text-ink">
@@ -540,7 +556,10 @@ export default function AdminPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setSettingKey(""); setSettingValue("{}"); }}
+                    onClick={() => {
+                      setSettingKey("");
+                      setSettingValue("{}");
+                    }}
                     className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink"
                   >
                     Nouveau
@@ -548,7 +567,9 @@ export default function AdminPage() {
                 </div>
               </form>
               <div className="rounded-2xl border border-line bg-card p-5">
-                <h3 className="font-semibold text-ink">Paramètres enregistrés ({data.settings.length})</h3>
+                <h3 className="font-semibold text-ink">
+                  Paramètres enregistrés ({data.settings.length})
+                </h3>
                 <div className="mt-4 space-y-2">
                   {data.settings.map((setting) => (
                     <button
@@ -557,11 +578,15 @@ export default function AdminPage() {
                       onClick={() => editSetting(setting)}
                       className="w-full rounded-xl border border-line p-3 text-left hover:bg-muted"
                     >
-                      <span className="block font-mono text-sm font-semibold text-ink">{setting.key}</span>
+                      <span className="block font-mono text-sm font-semibold text-ink">
+                        {setting.key}
+                      </span>
                       <span className="mt-1 block truncate font-mono text-xs text-muted-ink">
                         {displaySettingValue(setting.value)}
                       </span>
-                      <span className="mt-2 block text-xs font-semibold text-brand-text">Modifier ce paramètre</span>
+                      <span className="mt-2 block text-xs font-semibold text-brand-text">
+                        Modifier ce paramètre
+                      </span>
                     </button>
                   ))}
                   {data.settings.length === 0 ? (
@@ -626,14 +651,21 @@ export default function AdminPage() {
                       {Math.ceil(media.sizeBytes / 1024)} Ko · {media.contentType}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => void navigator.clipboard.writeText(`/media/${media.id}`)}
-                      className="mt-2 text-xs font-semibold text-brand-text hover:underline"
-                    >
-                      Copier l’adresse du média
-                    </button>
-                    <button type="button" disabled={deletingMediaId === media.id} onClick={() => void deleteMedia(media.id)} className="text-xs font-semibold text-danger hover:underline disabled:opacity-50">{deletingMediaId === media.id ? "Suppression…" : "Supprimer"}</button>
+                      <button
+                        type="button"
+                        onClick={() => void navigator.clipboard.writeText(`/media/${media.id}`)}
+                        className="mt-2 text-xs font-semibold text-brand-text hover:underline"
+                      >
+                        Copier l’adresse du média
+                      </button>
+                      <button
+                        type="button"
+                        disabled={deletingMediaId === media.id}
+                        onClick={() => void deleteMedia(media.id)}
+                        className="text-xs font-semibold text-danger hover:underline disabled:opacity-50"
+                      >
+                        {deletingMediaId === media.id ? "Suppression…" : "Supprimer"}
+                      </button>
                     </div>
                   </article>
                 ))}
@@ -714,14 +746,20 @@ export default function AdminPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-3">
-                      <button type="button" onClick={() => setPreviewOpen(true)} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted">Aperçu</button>
-                      <button
-                        type="button"
-                        onClick={() => setDraft(null)}
-                        className="text-sm text-muted-ink hover:text-ink"
-                      >
-                        Fermer
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewOpen(true)}
+                          className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted"
+                        >
+                          Aperçu
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDraft(null)}
+                          className="text-sm text-muted-ink hover:text-ink"
+                        >
+                          Fermer
+                        </button>
                       </div>
                     </div>
 
@@ -961,11 +999,53 @@ export default function AdminPage() {
         </section>
       </div>
       {previewOpen && draft ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="draft-preview-title">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="draft-preview-title"
+        >
           <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-surface p-6 shadow-2xl">
-            <div className="flex items-center justify-between gap-3 border-b border-line pb-4"><div><p className="text-xs font-bold uppercase tracking-wider text-brand-text">Aperçu non publié</p><h2 id="draft-preview-title" className="mt-1 text-xl font-bold text-ink">{draft.slug || "Nouveau contenu"}</h2></div><button type="button" onClick={() => setPreviewOpen(false)} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink">Fermer</button></div>
-            <article className="mt-6"><p className="text-sm font-semibold text-brand-text">{draft.translations[activeLocale].eyebrow}</p><h1 className="mt-2 text-3xl font-bold text-ink">{draft.translations[activeLocale].title || "Titre non renseigné"}</h1>{draft.translations[activeLocale].summary ? <p className="mt-3 text-lg text-muted-ink">{draft.translations[activeLocale].summary}</p> : null}<p className="mt-4 whitespace-pre-wrap leading-relaxed text-ink">{draft.translations[activeLocale].description || "Aucune description renseignée."}</p><pre className="mt-5 overflow-x-auto rounded-xl bg-muted p-4 text-xs text-ink">{draft.translations[activeLocale].content}</pre></article>
-            <p className="mt-5 border-t border-line pt-4 text-xs text-muted-ink">Aperçu privé à cette session. Rien n’est publié avant l’enregistrement avec le statut « Publié ».</p>
+            <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-text">
+                  Aperçu non publié
+                </p>
+                <h2 id="draft-preview-title" className="mt-1 text-xl font-bold text-ink">
+                  {draft.slug || "Nouveau contenu"}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink"
+              >
+                Fermer
+              </button>
+            </div>
+            <article className="mt-6">
+              <p className="text-sm font-semibold text-brand-text">
+                {draft.translations[activeLocale].eyebrow}
+              </p>
+              <h1 className="mt-2 text-3xl font-bold text-ink">
+                {draft.translations[activeLocale].title || "Titre non renseigné"}
+              </h1>
+              {draft.translations[activeLocale].summary ? (
+                <p className="mt-3 text-lg text-muted-ink">
+                  {draft.translations[activeLocale].summary}
+                </p>
+              ) : null}
+              <p className="mt-4 whitespace-pre-wrap leading-relaxed text-ink">
+                {draft.translations[activeLocale].description || "Aucune description renseignée."}
+              </p>
+              <pre className="mt-5 overflow-x-auto rounded-xl bg-muted p-4 text-xs text-ink">
+                {draft.translations[activeLocale].content}
+              </pre>
+            </article>
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted-ink">
+              Aperçu privé à cette session. Rien n’est publié avant l’enregistrement avec le statut
+              « Publié ».
+            </p>
           </div>
         </div>
       ) : null}

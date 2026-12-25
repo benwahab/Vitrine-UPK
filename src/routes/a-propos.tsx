@@ -42,9 +42,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow={page?.eyebrow || "À propos"}
-        title={
-          page?.title || "Rapprocher les personnes des services qui les entourent"
-        }
+        title={page?.title || "Rapprocher les personnes des services qui les entourent"}
         description={
           page?.description ||
           "Univers PK conçoit et exploite une plateforme numérique de découverte locale. Notre travail consiste à rendre l'offre de proximité lisible, accessible et à jour."
@@ -58,11 +56,7 @@ export default function AboutPage() {
               id="mission"
               align="left"
               eyebrow={publicPageText(page, "mission_eyebrow", "Mission")}
-              title={publicPageText(
-                page,
-                "mission_title",
-                "Rendre le local facile à trouver",
-              )}
+              title={publicPageText(page, "mission_title", "Rendre le local facile à trouver")}
               description={publicPageText(
                 page,
                 "mission_intro",
@@ -88,11 +82,7 @@ export default function AboutPage() {
               id="vision"
               align="left"
               eyebrow={publicPageText(page, "vision_eyebrow", "Vision")}
-              title={publicPageText(
-                page,
-                "vision_title",
-                "Un point de départ, pas une limite",
-              )}
+              title={publicPageText(page, "vision_title", "Un point de départ, pas une limite")}
               description={publicPageText(
                 page,
                 "vision_intro",

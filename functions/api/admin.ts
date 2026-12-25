@@ -315,10 +315,13 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
     const mediaMatch = path.match(/^\/admin\/api\/media\/([a-f0-9-]{36})$/);
     if (method === "DELETE" && mediaMatch) {
       const media = await env.CONTENT_DB.prepare("SELECT object_key FROM media_assets WHERE id = ?")
-        .bind(mediaMatch[1]).first<{ object_key: string }>();
+        .bind(mediaMatch[1])
+        .first<{ object_key: string }>();
       if (!media) return json({ error: "Image introuvable." }, 404);
       await env.MEDIA_BUCKET.delete(media.object_key);
-      await env.CONTENT_DB.prepare("DELETE FROM media_assets WHERE id = ?").bind(mediaMatch[1]).run();
+      await env.CONTENT_DB.prepare("DELETE FROM media_assets WHERE id = ?")
+        .bind(mediaMatch[1])
+        .run();
       await audit(env.CONTENT_DB, actor, "delete", "media", mediaMatch[1]!);
       return json({ deleted: true });
     }

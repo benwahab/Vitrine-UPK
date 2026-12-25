@@ -78,8 +78,7 @@ export default function ActivitiesPage() {
               page,
               "footer_note",
               "Pour savoir comment ces activités se traduisent dans le produit, consultez la page",
-            )}
-            {" "}
+            )}{" "}
             <Link to="/solutions" className="font-semibold text-brand-text hover:underline">
               Nos solutions
             </Link>
