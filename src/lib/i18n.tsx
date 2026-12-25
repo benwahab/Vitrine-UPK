@@ -55,7 +55,7 @@ const messages = {
     closeMenu: "إغلاق القائمة",
     home: "الرئيسية",
     about: "من نحن",
-    activities: "أنشطتنا",
+    activities: "خبراتنا",
     solutions: "حلولنا",
     projects: "إنجازاتنا",
     news: "الأخبار",
