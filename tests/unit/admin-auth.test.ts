@@ -1,16 +1,27 @@
 import { describe, expect, it, vi } from "vitest";
-import { ADMIN_EMAIL, handleAdminAuth, readAdminSession, type AdminAuthEnv } from "../../functions/api/admin-auth";
+import {
+  ADMIN_EMAIL,
+  handleAdminAuth,
+  readAdminSession,
+  type AdminAuthEnv,
+} from "../../functions/api/admin-auth";
 
 function setup() {
   const values = new Map<string, string>();
-  const send = vi.fn(async (message: { to: string; from: string; subject: string; text: string }) => {
-    void message;
-  });
+  const send = vi.fn(
+    async (message: { to: string; from: string; subject: string; text: string }) => {
+      void message;
+    },
+  );
   const env: AdminAuthEnv = {
     RATE_LIMIT: {
       get: async (key) => values.get(key) ?? null,
-      put: async (key, value) => { values.set(key, value); },
-      delete: async (key) => { values.delete(key); },
+      put: async (key, value) => {
+        values.set(key, value);
+      },
+      delete: async (key) => {
+        values.delete(key);
+      },
     },
     RATE_LIMIT_SALT: "test-secret-salt",
     EMAIL: { send },
@@ -35,7 +46,10 @@ function post(path: string, body: unknown, cookie?: string) {
 describe("authentification administrateur par code e-mail", () => {
   it("envoie un code uniquement à l'adresse autorisée et crée une session à usage unique", async () => {
     const { env, send } = setup();
-    const requested = await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }), env);
+    const requested = await handleAdminAuth(
+      post("/admin/api/auth/request", { email: ADMIN_EMAIL }),
+      env,
+    );
     expect(requested?.status).toBe(200);
     expect(send).toHaveBeenCalledOnce();
     expect(send.mock.calls[0]?.[0].to).toBe(ADMIN_EMAIL);
@@ -43,7 +57,10 @@ describe("authentification administrateur par code e-mail", () => {
     const code = emailText.match(/\b\d{6}\b/)?.[0];
     expect(code).toBeTruthy();
 
-    const verified = await handleAdminAuth(post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }), env);
+    const verified = await handleAdminAuth(
+      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }),
+      env,
+    );
     expect(verified?.status).toBe(200);
     const cookie = verified?.headers.get("set-cookie") ?? "";
     expect(cookie).toContain("HttpOnly");
@@ -55,13 +72,19 @@ describe("authentification administrateur par code e-mail", () => {
     });
     expect(await readAdminSession(sessionRequest, env)).toEqual({ email: ADMIN_EMAIL });
 
-    const replay = await handleAdminAuth(post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }), env);
+    const replay = await handleAdminAuth(
+      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }),
+      env,
+    );
     expect(replay?.status).toBe(401);
   });
 
   it("ne révèle pas si une adresse est autorisée", async () => {
     const { env, send } = setup();
-    const response = await handleAdminAuth(post("/admin/api/auth/request", { email: "intrus@example.com" }), env);
+    const response = await handleAdminAuth(
+      post("/admin/api/auth/request", { email: "intrus@example.com" }),
+      env,
+    );
     expect(response?.status).toBe(200);
     expect(await response?.json()).toMatchObject({ ok: true });
     expect(send).not.toHaveBeenCalled();
@@ -70,7 +93,10 @@ describe("authentification administrateur par code e-mail", () => {
   it("refuse un code incorrect", async () => {
     const { env } = setup();
     await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }), env);
-    const response = await handleAdminAuth(post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code: "000000" }), env);
+    const response = await handleAdminAuth(
+      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code: "000000" }),
+      env,
+    );
     expect(response?.status).toBe(401);
   });
 });
