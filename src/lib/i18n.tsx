@@ -64,7 +64,7 @@ const messages = {
     legalInfo: "معلومات قانونية",
     legal: "الإشعارات القانونية",
     privacy: "سياسة الخصوصية",
-    appLink: "فتح تطبيق UPK",
+    appLink: "اكتشف تطبيقنا الأول",
     rights: "جميع الحقوق محفوظة.",
     appAvailable: "تطبيق UPK متاح على universpk.com.",
     optional: "(اختياري)",
