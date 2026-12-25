@@ -75,10 +75,16 @@ export default function AboutPage() {
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                {text("mission_paragraph_1", "Notre travail couvre tout le parcours d'un projet : comprendre le besoin, concevoir une expérience, développer la solution, la mettre en service et accompagner son évolution.")}
+                {text(
+                  "mission_paragraph_1",
+                  "Notre travail couvre tout le parcours d'un projet : comprendre le besoin, concevoir une expérience, développer la solution, la mettre en service et accompagner son évolution.",
+                )}
               </p>
               <p>
-                {text("mission_paragraph_2", "Nous développons aussi nos propres produits, que nous exploitons et améliorons continuellement. Votre guide local est l'un des premiers projets issus de cette démarche.")}
+                {text(
+                  "mission_paragraph_2",
+                  "Nous développons aussi nos propres produits, que nous exploitons et améliorons continuellement. Votre guide local est l'un des premiers projets issus de cette démarche.",
+                )}
               </p>
             </div>
           </div>
@@ -96,10 +102,16 @@ export default function AboutPage() {
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                {text("vision_paragraph_1", "Chaque projet est une occasion d'apprendre, d'innover et de développer des compétences réutilisables dans de nouveaux contextes.")}
+                {text(
+                  "vision_paragraph_1",
+                  "Chaque projet est une occasion d'apprendre, d'innover et de développer des compétences réutilisables dans de nouveaux contextes.",
+                )}
               </p>
               <p>
-                {text("vision_paragraph_2", "Notre ambition est de bâtir des solutions durables, de développer des collaborations solides et d'accompagner la transformation numérique de nos clients et partenaires.")}
+                {text(
+                  "vision_paragraph_2",
+                  "Notre ambition est de bâtir des solutions durables, de développer des collaborations solides et d'accompagner la transformation numérique de nos clients et partenaires.",
+                )}
               </p>
             </div>
           </div>
