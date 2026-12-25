@@ -120,6 +120,7 @@ export default function AdminPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [activeLocale, setActiveLocale] = useState<Locale>("fr");
+  const [statusFilter, setStatusFilter] = useState<"all" | Status>("all");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -147,10 +148,10 @@ export default function AdminPage() {
   }, [refresh]);
 
   const entries = useMemo(() => {
-    if (activeTab === "pages") return data.pages;
     if (activeTab === "media" || activeTab === "settings") return [];
-    return data.items.filter((item) => item.type === activeTab);
-  }, [activeTab, data]);
+    const source = activeTab === "pages" ? data.pages : data.items.filter((item) => item.type === activeTab);
+    return statusFilter === "all" ? source : source.filter((entry) => entry.status === statusFilter);
+  }, [activeTab, data, statusFilter]);
 
   const openEntry = useCallback(async (kind: Kind, id: string) => {
     setError("");
@@ -684,6 +685,18 @@ export default function AdminPage() {
                     </h2>
                     <p className="mt-1 text-xs text-muted-ink">{entries.length} élément(s)</p>
                   </div>
+                  <label className="sr-only" htmlFor="admin-status-filter">Filtrer par statut</label>
+                  <select
+                    id="admin-status-filter"
+                    value={statusFilter}
+                    onChange={(event) => setStatusFilter(event.target.value as "all" | Status)}
+                    className="max-w-36 rounded-lg border border-line bg-surface px-2 py-2 text-xs text-ink"
+                  >
+                    <option value="all">Tous les statuts</option>
+                    <option value="published">Publiés</option>
+                    <option value="draft">Brouillons</option>
+                    <option value="archived">Archivés</option>
+                  </select>
                   <button
                     type="button"
                     onClick={startNew}
