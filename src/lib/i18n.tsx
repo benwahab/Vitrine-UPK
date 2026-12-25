@@ -33,7 +33,7 @@ const messages = {
     closeMenu: "Close menu",
     home: "Home",
     about: "About",
-    activities: "Our activities",
+    activities: "Our expertise",
     solutions: "Our solutions",
     projects: "Projects",
     news: "News",
