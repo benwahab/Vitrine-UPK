@@ -28,6 +28,7 @@ type AdminData = {
     altText: string;
     createdAt: string;
   }>;
+  settings: Array<{ key: string; value: unknown }>;
 };
 type Translation = {
   locale: Locale;
@@ -108,7 +109,9 @@ export const meta: Route.MetaFunction = () => [
 
 export default function AdminPage() {
   const [data, setData] = useState<AdminData>({ pages: [], items: [], media: [] });
-  const [activeTab, setActiveTab] = useState<"pages" | ItemType | "media">("pages");
+  const [activeTab, setActiveTab] = useState<"pages" | ItemType | "media" | "settings">("pages");
+  const [settingKey, setSettingKey] = useState("");
+  const [settingValue, setSettingValue] = useState("{}");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [activeLocale, setActiveLocale] = useState<Locale>("fr");
@@ -138,7 +141,7 @@ export default function AdminPage() {
 
   const entries = useMemo(() => {
     if (activeTab === "pages") return data.pages;
-    if (activeTab === "media") return [];
+    if (activeTab === "media" || activeTab === "settings") return [];
     return data.items.filter((item) => item.type === activeTab);
   }, [activeTab, data]);
 
@@ -345,9 +348,45 @@ export default function AdminPage() {
     }
   }
 
+  async function saveSetting(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const key = settingKey.trim();
+    if (!/^[a-z0-9_-]{1,80}$/.test(key)) {
+      setError("La clé doit contenir uniquement des lettres minuscules, chiffres, tirets ou tirets bas.");
+      return;
+    }
+    let value: unknown;
+    try {
+      value = JSON.parse(settingValue);
+    } catch {
+      setError("La valeur doit être un JSON valide.");
+      return;
+    }
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      await api("/admin/api/settings", {
+        method: "POST",
+        body: JSON.stringify({ key, value }),
+      });
+      setNotice("Paramètre enregistré.");
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Impossible d'enregistrer ce paramètre.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function editSetting(setting: { key: string; value: unknown }) {
+    setSettingKey(setting.key);
+    setSettingValue(JSON.stringify(setting.value, null, 2));
+  }
+
   function startNew() {
     const kind: Kind = activeTab === "pages" ? "page" : "item";
-    const type: ItemType = activeTab === "pages" || activeTab === "media" ? "activity" : activeTab;
+    const type: ItemType = activeTab === "pages" || activeTab === "media" || activeTab === "settings" ? "activity" : activeTab;
     setDraft(emptyDraft(kind, type));
     setSelectedId(null);
     setActiveLocale("fr");
@@ -404,6 +443,7 @@ export default function AdminPage() {
             {tabButton("project", "Réalisations")}
             {tabButton("news", "Actualités")}
             {tabButton("media", "Médiathèque")}
+            {tabButton("settings", "Paramètres du site")}
           </nav>
           <div className="mt-5 rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-ink">
             Les changements sont enregistrés en brouillon ou publiés depuis chaque fiche. Les
@@ -429,7 +469,83 @@ export default function AdminPage() {
             </div>
           ) : null}
 
-          {activeTab === "media" ? (
+          {activeTab === "settings" ? (
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-xl font-semibold text-ink">Paramètres du site</h2>
+                <p className="mt-1 text-sm text-muted-ink">
+                  Enregistre les paramètres structurés utilisés par les fonctions du site.
+                </p>
+              </div>
+              <form onSubmit={(event) => void saveSetting(event)} className="rounded-2xl border border-line bg-card p-5">
+                <h3 className="font-semibold text-ink">Ajouter ou modifier un paramètre</h3>
+                <div className="mt-4 grid gap-4">
+                  <label className="block text-sm font-medium text-ink">
+                    Clé
+                    <input
+                      value={settingKey}
+                      onChange={(event) => setSettingKey(event.target.value.toLowerCase())}
+                      maxLength={80}
+                      pattern="[a-z0-9_-]{1,80}"
+                      required
+                      className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-mono font-normal"
+                      placeholder="ex. contact_email"
+                    />
+                  </label>
+                  <label className="block text-sm font-medium text-ink">
+                    Valeur (JSON)
+                    <textarea
+                      value={settingValue}
+                      onChange={(event) => setSettingValue(event.target.value)}
+                      rows={6}
+                      required
+                      className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-mono text-sm font-normal"
+                      spellCheck={false}
+                    />
+                  </label>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button
+                    disabled={saving || !settingKey.trim()}
+                    className="rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-ink disabled:opacity-50"
+                  >
+                    {saving ? "Enregistrement…" : "Enregistrer le paramètre"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setSettingKey(""); setSettingValue("{}"); }}
+                    className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink"
+                  >
+                    Nouveau
+                  </button>
+                </div>
+              </form>
+              <div className="rounded-2xl border border-line bg-card p-5">
+                <h3 className="font-semibold text-ink">Paramètres enregistrés ({data.settings.length})</h3>
+                <div className="mt-4 space-y-2">
+                  {data.settings.map((setting) => (
+                    <button
+                      key={setting.key}
+                      type="button"
+                      onClick={() => editSetting(setting)}
+                      className="w-full rounded-xl border border-line p-3 text-left hover:bg-muted"
+                    >
+                      <span className="block font-mono text-sm font-semibold text-ink">{setting.key}</span>
+                      <span className="mt-1 block truncate font-mono text-xs text-muted-ink">
+                        {JSON.stringify(setting.value)}
+                      </span>
+                      <span className="mt-2 block text-xs font-semibold text-brand-text">Modifier ce paramètre</span>
+                    </button>
+                  ))}
+                  {data.settings.length === 0 ? (
+                    <p className="rounded-xl bg-muted p-4 text-sm text-muted-ink">
+                      Aucun paramètre enregistré pour le moment.
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          ) : activeTab === "media" ? (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
