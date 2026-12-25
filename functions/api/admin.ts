@@ -21,6 +21,7 @@ interface MediaBucket {
   get(
     key: string,
   ): Promise<{ body: ReadableStream<Uint8Array>; httpMetadata?: { contentType?: string } } | null>;
+  delete(key: string): Promise<void>;
   put(
     key: string,
     value: ArrayBuffer,
@@ -310,6 +311,17 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
     if (method === "PATCH" && pageMatch) return savePage(request, env, actor, pageMatch[1]);
     const itemMatch = path.match(/^\/admin\/api\/items\/([a-f0-9-]+)$/);
     if (method === "PATCH" && itemMatch) return saveItem(request, env, actor, itemMatch[1]);
+
+    const mediaMatch = path.match(/^\\/admin\\/api\\/media\\/([a-f0-9-]{36})$/);
+    if (method === "DELETE" && mediaMatch) {
+      const media = await env.CONTENT_DB.prepare("SELECT object_key FROM media_assets WHERE id = ?")
+        .bind(mediaMatch[1]).first<{ object_key: string }>();
+      if (!media) return json({ error: "Image introuvable." }, 404);
+      await env.MEDIA_BUCKET.delete(media.object_key);
+      await env.CONTENT_DB.prepare("DELETE FROM media_assets WHERE id = ?").bind(mediaMatch[1]).run();
+      await audit(env.CONTENT_DB, actor, "delete", "media", mediaMatch[1]);
+      return json({ deleted: true });
+    }
 
     if (method === "POST" && path === "/admin/api/media") {
       const form = await request.formData();
