@@ -40,10 +40,7 @@ export default function NewsPage() {
           ).length === 0 ? (
             <Card className="mx-auto max-w-2xl text-center">
               <h2 className="text-lg font-semibold text-ink">
-                {text(
-                  "empty_title",
-                  "Aucune actualité publiée pour le moment",
-                )}
+                {text("empty_title", "Aucune actualité publiée pour le moment")}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-ink">
                 {text(
@@ -52,12 +49,8 @@ export default function NewsPage() {
                 )}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <ButtonLink to="/solutions">
-                  {text("empty_primary_label", "Découvrir nos solutions")}
-                </ButtonLink>
-                <ButtonLink to="/contact" variant="secondary">
-                  {text("empty_secondary_label", "Nous contacter")}
-                </ButtonLink>
+                <ButtonLink to="/solutions">{text("empty_primary_label", "Découvrir nos solutions")}</ButtonLink>
+                <ButtonLink to="/contact" variant="secondary">{text("empty_secondary_label", "Nous contacter")}</ButtonLink>
               </div>
             </Card>
           ) : (
