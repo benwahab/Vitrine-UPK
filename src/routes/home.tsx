@@ -83,7 +83,9 @@ export default function HomePage() {
   const list = (key: string, fallback: string[]) => {
     const value = homeContent?.content?.[key];
     return Array.isArray(value)
-      ? value.filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
+      ? value.filter(
+          (entry): entry is string => typeof entry === "string" && entry.trim().length > 0,
+        )
       : fallback;
   };
   const signals = list("companySignals", defaultSignals);
