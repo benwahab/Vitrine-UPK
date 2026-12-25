@@ -28,7 +28,7 @@ type AdminData = {
     altText: string;
     createdAt: string;
   }>;
-  settings: Array<{ key: string; value: unknown }>;
+  settings: Array<{ key: string; value: string }>;
 };
 type Translation = {
   locale: Locale;
@@ -379,9 +379,21 @@ export default function AdminPage() {
     }
   }
 
-  function editSetting(setting: { key: string; value: unknown }) {
+  function editSetting(setting: { key: string; value: string }) {
     setSettingKey(setting.key);
-    setSettingValue(JSON.stringify(setting.value, null, 2));
+    try {
+      setSettingValue(JSON.stringify(JSON.parse(setting.value), null, 2));
+    } catch {
+      setSettingValue(JSON.stringify(setting.value, null, 2));
+    }
+  }
+
+  function displaySettingValue(value: string) {
+    try {
+      return JSON.stringify(JSON.parse(value));
+    } catch {
+      return value;
+    }
   }
 
   function startNew() {
@@ -532,7 +544,7 @@ export default function AdminPage() {
                     >
                       <span className="block font-mono text-sm font-semibold text-ink">{setting.key}</span>
                       <span className="mt-1 block truncate font-mono text-xs text-muted-ink">
-                        {JSON.stringify(setting.value)}
+                        {displaySettingValue(setting.value)}
                       </span>
                       <span className="mt-2 block text-xs font-semibold text-brand-text">Modifier ce paramètre</span>
                     </button>
