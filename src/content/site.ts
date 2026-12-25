@@ -11,7 +11,7 @@ export const site = {
   shortName: "UPK",
   tagline: "Le numérique qui rapproche les opportunités.",
   description:
-    "Univers PK conçoit, développe et exploite des solutions numériques : produits propres, plateformes et applications sur mesure pour les organisations et les entreprises.",
+    "Univers PK est une entreprise numérique au Niger. Elle conçoit, développe et exploite des produits numériques, plateformes web et applications sur mesure pour les entreprises et les organisations.",
   logo: { src: "/logo/upk-logo.png", width: 432, height: 184, alt: "Univers PK" },
 } as const;
 
