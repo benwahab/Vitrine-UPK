@@ -1,4 +1,4 @@
-import { usePublicContent, publicPage } from "~/lib/public-content";
+import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/contact";
 import { ContactForm } from "~/components/contact-form";
 import { Card } from "~/components/card";
@@ -21,6 +21,7 @@ export const links: Route.LinksFunction = seo.links;
 export default function ContactPage() {
   const { pages } = usePublicContent();
   const page = publicPage(pages, "contact");
+  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
   return (
     <>
       <PageHero
@@ -40,12 +41,12 @@ export default function ContactPage() {
 
           <div className="space-y-5">
             <Card>
-              <h2 className="text-base font-semibold text-ink">Coordonnées</h2>
+              <h2 className="text-base font-semibold text-ink">{text("contact_details_title", "Coordonnées")}</h2>
               <dl className="mt-4 space-y-4 text-sm">
                 {contact.email.value ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-                      E-mail
+                      {text("contact_email_label", "E-mail")}
                     </dt>
                     <dd className="mt-1">
                       <a
@@ -60,7 +61,7 @@ export default function ContactPage() {
                 {contact.phone.value ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-                      Téléphone
+                      {text("contact_phone_label", "Téléphone")}
                     </dt>
                     <dd className="mt-1 text-ink">{contact.phone.value}</dd>
                   </div>
@@ -68,7 +69,7 @@ export default function ContactPage() {
                 {contact.whatsapp.value ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-                      WhatsApp
+                      {text("contact_whatsapp_label", "WhatsApp")}
                     </dt>
                     <dd className="mt-1 text-ink">{contact.whatsapp.value}</dd>
                   </div>
@@ -76,28 +77,27 @@ export default function ContactPage() {
                 {contact.address.value ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-                      Adresse
+                      {text("contact_address_label", "Adresse")}
                     </dt>
                     <dd className="mt-1 text-ink">{contact.address.value}</dd>
                   </div>
                 ) : null}
               </dl>
               <p className="mt-4 text-xs leading-relaxed text-muted-ink">
-                Le téléphone, WhatsApp et l'adresse postale seront affichés dès qu'ils seront
-                confirmés.
+                {text("contact_details_note", "Le téléphone, WhatsApp et l'adresse postale seront affichés dès qu'ils seront confirmés.")}
               </p>
             </Card>
 
             <Card>
-              <h2 className="text-base font-semibold text-ink">Application UPK</h2>
+              <h2 className="text-base font-semibold text-ink">{text("contact_product_title", "Un de nos produits")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-ink">
-                L'application se trouve sur son propre domaine. Le site vitrine ne la remplace pas.
+                {text("contact_product_description", "Découvrez également l'un des premiers produits conçus et exploités par Univers PK.")}
               </p>
               <a
                 href={APP_URL}
                 className="mt-4 inline-block text-sm font-semibold text-brand-text hover:underline"
               >
-                Ouvrir universpk.com →
+                {text("contact_product_link_label", "Découvrir le produit")} →
               </a>
             </Card>
           </div>
