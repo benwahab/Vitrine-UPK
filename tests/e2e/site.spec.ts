@@ -42,7 +42,7 @@ for (const item of pages) {
 test("la navigation principale mène à chaque page", async ({ page, isMobile }) => {
   test.skip(isMobile, "Le menu mobile est testé séparément.");
   await page.goto("/");
-  for (const label of ["À propos", "Nos activités", "Nos solutions", "Réalisations", "Contact"]) {
+  for (const label of ["À propos", "Nos expertises", "Nos solutions", "Réalisations", "Contact"]) {
     await page
       .getByRole("navigation", { name: "Navigation principale" })
       .getByRole("link", { name: label })
