@@ -38,7 +38,9 @@ export function Footer() {
             className="h-8 w-auto"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-ink">
-            {site.tagline} Univers PK conçoit, développe et exploite des produits et services numériques pour répondre aux besoins des entreprises, des organisations et des porteurs de projets.
+            {site.tagline} Univers PK conçoit, développe et exploite des produits et
+            services numériques pour répondre aux besoins des entreprises, des
+            organisations et des porteurs de projets.
           </p>
           {socials.length > 0 ? (
             <ul className="mt-6 flex gap-3">
