@@ -5,7 +5,13 @@ export type AdminKV = {
 };
 
 export type AdminEmail = {
-  send(message: { to: string; from: string; subject: string; text: string; html?: string }): Promise<unknown>;
+  send(message: {
+    to: string;
+    from: string;
+    subject: string;
+    text: string;
+    html?: string;
+  }): Promise<unknown>;
 };
 
 export type AdminAuthEnv = {
