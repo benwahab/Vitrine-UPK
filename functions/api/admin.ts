@@ -312,7 +312,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
     const itemMatch = path.match(/^\/admin\/api\/items\/([a-f0-9-]+)$/);
     if (method === "PATCH" && itemMatch) return saveItem(request, env, actor, itemMatch[1]);
 
-    const mediaMatch = path.match(/^\\/admin\\/api\\/media\\/([a-f0-9-]{36})$/);
+    const mediaMatch = path.match(/^\/admin\/api\/media\/([a-f0-9-]{36})$/);
     if (method === "DELETE" && mediaMatch) {
       const media = await env.CONTENT_DB.prepare("SELECT object_key FROM media_assets WHERE id = ?")
         .bind(mediaMatch[1]).first<{ object_key: string }>();
