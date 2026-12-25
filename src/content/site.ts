@@ -11,7 +11,7 @@ export const site = {
   shortName: "UPK",
   tagline: "Le numérique qui rapproche les opportunités.",
   description:
-    "Univers PK conçoit et exploite UPK, une plateforme numérique qui aide à trouver les commerces, les produits, les professionnels et les services autour de soi.",
+    "Univers PK conçoit, développe et exploite des solutions numériques : produits propres, plateformes et applications sur mesure pour les organisations et les entreprises.",
   logo: { src: "/logo/upk-logo.png", width: 432, height: 184, alt: "Univers PK" },
 } as const;
 
@@ -34,7 +34,7 @@ export const socials: { label: string; href: string }[] = [];
 export const nav = [
   { to: "/", label: "Accueil" },
   { to: "/a-propos", label: "À propos" },
-  { to: "/activites", label: "Nos activités" },
+  { to: "/activites", label: "Nos expertises" },
   { to: "/solutions", label: "Nos solutions" },
   { to: "/realisations", label: "Réalisations" },
   { to: "/actualites", label: "Actualités" },
