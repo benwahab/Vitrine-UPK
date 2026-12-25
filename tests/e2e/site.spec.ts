@@ -2,9 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/", heading: /Le numérique qui rapproche les opportunités/ },
-  { path: "/a-propos", heading: /Rapprocher les personnes/ },
-  { path: "/activites", heading: /Ce que nous faisons concrètement/ },
+  { path: "/", heading: /Nous concevons des solutions numériques qui font avancer vos projets/ },
+  { path: "/a-propos", heading: /Une entreprise numérique qui transforme les idées en solutions concrètes/ },
+  { path: "/activites", heading: /Les compétences pour faire aboutir vos projets numériques/ },
   { path: "/solutions", heading: /UPK, la plateforme de découverte locale/ },
   { path: "/realisations", heading: /Nos projets/ },
   { path: "/actualites", heading: /Les nouvelles d'Univers PK/ },
@@ -14,7 +14,7 @@ const pages = [
 test("l'accueil présente l'entreprise et un appel au contact", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Le numérique qui rapproche les opportunités",
+    "Nous concevons des solutions numériques qui font avancer vos projets.",
   );
   await expect(page.getByRole("link", { name: "Nous contacter" }).first()).toBeVisible();
 });
