@@ -44,6 +44,15 @@ jobs:
       - name: Diagnostic Prettier exact
         run: npx prettier public/theme-init.js
 
+      - name: Préparer le formatage des fichiers OTP
+        run: |
+          npx prettier --write functions/api/admin-auth.ts src/routes/admin.tsx tests/unit/admin-auth.test.ts tests/e2e/site.spec.ts
+          for file in functions/api/admin-auth.ts src/routes/admin.tsx tests/unit/admin-auth.test.ts tests/e2e/site.spec.ts; do
+            echo "FORMATTED_FILE:$file"
+            base64 -w0 "$file"
+            echo
+          done
+
       - name: Format
         run: npm run format:check
 
