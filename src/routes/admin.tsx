@@ -151,7 +151,9 @@ export default function AdminPage() {
     if (activeTab === "media" || activeTab === "settings") return [];
     const source =
       activeTab === "pages" ? data.pages : data.items.filter((item) => item.type === activeTab);
-    return statusFilter === "all" ? source : source.filter((entry) => entry.status === statusFilter);
+    return statusFilter === "all"
+      ? source
+      : source.filter((entry) => entry.status === statusFilter);
   }, [activeTab, data, statusFilter]);
 
   const openEntry = useCallback(async (kind: Kind, id: string) => {
