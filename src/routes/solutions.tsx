@@ -102,7 +102,10 @@ export default function SolutionsPage() {
               "Nous concevons et développons une solution adaptée.",
               "Nous assurons sa mise en service et pouvons accompagner son évolution.",
             ].map((step, index) => (
-              <li key={step} className="flex gap-3 rounded-xl border border-hairline bg-card p-4">
+              <li
+                key={step}
+                className="flex gap-3 rounded-xl border border-hairline bg-card p-4"
+              >
                 <span className="font-bold text-brand-text">{index + 1}.</span>
                 <span className="text-ink">{step}</span>
               </li>
