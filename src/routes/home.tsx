@@ -6,7 +6,7 @@ import { Badge, Card, CardMedia, CardText, CardTitle } from "~/components/card";
 import { ButtonLink, ExternalButton } from "~/components/button";
 import { Container } from "~/components/container";
 import { Section, SectionHeading } from "~/components/section";
-import { activities, projectStatusLabels, projects, solutionModules } from "~/content/content";
+import { projectStatusLabels, projects } from "~/content/content";
 import { APP_URL, site } from "~/content/site";
 import { buildSeo, seoLinkDescriptors, seoMetaDescriptors } from "~/lib/seo";
 
@@ -45,19 +45,19 @@ type HomeItem = {
 };
 
 const marqueeWords = [
-  "Commerces",
-  "Produits",
-  "Professionnels",
-  "Services",
-  "Recherche de proximité",
-  "Niger",
-  "Plateforme UPK",
+  "Conception numérique",
+  "Développement logiciel",
+  "Applications sur mesure",
+  "Plateformes web",
+  "Exploitation",
+  "Innovation",
+  "Partenariats",
 ];
 
 const signals = [
-  "Recherche de proximité",
-  "Professionnels et commerces",
-  "Une plateforme, trois langues",
+  "Concevoir",
+  "Développer",
+  "Exploiter",
 ];
 
 export default function HomePage() {
@@ -84,22 +84,29 @@ export default function HomePage() {
     const value = homeContent?.content?.[key];
     return typeof value === "string" ? value : fallback;
   };
-  const solutionItems = homeItems
-    .filter((item) => item.type === "solution")
-    .slice(0, 3)
-    .map((item) => ({ title: item.title, description: item.description || item.summary }));
-  const featuredModules = solutionItems.length ? solutionItems : solutionModules.slice(0, 3);
-
-  const activityItems = homeItems
-    .filter((item) => item.type === "activity")
-    .map((item) => ({
-      title: item.title,
-      description: item.description || item.summary,
-      highlights: Array.isArray(item.content?.highlights)
-        ? item.content.highlights.filter((value): value is string => typeof value === "string")
-        : [],
-    }));
-  const featuredActivities = activityItems.length ? activityItems : activities;
+  const companyExpertises = [
+    {
+      title: copy("companyExpertise1Title", "Conception et conseil numérique"),
+      description: copy(
+        "companyExpertise1Description",
+        "Nous transformons les besoins et les idées en projets structurés : compréhension des enjeux, définition des fonctionnalités et conception de l'expérience.",
+      ),
+    },
+    {
+      title: copy("companyExpertise2Title", "Développement de solutions sur mesure"),
+      description: copy(
+        "companyExpertise2Description",
+        "Nous réalisons des applications, plateformes web et outils numériques adaptés aux objectifs, aux utilisateurs et aux réalités de chaque organisation.",
+      ),
+    },
+    {
+      title: copy("companyExpertise3Title", "Exploitation et évolution"),
+      description: copy(
+        "companyExpertise3Description",
+        "Nous mettons les solutions en service, les exploitons et les faisons évoluer pour qu'elles restent utiles, fiables et adaptées dans la durée.",
+      ),
+    },
+  ];
 
   const projectItem =
     homeItems.find((item) => item.type === "project" && item.featured) ??
@@ -130,19 +137,19 @@ export default function HomePage() {
             className="eyebrow-pill hero-in mx-auto"
             style={{ "--hero-delay": "0ms" } as CSSProperties}
           >
-            {homeContent?.eyebrow || "Univers PK · Niger"}
+            {copy("companyHeroEyebrow", "Univers PK · Entreprise numérique")}
           </p>
           <h1
             className="display-title hero-in hero-in-title mx-auto mt-7 max-w-4xl text-[2.6rem] text-ink sm:text-6xl lg:text-[4.5rem]"
             style={{ "--hero-delay": "70ms" } as CSSProperties}
           >
-            {homeContent?.title || site.tagline}
+            {copy("companyHeroTitle", "Nous concevons des solutions numériques qui font avancer vos projets.")}
           </h1>
           <p
             className="hero-in mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-ink sm:text-lg"
             style={{ "--hero-delay": "150ms" } as CSSProperties}
           >
-            {homeContent?.description || site.description}
+            {copy("companyHeroDescription", "Univers PK imagine, développe et exploite des produits numériques. Nous accompagnons aussi les entreprises, organisations et porteurs de projets dans la réalisation de leurs propres applications et plateformes.")}
           </p>
           <div
             className="hero-in mt-9 flex flex-wrap justify-center gap-3"
@@ -186,14 +193,14 @@ export default function HomePage() {
               <div className="text-left">
                 <p className="text-sm font-semibold text-ink">Univers PK</p>
                 <p className="mt-1 text-sm text-muted-ink">
-                  {copy("appDescription", "Découvrez la plateforme UPK")}
+                  {copy("companyIntroStrip", "De l'idée à la mise en service, nous donnons forme aux projets numériques.")}
                 </p>
               </div>
             </div>
-            <ExternalButton href={APP_URL} variant="primary" className="w-full sm:w-auto">
-              {copy("appCta", "Ouvrir l'application UPK")}
+            <ButtonLink to="/contact" variant="primary" className="w-full sm:w-auto">
+              {copy("companyIntroCta", "Parler de votre projet")}
               <span aria-hidden="true">↗</span>
-            </ExternalButton>
+            </ButtonLink>
           </div>
         </Container>
 
@@ -220,38 +227,33 @@ export default function HomePage() {
         <Container>
           <SectionHeading
             id="solutions-preview"
-            eyebrow={copy("solutionsEyebrow", "Nos solutions")}
-            title={copy("solutionsTitle", "Tout un territoire à portée de recherche")}
+            eyebrow={copy("companyExpertiseEyebrow", "Nos expertises")}
+            title={copy("companyExpertiseTitle", "Un partenaire numérique, de la réflexion à l'exploitation")}
             description={copy(
-              "solutionsDescription",
-              "Une plateforme pensée pour rapprocher les visiteurs, les commerces, les produits, les professionnels et les services.",
+              "companyExpertiseDescription",
+              "Nous intervenons à chaque étape du cycle de vie d'une solution numérique : comprendre, concevoir, développer, mettre en service et améliorer.",
             )}
           />
           <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {featuredModules.map((module, index) => (
-              <Card key={module.title} className={`group flex flex-col reveal reveal-d${index}`}>
+            {companyExpertises.map((expertise, index) => (
+              <Card key={expertise.title} className={`group flex flex-col reveal reveal-d${index}`}>
                 <div className="mb-6 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-[0.18em] text-brand-text">
                     0{index + 1}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="flex size-9 items-center justify-center rounded-full border border-hairline text-brand-text transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                  >
-                    ↗
-                  </span>
+                  <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
                 </div>
-                <CardTitle>{module.title}</CardTitle>
-                <CardText>{module.description}</CardText>
+                <CardTitle>{expertise.title}</CardTitle>
+                <CardText>{expertise.description}</CardText>
               </Card>
             ))}
           </div>
           <div className="mt-10 text-center">
             <Link
-              to="/solutions"
+              to="/activites"
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text hover:underline"
             >
-              Voir tous les modules de la plateforme <span aria-hidden="true">→</span>
+              Découvrir toutes nos expertises <span aria-hidden="true">→</span>
             </Link>
           </div>
         </Container>
@@ -261,38 +263,26 @@ export default function HomePage() {
         <Container>
           <SectionHeading
             id="activities-preview"
-            eyebrow={copy("activitiesEyebrow", "Nos activités")}
-            title={copy("activitiesTitle", "Concevoir, exploiter, accompagner")}
+            eyebrow={copy("companyApproachEyebrow", "Notre engagement")}
+            title={copy("companyApproachTitle", "Des solutions pensées pour durer et servir leurs utilisateurs")}
             description={copy(
-              "activitiesDescription",
-              "Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent être visibles là où leurs clients cherchent.",
+              "companyApproachDescription",
+              "Nous ne nous limitons pas à livrer du code : nous cherchons à comprendre les usages, construire des outils pertinents et accompagner leur évolution.",
             )}
           />
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {featuredActivities.map((activity, index) => (
-              <Card key={activity.title} className={`flex flex-col reveal reveal-d${index}`}>
-                <p className="text-xs font-bold tracking-[0.18em] text-brand-text">
-                  DOMAINE 0{index + 1}
-                </p>
-                <h3 className="mt-5 text-lg font-semibold text-ink">{activity.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-ink">
-                  {activity.description}
-                </p>
-                {activity.highlights.length > 0 ? (
-                  <ul className="mt-6 space-y-2 border-t border-hairline pt-5 text-xs text-muted-ink">
-                    {activity.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 size-1 shrink-0 rounded-full bg-brand"
-                        />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </Card>
-            ))}
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <Card>
+              <CardTitle>{copy("companyApproach1Title", "Comprendre le besoin")}</CardTitle>
+              <CardText>{copy("companyApproach1Description", "Chaque projet commence par l'écoute et la compréhension des objectifs, des contraintes et des utilisateurs.")}</CardText>
+            </Card>
+            <Card>
+              <CardTitle>{copy("companyApproach2Title", "Construire avec méthode")}</CardTitle>
+              <CardText>{copy("companyApproach2Description", "Nous privilégions une conception claire, un développement maîtrisé et des choix techniques adaptés.")}</CardText>
+            </Card>
+            <Card>
+              <CardTitle>{copy("companyApproach3Title", "Faire évoluer")}</CardTitle>
+              <CardText>{copy("companyApproach3Description", "Une solution numérique doit pouvoir être suivie, maintenue et améliorée selon les retours et les besoins.")}</CardText>
+            </Card>
           </div>
         </Container>
       </section>
@@ -302,11 +292,11 @@ export default function HomePage() {
           <Container>
             <SectionHeading
               id="project-preview"
-              eyebrow={copy("projectEyebrow", "Réalisation")}
-              title={copy("projectTitle", "Une plateforme déjà en production.")}
+              eyebrow={copy("projectEyebrow", "Nos réalisations")}
+              title={copy("projectTitle", "Des projets numériques conçus et exploités par Univers PK.")}
               description={copy(
                 "projectDescription",
-                "La plateforme est en ligne et accessible publiquement. Les informations publiées dans l'application sont maintenues par les professionnels et l'équipe UPK.",
+                "Votre guide local fait partie de nos premières réalisations. Il illustre notre capacité à concevoir, développer et exploiter un produit numérique complet. D'autres projets viendront enrichir cet espace.",
               )}
             />
             <div className="bento reveal mt-14 grid gap-8 p-6 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
@@ -367,12 +357,12 @@ export default function HomePage() {
               {copy("contactEyebrow", "Parlons de votre projet")}
             </p>
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              {copy("contactTitle", "Un projet, une question, un partenariat ?")}
+              {copy("contactTitle", "Vous avez un projet numérique ou souhaitez collaborer avec nous ?")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/75">
               {copy(
                 "contactDescription",
-                "Écrivez-nous directement : votre message est transmis à l'équipe Univers PK.",
+                "Que vous souhaitiez faire développer une solution, en savoir plus sur l'entreprise ou étudier un partenariat, notre équipe est à votre écoute.",
               )}
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
