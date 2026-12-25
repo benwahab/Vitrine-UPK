@@ -1,6 +1,5 @@
 import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/activites";
-import { Link } from "react-router";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
 import { Container } from "~/components/container";
 import { PageHero } from "~/components/page-hero";
@@ -9,9 +8,9 @@ import { activities } from "~/content/content";
 import { pageSeo } from "~/lib/seo";
 
 const seo = pageSeo({
-  title: "Nos activités",
+  title: "Nos expertises",
   description:
-    "Les domaines d'intervention d'Univers PK : plateforme numérique de découverte locale, accompagnement des professionnels et visibilité locale.",
+    "Conception numérique, développement de solutions sur mesure, exploitation et accompagnement des produits numériques par Univers PK.",
   path: "/activites",
 });
 
@@ -19,36 +18,31 @@ export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
 export default function ActivitiesPage() {
-  const { pages, items } = usePublicContent();
+  const { pages } = usePublicContent();
   const page = publicPage(pages, "activites");
+  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+
+  const expertiseItems = activities.map((activity, index) => ({
+    title: text(`expertise_${index + 1}_title`, activity.title),
+    description: text(`expertise_${index + 1}_description`, activity.description),
+    highlights: activity.highlights,
+  }));
+
   return (
     <>
       <PageHero
-        eyebrow={page?.eyebrow || "Nos activités"}
-        title={page?.title || "Ce que nous faisons concrètement"}
-        description={
-          page?.description ||
-          "Nos activités s'organisent autour d'une même plateforme : rendre l'offre locale visible, à jour et accessible depuis un téléphone."
-        }
+        eyebrow={text("company_hero_eyebrow", "Nos expertises")}
+        title={text("company_hero_title", "Les compétences pour faire aboutir vos projets numériques")}
+        description={text(
+          "company_hero_description",
+          "Univers PK intervient de la réflexion initiale à l'exploitation de la solution, en passant par la conception et le développement.",
+        )}
       />
 
       <Section>
         <Container>
           <ul className="grid gap-6">
-            {(items.some((item) => item.type === "activity")
-              ? items
-                  .filter((item) => item.type === "activity")
-                  .map((item) => ({
-                    title: item.title,
-                    description: item.description || item.summary,
-                    highlights: Array.isArray(item.content.highlights)
-                      ? item.content.highlights.filter(
-                          (value): value is string => typeof value === "string",
-                        )
-                      : [],
-                  }))
-              : activities
-            ).map((activity, index) => (
+            {expertiseItems.map((activity, index) => (
               <li key={activity.title}>
                 <Card className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
                   <span
@@ -72,18 +66,6 @@ export default function ActivitiesPage() {
               </li>
             ))}
           </ul>
-
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-ink">
-            {publicPageText(
-              page,
-              "footer_note",
-              "Pour savoir comment ces activités se traduisent dans le produit, consultez la page",
-            )}{" "}
-            <Link to="/solutions" className="font-semibold text-brand-text hover:underline">
-              Nos solutions
-            </Link>
-            .
-          </p>
         </Container>
       </Section>
     </>
