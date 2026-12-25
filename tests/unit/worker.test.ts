@@ -15,10 +15,7 @@ describe("Worker Vitrine-UPK", () => {
   });
 
   it("redirige l'ancienne URL d'administration vers le sous-domaine dédié", async () => {
-    const response = await worker.fetch(
-      new Request("https://www.universpk.com/admin?source=bookmark"),
-      {} as never,
-    );
+    const response = await worker.fetch(new Request("https://www.universpk.com/admin?source=bookmark"), {} as never);
     expect(response.status).toBe(301);
     expect(response.headers.get("location")).toBe("https://admin.universpk.com/?source=bookmark");
   });
@@ -30,10 +27,7 @@ describe("Worker Vitrine-UPK", () => {
       servedPath = new URL(assetRequest.url).pathname;
       return assetResponse;
     });
-    const response = await worker.fetch(
-      new Request("https://admin.universpk.com/"),
-      { ASSETS: { fetch: fetchAssets } } as never,
-    );
+    const response = await worker.fetch(new Request("https://admin.universpk.com/"), { ASSETS: { fetch: fetchAssets } } as never);
     expect(response).toBe(assetResponse);
     expect(servedPath).toBe("/admin");
     expect(fetchAssets).toHaveBeenCalledOnce();

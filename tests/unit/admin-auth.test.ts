@@ -81,15 +81,7 @@ describe("authentification administrateur par code e-mail", () => {
 
   it("refuse les requêtes OTP provenant de l'ancien hôte public", async () => {
     const { env, send } = setup();
-    const response = await handleAdminAuth(
-      post(
-        "/admin/api/auth/request",
-        { email: ADMIN_EMAIL },
-        undefined,
-        "https://www.universpk.com",
-      ),
-      env,
-    );
+    const response = await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }, undefined, "https://www.universpk.com"), env);
     expect(response?.status).toBe(403);
     expect(send).not.toHaveBeenCalled();
   });
