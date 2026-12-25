@@ -33,12 +33,14 @@ export default function AboutPage() {
     {
       title: text("principle_2_title", "Construire des solutions utiles"),
       description: text(
+        "principle_2_description",
         "Nous recherchons le bon équilibre entre utilité, simplicité d'utilisation, fiabilité et faisabilité technique.",
       ),
     },
     {
       title: text("principle_3_title", "Accompagner dans la durée"),
       description: text(
+        "principle_3_description",
         "Nous pensons aussi à la mise en service, à l'exploitation, à la maintenance et aux évolutions futures.",
       ),
     },
