@@ -64,7 +64,7 @@ test("une adresse inconnue affiche la page 404", async ({ page }) => {
 test("le formulaire signale les champs invalides avant tout envoi", async ({ page }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Envoyer le message" }).click();
-  await expect(page.getByRole("alert")).toContainText("Le message n'a pas été envoyé");
+  await expect(page.getByRole("alert").first()).toContainText("Le message n'a pas été envoyé");
   await expect(page.locator("#name")).toHaveAttribute("aria-invalid", "true");
 
   await page.locator("#name").fill("Aminata Diallo");
@@ -85,29 +85,38 @@ test("accessibilité de l’accueil et du contact", async ({ page }) => {
   }
 });
 
-test("le thème sombre applique sa palette réelle", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+test("le thème sombre est appliqué par défaut avec sa palette réelle", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const darkBackground = await page
     .locator("body")
     .evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(darkBackground).toBe("rgb(11, 11, 12)");
-
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations).toEqual([]);
 });
 
-test("le bouton bascule le thème pour la session", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+test("les deux thèmes restent accessibles", async ({ page }) => {
+  for (const theme of ["dark", "light"] as const) {
+    await page.goto("/");
+    await page.evaluate((value) => {
+      localStorage.setItem("upk-theme", value);
+      document.documentElement.dataset.theme = value;
+    }, theme);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations, `violations en thème ${theme}`).toEqual([]);
+  }
+});
+
+test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Activer le thème sombre" });
-  await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 11, 12)");
-  await expect(page.getByRole("button", { name: "Activer le thème clair" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Activer le thème clair" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.getByRole("button", { name: "Activer le thème sombre" })).toBeVisible();
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");

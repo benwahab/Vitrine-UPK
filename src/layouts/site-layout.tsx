@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation } from "react-router";
+import { AnnouncementBar } from "~/components/announcement-bar";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { I18nProvider, useI18n } from "~/lib/i18n";
@@ -30,6 +31,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       ) : (
         <div className="flex min-h-dvh flex-col">
           <SkipLink />
+          <AnnouncementBar />
           <Header />
           <main id="contenu" className="flex-1">
             {children}

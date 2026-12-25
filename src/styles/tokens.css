@@ -1,12 +1,15 @@
 /*
  * Jetons de design de la vitrine Univers PK.
- * Valeurs reprises de `packages/ui/src/tokens.css` du dépôt UPK (source de vérité).
- * Ne pas modifier ces valeurs sans décision documentée : elles définissent
- * l'identité visuelle officielle (voir docs/AUDIT_PHASE1.md §3).
+ * Couleurs reprises de `packages/ui/src/tokens.css` du dépôt UPK (source de vérité).
+ * Ne pas modifier ces valeurs sans décision documentée (voir docs/AUDIT_PHASE1.md §3).
+ *
+ * Le thème sombre est le thème de référence de la vitrine : il reprend la couleur
+ * principale sombre d'UPK (#FF6B35) et le fond #0B0B0C de l'application.
  */
 
 :root {
   --upk-bg: #ffffff;
+  --upk-bg-deep: #f7f5f2;
   --upk-fg: #0b0b0c;
   --upk-card: #ffffff;
   --upk-muted: #f3f4f6;
@@ -27,20 +30,29 @@
   --upk-danger: #b3123a;
   --upk-success: #166534;
 
+  --upk-hairline: rgb(11 11 12 / 8%);
+  --upk-glow: #ff1744;
+  --upk-glow-strength: 10%;
+  --upk-glass: rgb(255 255 255 / 78%);
+
   --upk-radius-sm: 0.375rem;
   --upk-radius: 0.5rem;
   --upk-radius-lg: 0.75rem;
   --upk-radius-xl: 1rem;
+  --upk-radius-2xl: 1.5rem;
+  --upk-radius-pill: 999px;
 
   --upk-shadow-sm: 0 1px 2px rgb(11 11 12 / 6%);
   --upk-shadow-md: 0 8px 24px rgb(11 11 12 / 8%);
+  --upk-shadow-float: 0 18px 44px -26px rgb(11 11 12 / 45%);
 
-  --upk-container: 72rem;
+  --upk-container: 76rem;
   --upk-header-height: 4.5rem;
 }
 
 :root[data-theme="dark"] {
   --upk-bg: #0b0b0c;
+  --upk-bg-deep: #060607;
   --upk-fg: #ffffff;
   --upk-card: #151516;
   --upk-muted: #1f1f21;
@@ -57,6 +69,12 @@
   --upk-danger: #ff8a9b;
   --upk-success: #6ee7a8;
 
+  --upk-hairline: rgb(255 255 255 / 9%);
+  --upk-glow: #ff5a1f;
+  --upk-glow-strength: 18%;
+  --upk-glass: rgb(11 11 12 / 62%);
+
   --upk-shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
   --upk-shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+  --upk-shadow-float: 0 20px 50px -28px rgb(0 0 0 / 85%);
 }

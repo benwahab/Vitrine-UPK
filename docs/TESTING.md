@@ -98,14 +98,23 @@ Non automatisables ou dépendants de la production :
 
 ## 6. Résultats Lighthouse
 
-Mesures réelles du 23 décembre 2026, Lighthouse 12, sur le build de production servi en local
+Mesures réelles, Lighthouse 12, sur le build de production servi en local
 (`npx serve build/client`), Chromium fourni par Playwright.
 
-| Page       | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
-| ---------- | ------- | ----------: | ------------: | ---------------: | --: |
-| `/`        | mobile  |      **94** |       **100** |          **100** | 100 |
-| `/`        | desktop |     **100** |       **100** |          **100** | 100 |
-| `/contact` | mobile  |      **96** |       **100** |          **100** | 100 |
+Dernière campagne (24 décembre 2026, après la refonte du langage visuel) :
+
+| Page | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
+| ---- | ------- | ----------: | ------------: | ---------------: | --: |
+| `/`  | mobile  |      **95** |       **100** |           **96** | 100 |
+| `/`  | desktop |     **100** |       **100** |           **96** | 100 |
+
+Les 96 en bonnes pratiques correspondent au seul audit resté en échec : un 404 sur
+`/api/public/content`, normal en prévisualisation statique (`npx serve build/client`) puisque
+l'API est servie par le Worker. À re-mesurer sur le domaine publié.
+
+LCP mobile : 2,49 s sur l'accueil, 2,40 s sur le contact ; CLS : 0. Deux corrections ont été
+nécessaires pour y parvenir : dimensions intrinsèques explicites sur la sphère SVG (le CLS
+était de 0,19) et préchargement du WOFF2 d'Inter.
 
 Objectifs du cahier des charges : performance 90+, accessibilité 95+, bonnes pratiques 95+,
 SEO 95+. Ils sont atteints dans ces conditions.

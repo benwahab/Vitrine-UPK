@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={`rounded-2xl border border-line bg-card p-6 shadow-subtle transition-colors hover:border-brand/30 ${className}`}
-    >
-      {children}
-    </div>
-  );
+  return <div className={`bento p-6 ${className}`}>{children}</div>;
 }
 
 export function CardTitle({ children }: { children: ReactNode }) {
@@ -18,6 +12,24 @@ export function CardText({ children }: { children: ReactNode }) {
   return <p className="mt-2 text-sm leading-relaxed text-muted-ink">{children}</p>;
 }
 
+/** Visuel de carte : dégradé chaud, sans image à télécharger. */
+export function CardMedia({
+  children,
+  className = "",
+}: {
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`bento-media relative flex items-center justify-center overflow-hidden rounded-2xl border border-hairline ${className}`}
+      aria-hidden="true"
+    >
+      {children}
+    </div>
+  );
+}
+
 export function Badge({
   children,
   tone = "neutral",
@@ -26,14 +38,16 @@ export function Badge({
   tone?: "neutral" | "brand" | "success";
 }) {
   const tones = {
-    neutral: "border-line bg-muted text-muted-ink",
-    brand: "border-brand/25 bg-brand/5 text-brand-text",
+    neutral: "border-hairline bg-card/60 text-muted-ink",
+    brand: "border-brand/30 bg-brand/10 text-brand-text",
     success: "border-success/30 bg-success/10 text-success",
   } as const;
+
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${tones[tone]}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${tones[tone]}`}
     >
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {children}
     </span>
   );

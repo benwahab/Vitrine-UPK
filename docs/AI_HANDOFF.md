@@ -13,18 +13,19 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 2. Décisions validées
 
-| Décision                                                                        | Statut                               |
-| ------------------------------------------------------------------------------- | ------------------------------------ |
-| Stack React + React Router 7 (mode framework, `ssr: false`) + Vite + Tailwind 4 | appliquée                            |
-| Pré-rendu statique de toutes les pages                                          | appliqué                             |
-| Aucun dashboard, aucun espace de connexion, aucune base de données              | appliqué                             |
-| Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                             |
-| Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                             |
-| `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                             |
-| Formulaire : Worker Cloudflare dédié + Turnstile + honeypot + KV                | appliqué                             |
-| Envoi natif Cloudflare Email Service depuis le binding `EMAIL`                  | configuré dans le dépôt              |
-| Expéditeur `contact@universpk.com` et destinataire `universpk1@gmail.com`       | validés et configurés                |
-| Worker vitrine dédié, aucun DNS modifié                                         | code ajouté ; Cloudflare à finaliser |
+| Décision                                                                        | Statut                           |
+| ------------------------------------------------------------------------------- | -------------------------------- |
+| Stack React + React Router 7 (mode framework, `ssr: false`) + Vite + Tailwind 4 | appliquée                        |
+| Pré-rendu statique de toutes les pages                                          | appliqué                         |
+| Aucun dashboard, aucun espace de connexion, aucune base de données              | appliqué                         |
+| Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                         |
+| Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                         |
+| `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                         |
+| Formulaire : Cloudflare Pages Function + Turnstile + honeypot + KV              | appliqué                         |
+| Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir) |
+| Aucune mutation Cloudflare, aucun DNS modifié                                   | respecté                         |
+| Langage visuel sombre (halo orange, pastille de navigation, cartes bento)       | appliqué (24/12/2026)            |
+| Thème sombre par défaut, thème clair conservé via le sélecteur                  | appliqué                         |
 
 ## 3. Travaux terminés
 
@@ -35,6 +36,9 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
   Prettier, Vitest, Playwright, CI GitHub Actions.
 - **Phase 3 — Design system** : jetons clair/sombre, typographie Inter (sous-ensemble latin),
   boutons, cartes, badges, en-tête, pied de page, page d'en-tête de section, bascule de thème.
+  Refonte du 24/12/2026 : bandeau d'information, pastille de navigation flottante, héros centré
+  avec sphère de points, cartes bento, panneau clair de rupture, bandeau « lever de soleil »
+  pour l'appel au contact, pied de page avec halo. Détail : `docs/ARCHITECTURE.md` §5.
 - **Phase 4 — Pages** : accueil, à propos, activités, solutions, réalisations, actualités,
   contact, mentions légales, confidentialité, 404.
 - **Phase 5 — Formulaire** : validation partagée, fonction serveur complète, anti-spam,
@@ -56,6 +60,20 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | 9   | Compléter mentions légales et politique de confidentialité                       | tâches 1 et 2              |
 | 10  | Publier une première actualité                                                   | propriétaire               |
 
+## 4 bis. Conventions de style à respecter
+
+- Les couleurs viennent exclusivement de `src/styles/tokens.css` ; aucune valeur hexadécimale
+  en dur dans les composants (sauf le bandeau `.cta-sunrise` et le bouton blanc posé dessus).
+- Les surfaces secondaires utilisent `border-hairline` (et non `border-line`) pour garder un
+  filet discret en thème sombre.
+- `SectionHeading` est centré par défaut ; passer `align="left"` dans une grille à deux colonnes.
+- Toute nouvelle page reprend `PageHero` (halo + trame) puis `Section`.
+- Le visuel d'ambiance est généré en SVG/CSS : ne pas importer de photo ou d'illustration
+  externe sans autorisation du propriétaire.
+- Le modèle de mise en page s'inspire d'une référence vidéo fournie par le propriétaire
+  (page d'accueil technique sombre). Aucun élément de marque, texte, logo ou ressource de cette
+  référence n'a été copié : seuls le rythme, la hiérarchie et les effets sont repris.
+
 ## 5. Problèmes connus
 
 1. **`www.universpk.com` appartient actuellement au Worker `upk`.** Le transférer vers le Worker vitrine-upk
@@ -69,11 +87,22 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.
 4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
-5. **Lighthouse mesuré en local uniquement** : mobile 94/100/100/100 et desktop
-   100/100/100/100 sur l'accueil. La mesure sur le domaine publié reste à faire.
+5. **Lighthouse mesuré en local uniquement** : après la refonte du 24/12/2026, accueil
+   mobile 95/100/96/100 et desktop 100/100/96/100 (CLS 0). Les 96 en bonnes pratiques
+   viennent d'un 404 `/api/public/content` attendu en prévisualisation statique, où le Worker
+   n'est pas monté. La mesure sur le domaine publié reste à faire.
 6. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-7. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
+7. **Écart avec le cahier des charges, à trancher par le propriétaire** : la branche `main`
+   contient depuis le 23-24/12/2026 une route `/admin` (tableau de bord de contenus, 800+
+   lignes), une base D1 (`migrations/`) et un stockage de contenus servi par
+   `/api/public/content`. Le cahier des charges §6 interdit explicitement tout dashboard et
+   toute base de données de contenus. La refonte visuelle du 24/12/2026 n'a pas touché à ce
+   dispositif : le retirer est une décision du propriétaire, pas une initiative de l'agent.
+   Points d'entrée si la décision est de le retirer : `src/routes/admin.tsx`, `src/routes.ts`,
+   `migrations/`, `src/worker.ts` (branche `/api/public/content`), les appels
+   `usePublicContent` dans les pages.
+8. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
    `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
    orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
 

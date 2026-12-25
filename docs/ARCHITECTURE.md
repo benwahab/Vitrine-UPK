@@ -68,11 +68,58 @@ Static Assets Cloudflare.
 
 ## 5. Design system
 
-- `src/styles/tokens.css` reprend la palette officielle de `packages/ui/src/tokens.css` de
-  l'application UPK.
-- `src/styles/app.css` mappe les variables dans Tailwind.
-- Les boutons utilisent `bg-action` (`#C4002F` en thème clair) pour le contraste AA.
-- Inter est servi localement en WOFF2.
+### 5.1. Jetons et thèmes
+
+- `src/styles/tokens.css` contient la palette officielle (thèmes clair et sombre) reprise de
+  `packages/ui/src/tokens.css` de l'application UPK, plus les jetons propres à la vitrine
+  (halo, filet, verre, rayon de pastille).
+- `src/styles/app.css` mappe ces variables dans `@theme` Tailwind : `bg-surface`, `text-ink`,
+  `bg-action`, `text-brand-text`, `border-hairline`, `bg-card`, etc.
+- `bg-brand` (`#FF1744`) reste réservé aux aplats décoratifs. Les boutons utilisent
+  `bg-action` (`#C4002F` en thème clair, `#FF6B35` en thème sombre) car le rouge vif avec texte
+  blanc ne dépasse pas le ratio de contraste AA (3,85:1). Voir `docs/AUDIT_PHASE1.md` §3 et
+  `docs/SECURITY.md` §7.
+- Inter est servi en un seul fichier WOFF2 (sous-ensemble latin), préchargé depuis `root.tsx`.
+
+### 5.2. Langage visuel
+
+Le site applique un langage de page d'accueil technique et sombre, cohérent avec la couleur
+principale sombre d'UPK (`#FF6B35`) et son fond `#0B0B0C` :
+
+| Élément             | Mise en œuvre                                                            |
+| ------------------- | ------------------------------------------------------------------------ |
+| Fond                | `#0B0B0C` avec halo orange (`.ambient-glow`) et trame (`.grid-veil`)     |
+| Navigation          | pastille flottante en verre (`.nav-shell`), CTA en pastille              |
+| Titres              | centrés, `letter-spacing` négatif (`.display-title`)                     |
+| Libellés de section | pastille avec point d'accent (`.eyebrow-pill`)                           |
+| Cartes              | bento arrondi, dégradé chaud, halo au survol (`.bento`)                  |
+| Rupture de rythme   | panneau clair crème (`.panel-light`) qui redéfinit localement les jetons |
+| Appel au contact    | bandeau dégradé « lever de soleil » (`.cta-sunrise`)                     |
+| Visuel d'ambiance   | sphère de points SVG générée (`ambient-globe.tsx`), aucune image lourde  |
+
+Le thème **sombre est le thème par défaut** (décision du 23/12/2026) : c'est le rendu de
+référence. Le thème clair reste disponible via le sélecteur du bandeau et conserve les jetons
+clairs d'UPK. `public/theme-init.js` applique le thème avant le premier rendu pour éviter tout
+scintillement ; il ne dépend plus de `prefers-color-scheme`.
+
+Le panneau `.panel-light` fonctionne en redéfinissant les variables CSS sur son sous-arbre :
+les composants Tailwind (`bg-card`, `text-ink`, `border-hairline`…) s'y adaptent sans variante
+supplémentaire.
+
+### 5.3. Composants
+
+| Composant              | Rôle                                                      |
+| ---------------------- | --------------------------------------------------------- |
+| `announcement-bar.tsx` | bandeau d'information, lien vers l'application            |
+| `header.tsx`           | pastille de navigation, menu mobile, CTA                  |
+| `footer.tsx`           | plan du site, coordonnées, mentions légales, halo         |
+| `ambient-globe.tsx`    | sphère de points déterministe (aucun aléatoire, SSR sûr)  |
+| `card.tsx`             | `Card`, `CardTitle`, `CardText`, `CardMedia`, `Badge`     |
+| `button.tsx`           | boutons en pastille (`primary`, `secondary`, `ghost`)     |
+| `section.tsx`          | `Section`, `SectionHeading` (alignement gauche ou centré) |
+| `page-hero.tsx`        | en-tête de page interne avec halo                         |
+
+Aucune police, image ou feuille de style n'est chargée depuis un domaine tiers.
 
 ## 6. Routage du Worker
 

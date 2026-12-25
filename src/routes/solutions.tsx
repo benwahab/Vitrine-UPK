@@ -67,7 +67,7 @@ export default function SolutionsPage() {
         </Container>
       </Section>
 
-      <Section className="border-y border-line bg-muted/40" ariaLabelledBy="usage">
+      <Section className="border-y border-hairline bg-muted/20" ariaLabelledBy="usage">
         <Container className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
             <SectionHeading
@@ -88,7 +88,7 @@ export default function SolutionsPage() {
               "Les établissements les plus proches s'affichent, avec leurs informations.",
               "Vous contactez l'établissement ou calculez votre itinéraire.",
             ].map((step, index) => (
-              <li key={step} className="flex gap-3 rounded-xl border border-line bg-card p-4">
+              <li key={step} className="flex gap-3 rounded-xl border border-hairline bg-card p-4">
                 <span className="font-bold text-brand-text">{index + 1}.</span>
                 <span className="text-ink">{step}</span>
               </li>

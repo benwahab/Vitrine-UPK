@@ -13,19 +13,17 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <div className="border-b border-line bg-muted/50">
-      <Container className="py-14 sm:py-20">
+    <div className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="ambient-glow pointer-events-none absolute inset-0 -z-20" />
+      <div aria-hidden="true" className="grid-veil pointer-events-none absolute inset-0 -z-10" />
+      <Container className="pb-10 pt-14 sm:pb-14 sm:pt-20">
         <div className="max-w-3xl">
-          {eyebrow ? (
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
-              {eyebrow}
-            </p>
-          ) : null}
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-ink sm:text-lg">{description}</p>
-          {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+          {eyebrow ? <p className="eyebrow-pill">{eyebrow}</p> : null}
+          <h1 className="display-title mt-6 text-4xl text-ink sm:text-5xl lg:text-6xl">{title}</h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-ink sm:text-lg">
+            {description}
+          </p>
+          {actions ? <div className="mt-9 flex flex-wrap gap-3">{actions}</div> : null}
         </div>
       </Container>
     </div>

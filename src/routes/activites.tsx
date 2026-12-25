@@ -74,7 +74,11 @@ export default function ActivitiesPage() {
           </ul>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-ink">
-            {publicPageText(page, "footer_note", "Pour savoir comment ces activités se traduisent dans le produit, consultez la page")}{" "}
+            {publicPageText(
+              page,
+              "footer_note",
+              "Pour savoir comment ces activités se traduisent dans le produit, consultez la page",
+            )}{" "}
             <Link to="/solutions" className="font-semibold text-brand-text hover:underline">
               Nos solutions
             </Link>

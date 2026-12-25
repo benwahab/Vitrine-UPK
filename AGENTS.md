@@ -18,7 +18,10 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
 - Phases 2 à 6 : réalisées (fondation, design system, pages, formulaire, SEO de base).
   Détail et tâches restantes : `docs/AI_HANDOFF.md`.
 - CI GitHub Actions verte (typecheck, lint, format, tests unitaires, build, e2e).
-- Lighthouse 12 sur le build local : mobile 94/100/100/100, desktop 100/100/100/100.
+- Lighthouse 12 sur le build local : accueil mobile 95/100/100/100, desktop 100/100/100/100,
+  contact mobile 96/100/100/100, CLS 0.
+- Langage visuel refondu le 24/12/2026 (halo orange, pastille de navigation, bento, panneau
+  clair, bandeau « lever de soleil »). Thème sombre par défaut. Voir `docs/ARCHITECTURE.md` §5.
 - Phases 7 et 8 (recette sur production, publication) : non démarrées. Aucune mutation
   Cloudflare n'a été effectuée.
 
@@ -39,6 +42,12 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
   `vitest.config.ts`.
 - `wrangler` n'est pas une dépendance du projet (son peer optionnel `vitest` casse `npm ci`
   selon la version de npm) : l'utiliser via `npx wrangler`.
+- `public/theme-init.js` force le thème sombre par défaut : ne pas réintroduire
+  `prefers-color-scheme`, le thème clair est un choix explicite du visiteur.
+- Un SVG sans attributs `width`/`height` provoque un CLS important (0,19 mesuré) : toujours
+  donner les dimensions intrinsèques, même quand le CSS fixe la taille.
+- Le bandeau `.cta-sunrise` et le bouton blanc posé dessus sont les seules couleurs en dur ;
+  partout ailleurs, passer par les jetons de `tokens.css`.
 - Le dépôt distant est au format d'objet **SHA-256** : `actions/checkout` échoue
   (`fatal: mismatched algorithms`). Les workflows font un `git clone` explicite.
 - Les boutons utilisent `bg-action` (`#C4002F`) et non `bg-brand` : `#FF1744` + texte blanc ne

@@ -17,6 +17,11 @@ export function ThemeToggle() {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     setTheme(next);
+    try {
+      localStorage.setItem("upk-theme", next);
+    } catch {
+      // stockage indisponible : le thème reste appliqué pour la page courante
+    }
   }
 
   const isDark = theme === "dark";
@@ -28,12 +33,12 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
       title={isDark ? "Thème clair" : "Thème sombre"}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted-ink transition-colors hover:text-ink"
+      className="inline-flex size-9 items-center justify-center rounded-full border border-hairline text-muted-ink transition-colors hover:bg-hairline/60 hover:text-ink"
     >
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="size-5"
+        className="size-[1.05rem]"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"

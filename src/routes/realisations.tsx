@@ -67,7 +67,7 @@ export default function ProjectsPage() {
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-ink">{project.summary}</p>
 
-                  <dl className="mt-6 grid gap-5 border-t border-line pt-6 md:grid-cols-3">
+                  <dl className="mt-6 grid gap-5 border-t border-hairline pt-6 md:grid-cols-3">
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
                         Objectif

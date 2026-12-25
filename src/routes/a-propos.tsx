@@ -54,9 +54,14 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               id="mission"
+              align="left"
               eyebrow={publicPageText(page, "mission_eyebrow", "Mission")}
               title={publicPageText(page, "mission_title", "Rendre le local facile à trouver")}
-              description={publicPageText(page, "mission_intro", "UPK aide à trouver les bonnes adresses et à entrer directement en contact avec les établissements concernés.")}
+              description={publicPageText(
+                page,
+                "mission_intro",
+                "UPK aide à trouver les bonnes adresses et à entrer directement en contact avec les établissements concernés.",
+              )}
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
@@ -75,9 +80,14 @@ export default function AboutPage() {
           <div>
             <SectionHeading
               id="vision"
+              align="left"
               eyebrow={publicPageText(page, "vision_eyebrow", "Vision")}
               title={publicPageText(page, "vision_title", "Un point de départ, pas une limite")}
-              description={publicPageText(page, "vision_intro", "UPK contribue à la visibilité des entreprises et accompagne la transformation numérique du commerce et des services.")}
+              description={publicPageText(
+                page,
+                "vision_intro",
+                "UPK contribue à la visibilité des entreprises et accompagne la transformation numérique du commerce et des services.",
+              )}
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
@@ -93,7 +103,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section className="border-y border-line bg-muted/40" ariaLabelledBy="approche">
+      <Section className="border-y border-hairline bg-muted/20" ariaLabelledBy="approche">
         <Container>
           <SectionHeading
             id="approche"
@@ -113,11 +123,17 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <Container className="flex flex-col items-start gap-6 rounded-3xl border border-line bg-card p-8 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col items-start gap-6 rounded-3xl border border-hairline bg-card p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-ink">{publicPageText(page, "cta_title", "Découvrir la plateforme")}</h2>
+            <h2 className="text-xl font-semibold text-ink">
+              {publicPageText(page, "cta_title", "Découvrir la plateforme")}
+            </h2>
             <p className="mt-2 max-w-xl text-sm text-muted-ink">
-              {publicPageText(page, "cta_description", "Les modules disponibles sont détaillés dans la page Nos solutions.")}
+              {publicPageText(
+                page,
+                "cta_description",
+                "Les modules disponibles sont détaillés dans la page Nos solutions.",
+              )}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
