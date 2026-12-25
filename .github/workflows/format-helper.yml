@@ -1,0 +1,32 @@
+name: One-time source formatting helper
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        run: |
+          git clone --depth=1 --branch "main" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format only files flagged by CI
+        run: npx prettier --write functions/api/admin.ts src/routes/admin.tsx src/routes/a-propos.tsx src/routes/activites.tsx
+      - name: Commit formatted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add functions/api/admin.ts src/routes/admin.tsx src/routes/a-propos.tsx src/routes/activites.tsx
+          if ! git diff --cached --quiet; then
+            git commit -m "Format source files for CI"
+            git push origin main
+          fi
