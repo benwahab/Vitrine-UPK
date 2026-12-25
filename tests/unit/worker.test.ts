@@ -7,6 +7,7 @@ describe("Worker Vitrine-UPK", () => {
     const fetchAssets = vi.fn(async () => assetResponse);
     const response = await worker.fetch(new Request("https://www.universpk.com/a-propos"), {
       ASSETS: { fetch: fetchAssets },
+      CONTENT_DB: { prepare: () => ({ first: vi.fn().mockResolvedValue(null) }) },
     } as never);
 
     expect(response).toBe(assetResponse);
@@ -30,6 +31,7 @@ describe("Worker Vitrine-UPK", () => {
     });
     const response = await worker.fetch(request, {
       ASSETS: { fetch: vi.fn() },
+      CONTENT_DB: { prepare: () => ({ first: vi.fn().mockResolvedValue(null) }) },
       TURNSTILE_SECRET_KEY: "secret",
       RATE_LIMIT_SALT: "sel",
       CONTACT_TO: "universpk1@gmail.com",
