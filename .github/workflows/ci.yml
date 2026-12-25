@@ -42,7 +42,7 @@ jobs:
         run: npm run lint
 
       - name: Diagnostic Prettier exact
-        run: npx prettier src/components/footer.tsx
+        run: npx prettier public/theme-init.js
 
       - name: Format
         run: npm run format:check
