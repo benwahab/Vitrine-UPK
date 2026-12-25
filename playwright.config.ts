@@ -11,6 +11,9 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
+    // Les animations d'entrée modifient l'opacité des blocs : les audits axe
+    // mesureraient des contrastes faussés. Le mouvement est testé séparément.
+    reducedMotion: "reduce",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

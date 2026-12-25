@@ -121,6 +121,33 @@ supplémentaire.
 
 Aucune police, image ou feuille de style n'est chargée depuis un domaine tiers.
 
+### 5.4. Mouvement
+
+Le site est animé sans bibliothèque : tout repose sur des transitions et des animations CSS
+pilotées par le compositeur (`transform`, `opacity`), jamais par des écouteurs de défilement.
+
+| Effet                    | Mise en œuvre                                                             | Coût                   |
+| ------------------------ | ------------------------------------------------------------------------- | ---------------------- |
+| Entrée du héros          | `.hero-in` + `--hero-delay` (pastille, titre, texte, boutons, sphère)     | 1 animation, 1,1 s     |
+| Révélation au défilement | `.reveal`, `animation-timeline: view()` (aucun JavaScript)                | 0 octet de JS          |
+| Échelonnement            | `.reveal-d1`, `.reveal-d2` décalent la plage de la timeline               | —                      |
+| Sphère                   | rotation du semis de points, orbite inverse, arcs de données animés       | SVG + CSS              |
+| Faisceau du héros        | `.hero-beam`, dégradé flouté qui balaie lentement                         | désactivé sous 640 px  |
+| Bandeau défilant         | `.marquee` / `.marquee-track`, deux copies, translation de −50 %          | pause au survol        |
+| Changement de page       | View Transitions de React Router (`viewTransition` sur les liens du menu) | natif, sans dépendance |
+
+Deux garde-fous de performance :
+
+- **Titre du héros sur mobile** : son animation est désactivée (`animation: none`) parce que
+  tout délai d'opacité sur le plus grand élément de contenu repousse le LCP mesuré. Le reste du
+  héros s'anime normalement.
+- **`prefers-reduced-motion`** : les révélations sont placées dans un `@media (prefers-reduced-motion: no-preference)`
+  et la règle globale neutralise toute animation restante. Sans support de `animation-timeline`,
+  aucun bloc n'est masqué : le contenu reste visible, l'animation est un enrichissement.
+
+Les durées et la courbe sont centralisées dans `src/styles/tokens.css`
+(`--motion-ease`, `--motion-fast`, `--motion-base`, `--motion-slow`).
+
 ## 6. Routage du Worker
 
 ```text

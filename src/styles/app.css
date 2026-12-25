@@ -293,6 +293,68 @@
   .float-slower {
     animation: upk-float 13s ease-in-out infinite;
   }
+
+  /* Entrée du héros : chaque élément arrive décalé, en fondu et léger flou. */
+  .hero-in {
+    animation: upk-rise-blur var(--motion-slow) var(--motion-ease) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  .hero-beam {
+    position: absolute;
+    inset: -30% -10% auto;
+    height: 150%;
+    background: linear-gradient(
+      102deg,
+      transparent 34%,
+      color-mix(in srgb, var(--upk-glow) 26%, transparent) 46%,
+      color-mix(in srgb, var(--upk-glow) 6%, transparent) 54%,
+      transparent 66%
+    );
+    filter: blur(46px);
+    animation: upk-sweep 18s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: upk-marquee 42s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Sphère : rotation lente du semis de points, orbite en sens inverse. */
+  .globe-spin {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: upk-spin 150s linear infinite;
+  }
+
+  .globe-orbit {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: upk-spin-reverse 90s linear infinite;
+  }
+
+  .globe-flow path {
+    stroke-dasharray: 14 260;
+    animation: upk-flow 7s linear infinite;
+  }
+
+  .globe-core {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: upk-core 4.5s ease-in-out infinite;
+  }
 }
 
 @keyframes upk-float {
@@ -303,6 +365,186 @@
 
   50% {
     transform: translateY(-10px);
+  }
+}
+
+@keyframes upk-rise-blur {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes upk-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes upk-rise-nofade {
+  from {
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes upk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes upk-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes upk-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes upk-core {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes upk-flow {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+@keyframes upk-sweep {
+  0% {
+    transform: rotate(-13deg) translate3d(-4%, -6%, 0);
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: rotate(9deg) translate3d(4%, 6%, 0);
+    opacity: 0.7;
+  }
+}
+
+@keyframes upk-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes upk-parallax {
+  from {
+    transform: translate3d(0, 7%, 0) scale(1.04);
+  }
+
+  to {
+    transform: translate3d(0, -7%, 0) scale(1.04);
+  }
+}
+
+@keyframes upk-view-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes upk-view-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/*
+ * Révélations liées au défilement (CSS pur, aucune écoute de scroll, aucun JS).
+ * Sans `animation-timeline`, rien ne s'applique : le contenu reste simplement
+ * visible, et les navigateurs qui l'ignorent ne voient aucun décalage de mise en page.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: upk-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 48%;
+    }
+
+    .reveal-d1 {
+      animation-range: entry 14% entry 54%;
+    }
+
+    .reveal-d2 {
+      animation-range: entry 20% entry 60%;
+    }
+
+    .parallax {
+      animation: upk-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+      will-change: transform;
+    }
+  }
+}
+
+/* Fondu entre les pages (View Transitions, désactivé si mouvement réduit). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: upk-view-out 220ms ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: upk-view-in 380ms var(--motion-ease) both;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Sur mobile, le titre reste peint immédiatement : seule la position bouge,
+     ce qui n'ajoute pas de délai au plus grand élément de contenu (LCP). */
+  .hero-in-title {
+    animation: none;
+  }
+
+  /* Le faisceau flouté coûte cher à peindre sur un petit écran : il est décoratif. */
+  .hero-beam {
+    display: none;
   }
 }
 

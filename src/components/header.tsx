@@ -50,6 +50,7 @@ export function Header() {
                   <NavLink
                     to={item.to}
                     end={item.to === "/"}
+                    viewTransition
                     className={({ isActive }) =>
                       `inline-flex rounded-full px-3.5 py-2 text-[0.82rem] font-medium transition-colors ${
                         isActive
@@ -69,6 +70,7 @@ export function Header() {
             <ThemeToggle />
             <Link
               to="/contact"
+              viewTransition
               className="hidden rounded-full bg-ink px-4 py-2 text-[0.82rem] font-semibold text-surface transition-opacity hover:opacity-90 sm:inline-flex"
             >
               {t("contact")}
@@ -107,6 +109,7 @@ export function Header() {
                   <NavLink
                     to={item.to}
                     end={item.to === "/"}
+                    viewTransition
                     className={({ isActive }) =>
                       `block rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
                         isActive ? "bg-hairline text-ink" : "text-muted-ink hover:text-ink"

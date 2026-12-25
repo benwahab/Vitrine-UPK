@@ -105,7 +105,7 @@ Dernière campagne (24 décembre 2026, après la refonte du langage visuel) :
 
 | Page | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
 | ---- | ------- | ----------: | ------------: | ---------------: | --: |
-| `/`  | mobile  |      **95** |       **100** |           **96** | 100 |
+| `/`  | mobile  |      **94** |       **100** |           **96** | 100 |
 | `/`  | desktop |     **100** |       **100** |           **96** | 100 |
 
 Les 96 en bonnes pratiques correspondent au seul audit resté en échec : un 404 sur
@@ -126,7 +126,8 @@ fonctionne sans eux ; les faire disparaître suppose de désactiver Web Analytic
 tableau de bord Cloudflare, ce qui est une mutation de production à autoriser par le
 propriétaire.
 
-LCP mobile : 2,49 s sur l'accueil, 2,40 s sur le contact ; CLS : 0. Deux corrections ont été
+LCP mobile : 2,65 s sur l'accueil (2,49 s avant la couche de mouvement ; le titre du héros
+n'est plus animé sur mobile précisément pour ne pas repousser le LCP), 2,40 s sur le contact ; CLS : 0. Deux corrections ont été
 nécessaires pour y parvenir : dimensions intrinsèques explicites sur la sphère SVG (le CLS
 était de 0,19) et préchargement du WOFF2 d'Inter.
 
@@ -141,6 +142,17 @@ Limites de ces mesures :
 - elles ne remplacent pas une mesure sur `https://www.universpk.com` après publication, qui
   reste à faire (voir `docs/AI_HANDOFF.md`, tâche 7) ;
 - la latence réseau est simulée par Lighthouse, elle n'est pas mesurée depuis le Niger.
+
+## 6 bis. Mouvement
+
+Les parcours Playwright s'exécutent par défaut avec `reducedMotion: "reduce"`
+(`playwright.config.ts`) : les animations d'entrée modifient l'opacité des blocs et fausseraient
+les mesures de contraste d'axe. Trois tests dédiés réactivent le mouvement
+(`test.describe("mouvement")`) et vérifient que :
+
+1. un bloc `.reveal` atteint une opacité > 0,95 après défilement ;
+2. le titre du héros finit à l'opacité 1, sans flou résiduel ;
+3. le mouvement est bien neutralisé quand l'utilisateur le refuse.
 
 ## 7. Intégration continue
 

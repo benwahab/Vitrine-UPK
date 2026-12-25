@@ -94,24 +94,27 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    poussée sur `main` part donc en production. Les mesures ci-dessous distinguent local et
    publié. Si le propriétaire veut repasser à une publication manuelle, mettre `if: false` sur
    ce job.
-6. **Lighthouse** : en local, accueil mobile 95/100/96/100 et desktop 100/100/96/100 (CLS 0).
+6. **Mouvement** : la couche d'animation est en CSS pur (`animation-timeline: view()`,
+   View Transitions, keyframes), sans bibliothèque ni écouteur de défilement. Le titre du héros
+   n'est pas animé sur mobile pour préserver le LCP. Voir `docs/ARCHITECTURE.md` §5.4.
+7. **Lighthouse** : en local, accueil mobile 94/100/96/100 et desktop 100/100/96/100 (CLS 0).
    Sur le domaine publié le 25/12/2026 : mobile 91/100/93/100, desktop 99/100/93/100.
    Le 93 en bonnes pratiques vient de deux scripts injectés par la zone Cloudflare que la CSP
    bloque volontairement (voir `docs/TESTING.md` §6).
-7. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
+8. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-8. **Écart avec le cahier des charges, à trancher par le propriétaire** : la branche `main`
-   contient depuis le 23-24/12/2026 une route `/admin` (tableau de bord de contenus, 800+
-   lignes), une base D1 (`migrations/`) et un stockage de contenus servi par
-   `/api/public/content`. Le cahier des charges §6 interdit explicitement tout dashboard et
-   toute base de données de contenus. La refonte visuelle du 24/12/2026 n'a pas touché à ce
-   dispositif : le retirer est une décision du propriétaire, pas une initiative de l'agent.
-   Points d'entrée si la décision est de le retirer : `src/routes/admin.tsx`, `src/routes.ts`,
-   `migrations/`, `src/worker.ts` (branche `/api/public/content`), les appels
-   `usePublicContent` dans les pages.
-9. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
-   `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
-   orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
+9. **Tableau de bord `/admin` autorisé par le propriétaire (25/12/2026).** La branche `main`
+   contient une route `/admin` (gestion des pages, contenus, médias), une base D1
+   (`migrations/0001_admin_content.sql`) et `/api/public/content` qui alimente le site. Le
+   cahier des charges §6 interdisait tout dashboard : le propriétaire a levé cette règle pour
+   pouvoir gérer les informations affichées. Les tables créées sont `site_pages`,
+   `page_translations`, `content_items`, `content_translations`, `media_assets`, `site_settings`
+   et `admin_audit_log` : **aucune table de messages de contact**, le §7.6 (aucun stockage des
+   demandes) reste donc respecté. L'authentification de l'admin et la rétention des données du
+   dashboard restent à documenter dans `docs/SECURITY.md`.
+10. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
+    `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
+    orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
 
 ## 6. Procédure de reprise
 

@@ -33,6 +33,17 @@ const DOTS: Dot[] = (() => {
   return dots;
 })();
 
+/** Arcs de données : ils partent du centre et filent vers le bord de la sphère. */
+const FLOWS = [18, 74, 128, 196, 250, 312].map((angle) => {
+  const rad = (angle * Math.PI) / 180;
+  const center = SIZE / 2;
+  const endX = center + Math.cos(rad) * (RADIUS + 16);
+  const endY = center + Math.sin(rad) * (RADIUS + 16);
+  const controlX = center + Math.cos(rad) * (RADIUS * 0.6) - Math.sin(rad) * 22;
+  const controlY = center + Math.sin(rad) * (RADIUS * 0.6) + Math.cos(rad) * 22;
+  return `M${center} ${center} Q${controlX.toFixed(1)} ${controlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+});
+
 const chips = [
   {
     className: "left-[6%] top-[18%] float-slow",
@@ -91,6 +102,34 @@ export function AmbientGlobe({ className = "" }: { className?: string }) {
           strokeOpacity="0.35"
           strokeWidth="1"
         />
+        <circle
+          className="globe-orbit"
+          cx={SIZE / 2}
+          cy={SIZE / 2}
+          r={RADIUS - 26}
+          fill="none"
+          stroke="var(--upk-glow)"
+          strokeOpacity="0.28"
+          strokeWidth="1"
+          strokeDasharray="2 12"
+        />
+        <circle className="globe-core" cx={SIZE / 2} cy={SIZE / 2} r="5" fill="var(--upk-glow)" />
+        <g
+          fill="none"
+          stroke="var(--upk-glow)"
+          strokeLinecap="round"
+          strokeWidth="0.9"
+          strokeOpacity="0.5"
+        >
+          {FLOWS.map((path, index) => (
+            <path
+              key={path}
+              className="globe-flow"
+              d={path}
+              style={{ animationDelay: `${-index * 1.1}s` }}
+            />
+          ))}
+        </g>
         <ellipse
           cx={SIZE / 2}
           cy={SIZE / 2}
@@ -101,16 +140,18 @@ export function AmbientGlobe({ className = "" }: { className?: string }) {
           strokeOpacity="0.22"
           strokeWidth="1"
         />
-        {DOTS.map((dot) => (
-          <circle
-            key={`${dot.cx.toFixed(1)}-${dot.cy.toFixed(1)}`}
-            cx={dot.cx}
-            cy={dot.cy}
-            r={dot.r}
-            fill="var(--upk-fg)"
-            fillOpacity={dot.opacity}
-          />
-        ))}
+        <g className="globe-spin">
+          {DOTS.map((dot) => (
+            <circle
+              key={`${dot.cx.toFixed(1)}-${dot.cy.toFixed(1)}`}
+              cx={dot.cx}
+              cy={dot.cy}
+              r={dot.r}
+              fill="var(--upk-fg)"
+              fillOpacity={dot.opacity}
+            />
+          ))}
+        </g>
       </svg>
 
       {chips.map((chip) => (

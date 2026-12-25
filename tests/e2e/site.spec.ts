@@ -121,3 +121,36 @@ test("le bouton bascule le thème et mémorise le choix", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+test.describe("mouvement", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("les blocs révélés au défilement deviennent visibles", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator(".reveal").nth(3);
+    await card.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () => Number(await card.evaluate((el) => getComputedStyle(el).opacity)))
+      .toBeGreaterThan(0.95);
+  });
+
+  test("le titre du héros arrive en fondu puis reste net", async ({ page }) => {
+    await page.goto("/");
+    const title = page.locator("h1");
+    await expect
+      .poll(async () => Number(await title.evaluate((el) => getComputedStyle(el).opacity)))
+      .toBe(1);
+    const filter = await title.evaluate((el) => getComputedStyle(el).filter);
+    expect(["none", "blur(0px)"]).toContain(filter);
+  });
+
+  test("le mouvement est neutralisé quand l'utilisateur le refuse", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    const card = page.locator(".reveal").nth(3);
+    await card.scrollIntoViewIfNeeded();
+    expect(await card.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await context.close();
+  });
+});

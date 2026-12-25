@@ -34,17 +34,17 @@ export function SectionHeading({
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
-        <p className={`eyebrow-pill ${align === "center" ? "mx-auto" : ""}`}>{eyebrow}</p>
+        <p className={`eyebrow-pill reveal ${align === "center" ? "mx-auto" : ""}`}>{eyebrow}</p>
       ) : null}
       <h2
         id={id}
-        className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
+        className="reveal reveal-d1 mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
       >
         {title}
       </h2>
       {description ? (
         <p
-          className={`mt-5 text-base leading-relaxed text-muted-ink ${
+          className={`reveal reveal-d2 mt-5 text-base leading-relaxed text-muted-ink ${
             align === "center" ? "mx-auto max-w-2xl" : ""
           }`}
         >
