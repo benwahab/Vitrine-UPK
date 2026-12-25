@@ -32,9 +32,7 @@ export function Footer() {
             height={site.logo.height}
             className="h-9 w-auto"
           />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-ink">
-            {site.tagline}
-          </p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-ink">{site.tagline}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-ink">
             {companyDescription}
           </p>
@@ -47,10 +45,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {nav.map((item) => (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="text-ink transition-colors hover:text-brand-text"
-                >
+                <Link to={item.to} className="text-ink transition-colors hover:text-brand-text">
                   {navLabel(item.to)}
                 </Link>
               </li>
@@ -115,18 +110,12 @@ export function Footer() {
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <Link
-                to="/mentions-legales"
-                className="text-ink hover:text-brand-text"
-              >
+              <Link to="/mentions-legales" className="text-ink hover:text-brand-text">
                 {t("legal")}
               </Link>
             </li>
             <li>
-              <Link
-                to="/confidentialite"
-                className="text-ink hover:text-brand-text"
-              >
+              <Link to="/confidentialite" className="text-ink hover:text-brand-text">
                 {t("privacy")}
               </Link>
             </li>
