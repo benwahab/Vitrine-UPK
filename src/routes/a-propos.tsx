@@ -154,7 +154,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink to="/contact">{text("cta_primary_label", "Parler de votre projet")}</ButtonLink>
+            <ButtonLink to="/contact">
+              {text("cta_primary_label", "Parler de votre projet")}
+            </ButtonLink>
             <ButtonLink to="/realisations" variant="secondary">
               {text("cta_secondary_label", "Nos réalisations")}
             </ButtonLink>
