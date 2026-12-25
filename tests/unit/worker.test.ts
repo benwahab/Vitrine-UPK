@@ -31,7 +31,7 @@ describe("Worker Vitrine-UPK", () => {
     });
     const response = await worker.fetch(request, {
       ASSETS: { fetch: vi.fn() },
-      CONTENT_DB: { prepare: () => ({ first: vi.fn().mockResolvedValue(null) }) },
+      CONTENT_DB: { prepare: () => ({ bind: () => ({ first: vi.fn().mockResolvedValue(null) }) }) },
       TURNSTILE_SECRET_KEY: "secret",
       RATE_LIMIT_SALT: "sel",
       CONTACT_TO: "universpk1@gmail.com",
