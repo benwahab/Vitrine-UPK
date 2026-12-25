@@ -6,8 +6,10 @@ import { useI18n } from "~/lib/i18n";
 export function Footer() {
   const year = new Date().getFullYear();
   const { t } = useI18n();
-  const companyDescription =
-    "Univers PK conçoit, développe et exploite des produits et services numériques pour répondre aux besoins des entreprises, des organisations et des porteurs de projets.";
+  const companyDescription = [
+    "Univers PK conçoit, développe et exploite des produits et services numériques pour répondre",
+    "aux besoins des entreprises, des organisations et des porteurs de projets.",
+  ].join(" ");
   const navLabel = (to: string) =>
     ({
       "/": t("home"),
