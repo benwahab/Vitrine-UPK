@@ -54,11 +54,7 @@ const marqueeWords = [
   "Partenariats",
 ];
 
-const signals = [
-  "Concevoir",
-  "Développer",
-  "Exploiter",
-];
+const signals = ["Concevoir", "Développer", "Exploiter"];
 
 export default function HomePage() {
   const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
@@ -143,13 +139,19 @@ export default function HomePage() {
             className="display-title hero-in hero-in-title mx-auto mt-7 max-w-4xl text-[2.6rem] text-ink sm:text-6xl lg:text-[4.5rem]"
             style={{ "--hero-delay": "70ms" } as CSSProperties}
           >
-            {copy("companyHeroTitle", "Nous concevons des solutions numériques qui font avancer vos projets.")}
+            {copy(
+              "companyHeroTitle",
+              "Nous concevons des solutions numériques qui font avancer vos projets.",
+            )}
           </h1>
           <p
             className="hero-in mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-ink sm:text-lg"
             style={{ "--hero-delay": "150ms" } as CSSProperties}
           >
-            {copy("companyHeroDescription", "Univers PK imagine, développe et exploite des produits numériques. Nous accompagnons aussi les entreprises, organisations et porteurs de projets dans la réalisation de leurs propres applications et plateformes.")}
+            {copy(
+              "companyHeroDescription",
+              "Univers PK imagine, développe et exploite des produits numériques. Nous accompagnons aussi les entreprises, organisations et porteurs de projets dans la réalisation de leurs propres applications et plateformes.",
+            )}
           </p>
           <div
             className="hero-in mt-9 flex flex-wrap justify-center gap-3"
@@ -193,7 +195,10 @@ export default function HomePage() {
               <div className="text-left">
                 <p className="text-sm font-semibold text-ink">Univers PK</p>
                 <p className="mt-1 text-sm text-muted-ink">
-                  {copy("companyIntroStrip", "De l'idée à la mise en service, nous donnons forme aux projets numériques.")}
+                  {copy(
+                    "companyIntroStrip",
+                    "De l'idée à la mise en service, nous donnons forme aux projets numériques.",
+                  )}
                 </p>
               </div>
             </div>
@@ -228,7 +233,10 @@ export default function HomePage() {
           <SectionHeading
             id="solutions-preview"
             eyebrow={copy("companyExpertiseEyebrow", "Nos expertises")}
-            title={copy("companyExpertiseTitle", "Un partenaire numérique, de la réflexion à l'exploitation")}
+            title={copy(
+              "companyExpertiseTitle",
+              "Un partenaire numérique, de la réflexion à l'exploitation",
+            )}
             description={copy(
               "companyExpertiseDescription",
               "Nous intervenons à chaque étape du cycle de vie d'une solution numérique : comprendre, concevoir, développer, mettre en service et améliorer.",
@@ -264,7 +272,10 @@ export default function HomePage() {
           <SectionHeading
             id="activities-preview"
             eyebrow={copy("companyApproachEyebrow", "Notre engagement")}
-            title={copy("companyApproachTitle", "Des solutions pensées pour durer et servir leurs utilisateurs")}
+            title={copy(
+              "companyApproachTitle",
+              "Des solutions pensées pour durer et servir leurs utilisateurs",
+            )}
             description={copy(
               "companyApproachDescription",
               "Nous ne nous limitons pas à livrer du code : nous cherchons à comprendre les usages, construire des outils pertinents et accompagner leur évolution.",
@@ -273,15 +284,30 @@ export default function HomePage() {
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             <Card>
               <CardTitle>{copy("companyApproach1Title", "Comprendre le besoin")}</CardTitle>
-              <CardText>{copy("companyApproach1Description", "Chaque projet commence par l'écoute et la compréhension des objectifs, des contraintes et des utilisateurs.")}</CardText>
+              <CardText>
+                {copy(
+                  "companyApproach1Description",
+                  "Chaque projet commence par l'écoute et la compréhension des objectifs, des contraintes et des utilisateurs.",
+                )}
+              </CardText>
             </Card>
             <Card>
               <CardTitle>{copy("companyApproach2Title", "Construire avec méthode")}</CardTitle>
-              <CardText>{copy("companyApproach2Description", "Nous privilégions une conception claire, un développement maîtrisé et des choix techniques adaptés.")}</CardText>
+              <CardText>
+                {copy(
+                  "companyApproach2Description",
+                  "Nous privilégions une conception claire, un développement maîtrisé et des choix techniques adaptés.",
+                )}
+              </CardText>
             </Card>
             <Card>
               <CardTitle>{copy("companyApproach3Title", "Faire évoluer")}</CardTitle>
-              <CardText>{copy("companyApproach3Description", "Une solution numérique doit pouvoir être suivie, maintenue et améliorée selon les retours et les besoins.")}</CardText>
+              <CardText>
+                {copy(
+                  "companyApproach3Description",
+                  "Une solution numérique doit pouvoir être suivie, maintenue et améliorée selon les retours et les besoins.",
+                )}
+              </CardText>
             </Card>
           </div>
         </Container>
@@ -293,7 +319,10 @@ export default function HomePage() {
             <SectionHeading
               id="project-preview"
               eyebrow={copy("projectEyebrow", "Nos réalisations")}
-              title={copy("projectTitle", "Des projets numériques conçus et exploités par Univers PK.")}
+              title={copy(
+                "projectTitle",
+                "Des projets numériques conçus et exploités par Univers PK.",
+              )}
               description={copy(
                 "projectDescription",
                 "Votre guide local fait partie de nos premières réalisations. Il illustre notre capacité à concevoir, développer et exploiter un produit numérique complet. D'autres projets viendront enrichir cet espace.",
@@ -357,7 +386,10 @@ export default function HomePage() {
               {copy("contactEyebrow", "Parlons de votre projet")}
             </p>
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              {copy("contactTitle", "Vous avez un projet numérique ou souhaitez collaborer avec nous ?")}
+              {copy(
+                "contactTitle",
+                "Vous avez un projet numérique ou souhaitez collaborer avec nous ?",
+              )}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/75">
               {copy(
