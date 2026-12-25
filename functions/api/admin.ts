@@ -1,3 +1,4 @@
+import { ADMIN_EMAIL, handleAdminAuth, readAdminSession, type AdminAuthEnv } from "./admin-auth";
 type Locale = "fr" | "en" | "ar";
 type ContentStatus = "draft" | "published" | "archived";
 
@@ -29,12 +30,11 @@ interface MediaBucket {
   ): Promise<unknown>;
 }
 
-export interface AdminEnv {
+export interface AdminEnv extends AdminAuthEnv {
   CONTENT_DB: ContentDatabase;
   MEDIA_BUCKET: MediaBucket;
 }
 
-const ADMIN_EMAIL = "universpk1@gmail.com";
 const SITE_ORIGIN = "https://www.universpk.com";
 const MAX_JSON_BYTES = 1_000_000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -243,12 +243,14 @@ async function saveItem(request: Request, env: AdminEnv, actor: string, id?: str
 }
 
 export async function handleAdminApi(request: Request, env: AdminEnv): Promise<Response> {
-  const actor = request.headers.get("cf-access-authenticated-user-email")?.toLowerCase();
-  if (actor !== ADMIN_EMAIL) return json({ error: "Accès refusé." }, 403);
-
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/$/, "");
   const method = request.method.toUpperCase();
+  const authResponse = await handleAdminAuth(request, env);
+  if (authResponse) return authResponse;
+  const session = await readAdminSession(request, env);
+  if (!session) return json({ error: "Session administrateur requise." }, 401);
+  const actor = session.email;
   if (method !== "GET" && request.headers.get("origin") !== SITE_ORIGIN) {
     return json({ error: "Origine non autorisée." }, 403);
   }
