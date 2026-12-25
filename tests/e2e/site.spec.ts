@@ -14,7 +14,7 @@ const pages = [
     path: "/activites",
     heading: /Les compétences pour faire aboutir vos projets numériques/,
   },
-  { path: "/solutions", heading: /UPK, la plateforme de découverte locale/ },
+  { path: "/solutions", heading: /Un premier produit conçu et exploité par Univers PK/ },
   { path: "/realisations", heading: /Nos projets/ },
   { path: "/actualites", heading: /Les nouvelles d'Univers PK/ },
   { path: "/contact", heading: /Écrire à Univers PK/ },
