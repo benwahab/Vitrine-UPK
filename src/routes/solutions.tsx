@@ -10,9 +10,9 @@ import { APP_URL } from "~/content/site";
 import { pageSeo } from "~/lib/seo";
 
 const seo = pageSeo({
-  title: "Nos solutions",
+  title: "Un premier produit en exploitation",
   description:
-    "UPK : recherche géolocalisée, fiches d'établissements, catalogues produits, espaces professionnels, assistant vocal et application installable.",
+    "Découvrez un premier produit conçu et exploité par Univers PK, ainsi que les enseignements concrets de sa mise en œuvre.",
   path: "/solutions",
 });
 
@@ -25,16 +25,16 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        eyebrow={page?.eyebrow || "Nos solutions"}
-        title={page?.title || "UPK, la plateforme de découverte locale"}
+        eyebrow={page?.eyebrow || "Projet en exploitation"}
+        title={page?.title || "Un premier produit conçu et exploité par Univers PK"}
         description={
           page?.description ||
-          "Une application web installable qui rassemble les commerces, les produits, les professionnels et les services, avec une recherche classée par distance."
+          "Ce projet illustre notre capacité à concevoir, développer et exploiter une solution numérique répondant à un besoin concret."
         }
         actions={
           <>
             <ExternalButton href={APP_URL} variant="primary">
-              Ouvrir l'application UPK
+              Découvrir le produit en exploitation
             </ExternalButton>
           </>
         }
@@ -44,9 +44,9 @@ export default function SolutionsPage() {
         <Container>
           <SectionHeading
             id="modules"
-            eyebrow="Fonctionnalités disponibles"
-            title="Ce que la plateforme permet aujourd'hui"
-            description="Cette liste décrit les fonctions accessibles dans l'application en production. Elle n'annonce aucune fonctionnalité en préparation."
+            eyebrow="Exemple concret"
+            title="Un produit numérique déjà en exploitation"
+            description="Les fonctionnalités présentées ci-dessous décrivent le périmètre de ce premier projet. Elles ne limitent pas les types de solutions qu’Univers PK peut concevoir pour d’autres besoins."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(items.some((item) => item.type === "solution")
@@ -72,8 +72,8 @@ export default function SolutionsPage() {
           <div>
             <SectionHeading
               id="usage"
-              eyebrow="Comment ça marche"
-              title="Une recherche à partir de votre position"
+              eyebrow="Une réalisation concrète"
+              title="Une expérience construite autour de la proximité"
               description="La recherche publique de l'application s'appuie sur la position transmise par votre navigateur, après votre autorisation. Les résultats sont alors classés par distance et limités au pays où vous vous trouvez."
             />
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-ink">
@@ -101,8 +101,8 @@ export default function SolutionsPage() {
         <Container>
           <SectionHeading
             id="pros"
-            eyebrow="Professionnels"
-            title="Un espace pour chaque type d'activité"
+            eyebrow="Cas d’usage"
+            title="Des besoins métiers pris en compte dans le produit"
             description="Les professionnels disposent d'un espace adapté à leur activité pour présenter leur établissement et tenir leurs informations à jour."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
