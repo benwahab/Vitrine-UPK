@@ -41,7 +41,9 @@ export default function ContactPage() {
 
           <div className="space-y-5">
             <Card>
-              <h2 className="text-base font-semibold text-ink">{text("contact_details_title", "Coordonnées")}</h2>
+              <h2 className="text-base font-semibold text-ink">
+                {text("contact_details_title", "Coordonnées")}
+              </h2>
               <dl className="mt-4 space-y-4 text-sm">
                 {contact.email.value ? (
                   <div>
