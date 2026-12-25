@@ -42,7 +42,7 @@ const messages = {
     legalInfo: "Legal information",
     legal: "Legal notice",
     privacy: "Privacy policy",
-    appLink: "Open the UPK application",
+    appLink: "Discover our first application",
     rights: "All rights reserved.",
     appAvailable: "The UPK application is available at universpk.com.",
     optional: "(optional)",
