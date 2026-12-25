@@ -49,28 +49,27 @@ export const solutionModules: SolutionModule[] = [
 ];
 
 /**
- * Domaines d'intervention constatés dans le produit.
- * Aucune activité hors du numérique n'est documentée : ne rien ajouter sans
- * information confirmée du propriétaire (voir docs/AUDIT_PHASE1.md §9).
+ * Expertises de l'entreprise : elles couvrent les projets propres et les
+ * solutions numériques conçues pour des clients ou partenaires.
  */
 export const activities: Activity[] = [
   {
-    title: "Plateforme numérique de découverte locale",
+    title: "Conception et conseil numérique",
     description:
-      "Univers PK conçoit et exploite UPK, une plateforme qui rend les commerces, les produits, les professionnels et les services plus faciles à trouver autour de soi.",
-    highlights: ["Recherche par distance", "Fiches d'établissements", "Disponible au Niger"],
+      "Nous aidons à clarifier les besoins, définir la bonne approche et transformer une idée en un produit numérique cohérent, utile et réalisable.",
+    highlights: ["Cadrage des besoins", "Conception fonctionnelle", "Expérience utilisateur"],
   },
   {
-    title: "Accompagnement des professionnels",
+    title: "Développement de solutions sur mesure",
     description:
-      "Les professionnels disposent d'un espace pour présenter leur établissement, publier leurs produits ou services et tenir à jour leurs coordonnées.",
-    highlights: ["Espace professionnel dédié", "Catalogues et services", "Photos et horaires"],
+      "Nous concevons et développons des applications, plateformes web et logiciels adaptés aux objectifs et aux réalités de chaque organisation.",
+    highlights: ["Applications et plateformes", "Outils métiers", "Solutions adaptées aux usages"],
   },
   {
-    title: "Visibilité locale",
+    title: "Exploitation et évolution des produits",
     description:
-      "UPK met en relation les visiteurs et les établissements de proximité, et permet à des annonceurs locaux de rendre leurs offres visibles dans l'application.",
-    highlights: ["Mise en relation directe", "Offres locales", "Trois langues"],
+      "Nous assurons l'exploitation de nos solutions, leur amélioration continue et l'accompagnement nécessaire à leur utilisation dans la durée.",
+    highlights: ["Mise en production", "Maintenance et évolutions", "Accompagnement"],
   },
 ];
 
