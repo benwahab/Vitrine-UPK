@@ -5,7 +5,7 @@ export type AdminKV = {
 };
 
 export type AdminEmail = {
-  send(message: { to: string; from: string; subject: string; text: string }): Promise<unknown>;
+  send(message: { to: string; from: string; subject: string; text: string; html?: string }): Promise<unknown>;
 };
 
 export type AdminAuthEnv = {
@@ -126,14 +126,25 @@ export async function handleAdminAuth(
         await env.RATE_LIMIT.put("admin:otp", JSON.stringify(record), { expirationTtl: OTP_TTL });
         await env.RATE_LIMIT.put("admin:request:cooldown", "1", { expirationTtl: 60 });
         try {
+          const html = [
+            '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>',
+            '<body style="margin:0;padding:32px 16px;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#172033">',
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden">',
+            '<tr><td style="padding:28px 32px;background:#142b4a;color:#fff"><div style="font-size:13px;letter-spacing:1.5px;font-weight:700">UNIVERS PK</div><div style="font-size:24px;font-weight:700;margin-top:12px">Code de connexion</div><div style="font-size:14px;margin-top:8px;color:#dbe5f1">Accès sécurisé à votre espace d’administration</div></td></tr>',
+            '<tr><td style="padding:32px"><p style="font-size:15px;line-height:1.7">Bonjour,</p><p style="font-size:15px;line-height:1.7">Utilisez le code ci-dessous pour vous connecter :</p>',
+            '<div style="padding:22px 16px;background:#f1f5f9;border:1px solid #dce4ee;border-radius:12px;text-align:center"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;font-weight:700;margin-bottom:10px">Votre code à usage unique</div><div style="font-size:34px;line-height:1.3;font-weight:700;letter-spacing:9px;color:#142b4a">' + code + '</div></div>',
+            '<p style="font-size:14px;line-height:1.7;color:#475569;margin-top:22px"><strong>Validité :</strong> 5 minutes. Ce code ne peut être utilisé qu’une seule fois.</p><p style="font-size:13px;line-height:1.7;color:#64748b">Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail. Ne communiquez ce code à personne.</p></td></tr>',
+            '<tr><td style="padding:18px 32px;background:#f8fafc;border-top:1px solid #e8edf3;font-size:12px;color:#94a3b8">© Univers PK — Message automatique, merci de ne pas répondre.</td></tr></table></body></html>',
+          ].join("");
           await env.EMAIL.send({
             to: ADMIN_EMAIL,
             from: env.CONTACT_FROM,
             subject: "Votre code de connexion — Univers PK",
             text:
-              "Votre code de connexion à l’administration Univers PK est : " +
+              "Votre code de connexion à l’administration Univers PK : " +
               code +
-              "\n\nCe code expire dans 5 minutes et ne peut être utilisé qu’une seule fois. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.",
+              "\\n\\nCe code expire dans 5 minutes et ne peut être utilisé qu’une seule fois. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.",
+            html,
           });
         } catch {
           await env.RATE_LIMIT.delete("admin:otp");
