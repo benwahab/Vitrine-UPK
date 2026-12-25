@@ -263,7 +263,7 @@ export default function HomePage() {
             id="activities-preview"
             eyebrow={copy("activitiesEyebrow", "Nos activités")}
             title={copy("activitiesTitle", "Concevoir, exploiter, accompagner")}
-            description="Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent être visibles là où leurs clients cherchent."
+            description={copy("activitiesDescription", "Univers PK développe sa plateforme et accompagne les professionnels qui souhaitent être visibles là où leurs clients cherchent.")}
           />
           <div className="mt-14 grid gap-4 md:grid-cols-3">
             {featuredActivities.map((activity, index) => (
@@ -301,7 +301,7 @@ export default function HomePage() {
               id="project-preview"
               eyebrow={copy("projectEyebrow", "Réalisation")}
               title={copy("projectTitle", "Une plateforme déjà en production.")}
-              description="La plateforme est en ligne et accessible publiquement. Les informations publiées dans l'application sont maintenues par les professionnels et l'équipe UPK."
+              description={copy("projectDescription", "La plateforme est en ligne et accessible publiquement. Les informations publiées dans l'application sont maintenues par les professionnels et l'équipe UPK.")}
             />
             <div className="bento reveal mt-14 grid gap-8 p-6 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
               <CardMedia className="min-h-56 p-8">
@@ -332,13 +332,13 @@ export default function HomePage() {
                 <dl className="mt-7 grid gap-5 border-t border-hairline pt-6 sm:grid-cols-2">
                   <div>
                     <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-ink">
-                      Objectif
+                      {copy("projectGoalLabel", "Objectif")}
                     </dt>
                     <dd className="mt-2 text-sm text-ink">{featuredProject.goal}</dd>
                   </div>
                   <div>
                     <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-ink">
-                      Problème traité
+                      {copy("projectProblemLabel", "Problème traité")}
                     </dt>
                     <dd className="mt-2 text-sm text-ink">{featuredProject.problem}</dd>
                   </div>
