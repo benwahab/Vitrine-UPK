@@ -10,43 +10,52 @@ import { pageSeo } from "~/lib/seo";
 const seo = pageSeo({
   title: "À propos",
   description:
-    "Univers PK développe UPK, une plateforme numérique qui rend les commerces, les produits, les professionnels et les services plus faciles à trouver.",
+    "Découvrez Univers PK, entreprise numérique qui conçoit, développe et exploite des produits et solutions sur mesure.",
   path: "/a-propos",
 });
 
 export const meta: Route.MetaFunction = seo.meta;
 export const links: Route.LinksFunction = seo.links;
 
-const commitments = [
-  {
-    title: "Des données utiles, pas décoratives",
-    description:
-      "Une fiche n'a de valeur que si elle aide à se déplacer ou à contacter un établissement. L'application distingue les informations vérifiées et les propositions en attente de modération.",
-  },
-  {
-    title: "Pensé pour les connexions limitées",
-    description:
-      "L'application est installable et reste utilisable hors ligne pour les pages déjà consultées. Les interfaces privilégient la lisibilité et la rapidité sur téléphone.",
-  },
-  {
-    title: "Trois langues, un même service",
-    description:
-      "Français, anglais et arabe, avec une mise en page adaptée à la lecture de droite à gauche. L'objectif est de ne pas exclure une partie des utilisateurs.",
-  },
-];
-
 export default function AboutPage() {
   const { pages } = usePublicContent();
   const page = publicPage(pages, "a-propos");
+  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+
+  const principles = [
+    {
+      title: text("principle_1_title", "Partir des besoins réels"),
+      description: text(
+        "principle_1_description",
+        "Nous prenons le temps de comprendre les objectifs, les utilisateurs et les contraintes avant de définir la solution.",
+      ),
+    },
+    {
+      title: text("principle_2_title", "Construire des solutions utiles"),
+      description: text(
+        "Nous recherchons le bon équilibre entre utilité, simplicité d'utilisation, fiabilité et faisabilité technique.",
+      ),
+    },
+    {
+      title: text("principle_3_title", "Accompagner dans la durée"),
+      description: text(
+        "Nous pensons aussi à la mise en service, à l'exploitation, à la maintenance et aux évolutions futures.",
+      ),
+    },
+  ];
+
   return (
     <>
       <PageHero
-        eyebrow={page?.eyebrow || "À propos"}
-        title={page?.title || "Rapprocher les personnes des services qui les entourent"}
-        description={
-          page?.description ||
-          "Univers PK conçoit et exploite une plateforme numérique de découverte locale. Notre travail consiste à rendre l'offre de proximité lisible, accessible et à jour."
-        }
+        eyebrow={text("company_hero_eyebrow", "L'entreprise")}
+        title={text(
+          "company_hero_title",
+          "Une entreprise numérique qui transforme les idées en solutions concrètes",
+        )}
+        description={text(
+          "company_hero_description",
+          "Univers PK conçoit, développe et exploite ses propres produits numériques. Nous mettons également notre savoir-faire au service des entreprises, organisations et porteurs de projets qui souhaitent créer une solution adaptée à leurs besoins.",
+        )}
       />
 
       <Section ariaLabelledBy="mission">
@@ -55,24 +64,23 @@ export default function AboutPage() {
             <SectionHeading
               id="mission"
               align="left"
-              eyebrow={publicPageText(page, "mission_eyebrow", "Mission")}
-              title={publicPageText(page, "mission_title", "Rendre le local facile à trouver")}
-              description={publicPageText(
-                page,
+              eyebrow={text("mission_eyebrow", "Notre mission")}
+              title={text("mission_title", "Donner vie aux projets grâce au numérique")}
+              description={text(
                 "mission_intro",
-                "UPK aide à trouver les bonnes adresses et à entrer directement en contact avec les établissements concernés.",
+                "Nous faisons le lien entre les besoins, les idées et la technologie pour concevoir des outils numériques utiles et accessibles.",
               )}
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                Que vous cherchiez une pharmacie, un restaurant, un garage, un professionnel, un
-                produit ou un service, la plateforme rassemble ces informations dans un espace
-                unique.
+                Notre travail couvre tout le parcours d'un projet : comprendre le besoin, concevoir
+                une expérience, développer la solution, la mettre en service et accompagner son
+                évolution.
               </p>
               <p>
-                Notre mission est de rapprocher les consommateurs des commerçants et des
-                prestataires, en leur offrant un espace simple pour rechercher, découvrir et faire
-                connaître leurs activités.
+                Nous développons aussi nos propres produits, que nous exploitons et améliorons
+                continuellement. Votre guide local est l'un des premiers projets issus de cette
+                démarche.
               </p>
             </div>
           </div>
@@ -81,22 +89,21 @@ export default function AboutPage() {
             <SectionHeading
               id="vision"
               align="left"
-              eyebrow={publicPageText(page, "vision_eyebrow", "Vision")}
-              title={publicPageText(page, "vision_title", "Un point de départ, pas une limite")}
-              description={publicPageText(
-                page,
+              eyebrow={text("vision_eyebrow", "Notre vision")}
+              title={text("vision_title", "Construire un portefeuille de solutions numériques")}
+              description={text(
                 "vision_intro",
-                "UPK contribue à la visibilité des entreprises et accompagne la transformation numérique du commerce et des services.",
+                "Nous voulons faire d'Univers PK un acteur capable de concevoir et de faire grandir des produits numériques répondant à des besoins concrets.",
               )}
             />
             <div className="prose-upk mt-6 max-w-xl text-sm">
               <p>
-                Le déploiement commence au Niger, avec l'ambition d'ouvrir la plateforme à d'autres
-                marchés lorsque les conditions locales le permettent.
+                Chaque projet est une occasion d'apprendre, d'innover et de développer des
+                compétences réutilisables dans de nouveaux contextes.
               </p>
               <p>
-                Cette progression se fait par étapes : consolider la qualité des données, élargir la
-                couverture, puis adapter le service à de nouveaux territoires.
+                Notre ambition est de bâtir des solutions durables, de développer des collaborations
+                solides et d'accompagner la transformation numérique de nos clients et partenaires.
               </p>
             </div>
           </div>
@@ -107,13 +114,15 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             id="approche"
-            eyebrow={publicPageText(page, "approach_eyebrow", "Notre approche")}
-            title={publicPageText(page, "approach_title", "Trois principes qui guident le produit")}
-            description="Ces engagements sont appliqués dans l'application UPK et se retrouvent dans la façon dont
-              nous présentons l'entreprise."
+            eyebrow={text("approach_eyebrow", "Notre approche")}
+            title={text("approach_title", "Une démarche qui va au-delà du développement")}
+            description={text(
+              "approach_description",
+              "Une solution réussie doit répondre à un besoin, être agréable à utiliser et pouvoir évoluer avec son environnement.",
+            )}
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {commitments.map((item) => (
+            {principles.map((item) => (
               <Card key={item.title}>
                 <CardTitle>{item.title}</CardTitle>
                 <CardText>{item.description}</CardText>
@@ -127,20 +136,19 @@ export default function AboutPage() {
         <Container className="flex flex-col items-start gap-6 rounded-3xl border border-hairline bg-card p-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-semibold text-ink">
-              {publicPageText(page, "cta_title", "Découvrir la plateforme")}
+              {text("cta_title", "Vous avez une idée ou un projet numérique ?")}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-muted-ink">
-              {publicPageText(
-                page,
+              {text(
                 "cta_description",
-                "Les modules disponibles sont détaillés dans la page Nos solutions.",
+                "Parlons de vos besoins, d'une collaboration ou d'une solution que vous souhaitez développer.",
               )}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink to="/solutions">Nos solutions</ButtonLink>
-            <ButtonLink to="/contact" variant="secondary">
-              Nous contacter
+            <ButtonLink to="/contact">Parler de votre projet</ButtonLink>
+            <ButtonLink to="/realisations" variant="secondary">
+              Nos réalisations
             </ButtonLink>
           </div>
         </Container>
