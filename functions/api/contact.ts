@@ -62,6 +62,40 @@ function json(body: unknown, status: number): Response {
   });
 }
 
+async function readBodyWithinLimit(request: Request, maxBytes: number): Promise<string | null> {
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) return null;
+
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
+
 function allowedOrigins(env: ContactEnv): string[] {
   const configured = (env.ALLOWED_ORIGINS ?? "")
     .split(",")
@@ -196,8 +230,8 @@ export async function handleContact(
     return respond(json({ error: "unsupported_media_type" }, 415));
   }
 
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
+  const raw = await readBodyWithinLimit(request, MAX_BODY_BYTES);
+  if (raw === null) {
     return respond(json({ error: "payload_too_large" }, 413));
   }
 
