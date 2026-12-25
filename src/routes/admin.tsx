@@ -108,7 +108,12 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export default function AdminPage() {
-  const [data, setData] = useState<AdminData>({ pages: [], items: [], media: [] });
+  const [data, setData] = useState<AdminData>({
+    pages: [],
+    items: [],
+    media: [],
+    settings: [],
+  });
   const [activeTab, setActiveTab] = useState<"pages" | ItemType | "media" | "settings">("pages");
   const [settingKey, setSettingKey] = useState("");
   const [settingValue, setSettingValue] = useState("{}");
