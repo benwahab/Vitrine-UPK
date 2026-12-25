@@ -221,7 +221,7 @@ export default function HomePage() {
           <div className="marquee-track">
             {[0, 1].map((copy) => (
               <div key={copy} className="flex shrink-0 items-center">
-                {marquee.map((word) => ((
+                {marquee.map((word) => (
                   <span
                     key={`${copy}-${word}`}
                     className="flex items-center gap-8 pr-8 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-muted-ink"
