@@ -256,6 +256,35 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
   }
 
   try {
+    if (method === "GET" && path === "/admin/api/maintenance") {
+      const setting = await env.CONTENT_DB.prepare(
+        "SELECT value_json FROM site_settings WHERE setting_key = ?",
+      )
+        .bind("maintenance_mode")
+        .first<{ value_json: string }>();
+      let enabled = false;
+      try {
+        enabled = JSON.parse(setting?.value_json ?? "false") === true;
+      } catch {
+        enabled = false;
+      }
+      return json({ enabled });
+    }
+
+    if (method === "POST" && path === "/admin/api/maintenance") {
+      const body = await readJson(request);
+      if (!body || typeof body.enabled !== "boolean") {
+        return json({ error: "État de maintenance invalide." }, 400);
+      }
+      await env.CONTENT_DB.prepare(
+        "INSERT INTO site_settings (setting_key, value_json) VALUES (?, ?) ON CONFLICT(setting_key) DO UPDATE SET value_json=excluded.value_json, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')",
+      )
+        .bind("maintenance_mode", JSON.stringify(body.enabled))
+        .run();
+      await audit(env.CONTENT_DB, actor, body.enabled ? "enable" : "disable", "maintenance", null);
+      return json({ enabled: body.enabled });
+    }
+
     if (method === "GET" && path === "/admin/api/content") {
       const [pages, items, settings, media] = await Promise.all([
         env.CONTENT_DB.prepare(
