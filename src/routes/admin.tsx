@@ -1071,7 +1071,6 @@ function AdminDashboard() {
   );
 }
 
-
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
@@ -1146,7 +1145,9 @@ export default function AdminPage() {
   if (checking) {
     return (
       <main className="flex min-h-[80vh] items-center justify-center bg-muted/40 px-5">
-        <p className="text-sm text-muted-ink" role="status">Vérification de la session…</p>
+        <p className="text-sm text-muted-ink" role="status">
+          Vérification de la session…
+        </p>
       </main>
     );
   }
@@ -1155,7 +1156,9 @@ export default function AdminPage() {
     return (
       <main className="flex min-h-[85vh] items-center justify-center bg-muted/40 px-5 py-12">
         <section className="w-full max-w-md rounded-3xl border border-line bg-card p-7 shadow-xl sm:p-9">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">Univers PK</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
+            Univers PK
+          </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">Accès à l’administration</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-ink">
             {step === "email"
@@ -1197,19 +1200,36 @@ export default function AdminPage() {
                 </label>
               </>
             )}
-            {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
-            {message ? <p role="status" className="text-sm text-muted-ink">{message}</p> : null}
+            {error ? (
+              <p role="alert" className="text-sm text-danger">
+                {error}
+              </p>
+            ) : null}
+            {message ? (
+              <p role="status" className="text-sm text-muted-ink">
+                {message}
+              </p>
+            ) : null}
             <button
               type="submit"
               disabled={busy}
               className="w-full rounded-xl bg-action px-4 py-3 font-semibold text-action-ink disabled:opacity-50"
             >
-              {busy ? "Veuillez patienter…" : step === "email" ? "Recevoir mon code" : "Vérifier le code"}
+              {busy
+                ? "Veuillez patienter…"
+                : step === "email"
+                  ? "Recevoir mon code"
+                  : "Vérifier le code"}
             </button>
             {step === "code" ? (
               <button
                 type="button"
-                onClick={() => { setStep("email"); setCode(""); setError(""); setMessage(""); }}
+                onClick={() => {
+                  setStep("email");
+                  setCode("");
+                  setError("");
+                  setMessage("");
+                }}
                 className="w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink"
               >
                 Changer d’adresse e-mail
