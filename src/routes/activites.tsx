@@ -32,7 +32,10 @@ export default function ActivitiesPage() {
     <>
       <PageHero
         eyebrow={text("company_hero_eyebrow", "Nos expertises")}
-        title={text("company_hero_title", "Les compétences pour faire aboutir vos projets numériques")}
+        title={text(
+          "company_hero_title",
+          "Les compétences pour faire aboutir vos projets numériques",
+        )}
         description={text(
           "company_hero_description",
           "Univers PK intervient de la réflexion initiale à l'exploitation de la solution, en passant par la conception et le développement.",
