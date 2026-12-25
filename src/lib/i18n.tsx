@@ -20,7 +20,7 @@ const messages = {
     legalInfo: "Informations légales",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité",
-    appLink: "Accéder à l'application UPK",
+    appLink: "Découvrir notre première application",
     rights: "Tous droits réservés.",
     appAvailable: "L'application UPK est disponible sur universpk.com.",
     optional: "(facultatif)",
