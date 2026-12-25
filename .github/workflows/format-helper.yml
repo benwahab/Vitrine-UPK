@@ -1,0 +1,33 @@
+name: One-time source formatting helper
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        run: |
+          git clone --depth=1 --branch "main" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format only files flagged by CI
+        run: npx prettier --write functions/api/admin.ts src/routes/admin.tsx src/routes/a-propos.tsx src/routes/activites.tsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formatted-source-files
+          path: |
+            functions/api/admin.ts
+            src/routes/admin.tsx
+            src/routes/a-propos.tsx
+            src/routes/activites.tsx
+          if-no-files-found: error
+          retention-days: 1
