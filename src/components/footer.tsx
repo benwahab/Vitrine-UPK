@@ -6,6 +6,8 @@ import { useI18n } from "~/lib/i18n";
 export function Footer() {
   const year = new Date().getFullYear();
   const { t } = useI18n();
+  const companyDescription =
+    "Univers PK conçoit, développe et exploite des produits et services numériques pour répondre aux besoins des entreprises, des organisations et des porteurs de projets.";
   const navLabel = (to: string) =>
     ({
       "/": t("home"),
@@ -32,8 +34,7 @@ export function Footer() {
             {site.tagline}
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-ink">
-            Univers PK conçoit, développe et exploite des produits et services numériques pour
-            répondre aux besoins des entreprises, des organisations et des porteurs de projets.
+            {companyDescription}
           </p>
         </div>
 
