@@ -21,24 +21,24 @@ function maintenancePage(request: Request): Response {
   const copy = {
     fr: {
       title: "Nous faisons une petite pause !",
-      subtitle: "Notre site est temporairement en maintenance.",
-      message: "Nous effectuons quelques améliorations afin de mieux vous accueillir. Merci de patienter, nous serons de retour très bientôt.",
+      subtitle: "Notre application est temporairement en maintenance.",
+      message: "Nous effectuons quelques améliorations afin de mieux vous accueillir. Merci de votre patience, nous revenons très bientôt.",
       link: "Accéder à notre application",
-      note: "L’application reste accessible pendant cette intervention.",
+      note: "Merci de votre compréhension.",
     },
     en: {
       title: "We’ll be back shortly!",
-      subtitle: "Our website is temporarily under maintenance.",
+      subtitle: "Our application is temporarily under maintenance.",
       message: "We’re making a few improvements to serve you better. Thank you for your patience — we’ll be back very soon.",
       link: "Open our application",
-      note: "The application remains available during this maintenance.",
+      note: "Thank you for your understanding.",
     },
     ar: {
       title: "نقوم باستراحة قصيرة!",
-      subtitle: "موقعنا قيد الصيانة مؤقتًا.",
+      subtitle: "تطبيقنا قيد الصيانة مؤقتًا.",
       message: "نجري بعض التحسينات لنقدم لكم تجربة أفضل. شكرًا لصبركم، سنعود قريبًا جدًا.",
       link: "الدخول إلى التطبيق",
-      note: "يظل التطبيق متاحًا أثناء أعمال الصيانة.",
+      note: "شكرًا لتفهمكم.",
     },
   }[locale];
   const rtl = locale === "ar";
@@ -48,22 +48,29 @@ function maintenancePage(request: Request): Response {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#f4b28e">
 <title>${copy.title} — Univers PK</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 0%,#282044 0%,#111019 42%,#0b0b0c 78%);color:#f7f5ff;font-family:Inter,Arial,sans-serif;text-align:center}
-main{width:min(100%,620px);padding:clamp(28px,7vw,58px);border:1px solid rgba(190,165,255,.2);border-radius:28px;background:rgba(25,22,35,.82);box-shadow:0 24px 90px #0008}
-.mark{width:76px;height:76px;margin:0 auto 28px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#8c69dc,#4b3289);font-size:34px;font-weight:800;box-shadow:0 12px 40px #7655c955}
-.eyebrow{margin:0 0 12px;color:#bda7f3;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.12;letter-spacing:-.04em}
-.subtitle{margin:18px 0 0;color:#e3dafa;font-size:18px;font-weight:650}
-.message{max-width:470px;margin:14px auto 28px;color:#b9b3c8;font-size:15px;line-height:1.8}
-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;background:linear-gradient(110deg,#a78bfa,#8060d6);color:#160f27;text-decoration:none;font-size:14px;font-weight:800;transition:transform .2s,filter .2s}
-a:hover{transform:translateY(-2px);filter:brightness(1.08)}.note{margin:18px 0 0;color:#918aa2;font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px 16px;color:#202a35;font-family:Inter,Arial,sans-serif;text-align:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 18%,rgba(255,211,163,.52),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(255,236,211,.55),transparent 36%),linear-gradient(135deg,#fbe5d4 0%,#f4b28e 48%,#e97854 100%)}
+body:before,body:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.35);border-radius:999px;pointer-events:none}
+body:before{width:520px;height:520px;top:-260px;right:-130px}
+body:after{width:390px;height:390px;bottom:-220px;left:-100px}
+main{width:min(100%,440px);margin:auto;padding:clamp(24px,6vw,32px);border:1px solid rgba(255,255,255,.82);border-radius:30px;background:rgba(255,255,255,.78);backdrop-filter:blur(24px);box-shadow:0 24px 80px rgba(112,54,34,.17),inset 0 1px 0 rgba(255,255,255,.9)}
+.brand{display:flex;align-items:center;justify-content:center;margin:0 auto 28px}
+.brand img{display:block;width:76px;height:76px;object-fit:contain;border-radius:20px}
+.eyebrow{margin:0 0 12px;color:#c94728;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:0;color:#202a35;font-size:clamp(29px,6vw,36px);font-weight:900;line-height:1.12;letter-spacing:-.045em}
+.subtitle{margin:18px 0 0;color:#202a35;font-size:16px;font-weight:800}
+.message{max-width:360px;margin:12px auto 25px;color:#6e7884;font-size:13px;line-height:1.8}
+a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#e66b43,#c94728);color:#fff;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 9px 22px rgba(201,71,40,.22);transition:filter .18s,transform .18s}
+a:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.note{margin:18px 0 0;color:#6e7884;font-size:11px;line-height:1.6}
+@media(max-width:380px){main{padding:22px 17px;border-radius:25px}h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
-<body><main><div class="mark" aria-hidden="true">PK</div><p class="eyebrow">Univers PK</p><h1>${copy.title}</h1><p class="subtitle">${copy.subtitle}</p><p class="message">${copy.message}</p><a href="https://universpk.com/" target="_blank" rel="noopener noreferrer">${copy.link} <span aria-hidden="true">↗</span></a><p class="note">${copy.note}</p></main></body>
+<body><main><div class="brand"><img src="https://universpk.com/upk-logo.png" alt="Logo de l’application"></div><p class="eyebrow">Univers PK</p><h1>${copy.title}</h1><p class="subtitle">${copy.subtitle}</p><p class="message">${copy.message}</p><a href="https://universpk.com/" target="_blank" rel="noopener noreferrer">${copy.link}<span aria-hidden="true">↗</span></a><p class="note">${copy.note}</p></main></body>
 </html>`;
   return new Response(html, {
     status: 503,
