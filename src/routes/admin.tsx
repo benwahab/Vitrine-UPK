@@ -130,6 +130,37 @@ function AdminDashboard() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [deletingMediaId, setDeletingMediaId] = useState<string | null>(null);
 
+  const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
+  const [maintenanceBusy, setMaintenanceBusy] = useState(false);
+
+  useEffect(() => {
+    void api<{ enabled: boolean }>("/admin/api/maintenance")
+      .then((result) => setMaintenanceEnabled(result.enabled))
+      .catch(() => setError("Impossible de vérifier le mode maintenance."));
+  }, []);
+
+  async function toggleMaintenance() {
+    setMaintenanceBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const result = await api<{ enabled: boolean }>("/admin/api/maintenance", {
+        method: "POST",
+        body: JSON.stringify({ enabled: !maintenanceEnabled }),
+      });
+      setMaintenanceEnabled(result.enabled);
+      setNotice(
+        result.enabled
+          ? "Mode maintenance activé. Le site public affiche désormais la page de maintenance."
+          : "Mode maintenance désactivé. Le site public est de nouveau accessible.",
+      );
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Impossible de modifier le mode maintenance.");
+    } finally {
+      setMaintenanceBusy(false);
+    }
+  }
+
   const refresh = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -465,13 +496,28 @@ function AdminDashboard() {
             <h1 className="mt-1 text-2xl font-bold text-ink">Administration de la vitrine</h1>
             <p className="mt-1 text-sm text-muted-ink">Gestion des pages, contenus et médias</p>
           </div>
-          <button
-            type="button"
-            onClick={() => void refresh()}
-            className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-muted"
-          >
-            Actualiser
-          </button>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => void toggleMaintenance()}
+              disabled={maintenanceBusy}
+              aria-pressed={maintenanceEnabled}
+              className={`rounded-xl border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${maintenanceEnabled ? "border-danger/40 bg-danger/10 text-danger" : "border-line text-ink hover:bg-muted"}`}
+            >
+              {maintenanceBusy
+                ? "Mise à jour…"
+                : maintenanceEnabled
+                  ? "Désactiver la maintenance"
+                  : "Mode maintenance"}
+            </button>
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-muted"
+            >
+              Actualiser
+            </button>
+          </div>
         </div>
       </div>
 
