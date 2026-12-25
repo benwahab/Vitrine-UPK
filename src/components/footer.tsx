@@ -66,7 +66,10 @@ export function Footer() {
           <ul className="mt-5 space-y-2.5 text-sm">
             {nav.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="text-ink transition-colors hover:text-brand-text">
+                <Link
+                  to={item.to}
+                  className="text-ink transition-colors hover:text-brand-text"
+                >
                   {navLabel(item.to)}
                 </Link>
               </li>
@@ -103,7 +106,10 @@ export function Footer() {
               <li className="text-muted-ink">{contact.address.value}</li>
             ) : null}
             <li>
-              <Link to="/contact" className="text-ink transition-colors hover:text-brand-text">
+              <Link
+                to="/contact"
+                className="text-ink transition-colors hover:text-brand-text"
+              >
                 {t("contact")}
               </Link>
             </li>
