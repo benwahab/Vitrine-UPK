@@ -76,9 +76,11 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 5. Problèmes connus
 
-1. **`www.universpk.com` appartient actuellement au Worker `upk`.** Le transférer vers le Worker vitrine-upk
-   est une mutation de production : elle exige une autorisation et un plan de retour arrière
-   (`docs/DEPLOYMENT.md` §8 et §10).
+1. **Répartition des domaines vérifiée le 25 décembre 2026** : `https://universpk.com` renvoie
+   un 307 interne vers `/fr` et sert l'application UPK (« UPK — Votre guide local ») ;
+   `https://www.universpk.com` sert la vitrine (Worker `vitrine-upk`, déployé par la CI). Aucune
+   redirection croisée n'a été observée. Toute modification de cette répartition (DNS, route de
+   Worker, domaine personnalisé) reste une mutation de production à autoriser explicitement.
 2. **Le formulaire ne peut pas envoyer tant que les secrets de protection ne sont pas
    configurés.** Sans `TURNSTILE_SECRET_KEY` ou sans KV/sel anti-abus, l'endpoint renvoie
    503 : c'est volontaire (échec explicite plutôt que faux succès). Cloudflare Email Sending
@@ -87,13 +89,18 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.
 4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
-5. **Lighthouse mesuré en local uniquement** : après la refonte du 24/12/2026, accueil
-   mobile 95/100/96/100 et desktop 100/100/96/100 (CLS 0). Les 96 en bonnes pratiques
-   viennent d'un 404 `/api/public/content` attendu en prévisualisation statique, où le Worker
-   n'est pas monté. La mesure sur le domaine publié reste à faire.
-6. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
+5. **La CI publie automatiquement.** Le job `deploy` de `.github/workflows/ci.yml` lance
+   `wrangler deploy` sur le Worker `vitrine-upk` à chaque push sur `main`. Toute modification
+   poussée sur `main` part donc en production. Les mesures ci-dessous distinguent local et
+   publié. Si le propriétaire veut repasser à une publication manuelle, mettre `if: false` sur
+   ce job.
+6. **Lighthouse** : en local, accueil mobile 95/100/96/100 et desktop 100/100/96/100 (CLS 0).
+   Sur le domaine publié le 25/12/2026 : mobile 91/100/93/100, desktop 99/100/93/100.
+   Le 93 en bonnes pratiques vient de deux scripts injectés par la zone Cloudflare que la CSP
+   bloque volontairement (voir `docs/TESTING.md` §6).
+7. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-7. **Écart avec le cahier des charges, à trancher par le propriétaire** : la branche `main`
+8. **Écart avec le cahier des charges, à trancher par le propriétaire** : la branche `main`
    contient depuis le 23-24/12/2026 une route `/admin` (tableau de bord de contenus, 800+
    lignes), une base D1 (`migrations/`) et un stockage de contenus servi par
    `/api/public/content`. Le cahier des charges §6 interdit explicitement tout dashboard et
@@ -102,7 +109,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    Points d'entrée si la décision est de le retirer : `src/routes/admin.tsx`, `src/routes.ts`,
    `migrations/`, `src/worker.ts` (branche `/api/public/content`), les appels
    `usePublicContent` dans les pages.
-8. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
+9. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
    `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
    orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
 

@@ -110,7 +110,21 @@ Dernière campagne (24 décembre 2026, après la refonte du langage visuel) :
 
 Les 96 en bonnes pratiques correspondent au seul audit resté en échec : un 404 sur
 `/api/public/content`, normal en prévisualisation statique (`npx serve build/client`) puisque
-l'API est servie par le Worker. À re-mesurer sur le domaine publié.
+l'API est servie par le Worker.
+
+Mesure sur le domaine publié (`https://www.universpk.com`, 25 décembre 2026) :
+
+| Page | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
+| ---- | ------- | ----------: | ------------: | ---------------: | --: |
+| `/`  | mobile  |      **91** |       **100** |           **93** | 100 |
+| `/`  | desktop |      **99** |       **100** |           **93** | 100 |
+
+LCP 2,97 s (mobile) et 0,75 s (desktop), CLS 0. Les 93 en bonnes pratiques viennent
+exclusivement de deux scripts injectés par la zone Cloudflare sur les réponses HTML
+(Web Analytics et un extrait inline propre à l'edge) que la CSP bloque volontairement. Le site
+fonctionne sans eux ; les faire disparaître suppose de désactiver Web Analytics dans le
+tableau de bord Cloudflare, ce qui est une mutation de production à autoriser par le
+propriétaire.
 
 LCP mobile : 2,49 s sur l'accueil, 2,40 s sur le contact ; CLS : 0. Deux corrections ont été
 nécessaires pour y parvenir : dimensions intrinsèques explicites sur la sphère SVG (le CLS
@@ -133,8 +147,10 @@ Limites de ces mesures :
 `.github/workflows/ci.yml` exécute, à chaque push et pull request sur `main` :
 
 1. `npm ci`, `typecheck`, `lint`, `format:check`, `npm test`, `npm run build` ;
-2. vérification de la présence de `sitemap.xml` et `404.html` ;
-3. Playwright (Chromium) avec rapport archivé en cas d'échec.
-
-Aucun déploiement automatique n'est configuré : la publication reste une action manuelle et
-autorisée.
+2. vérification de `sitemap.xml`, `404.html` et des empreintes CSP des scripts inline ;
+3. `wrangler deploy --dry-run` (compilation du Worker sans publication) ;
+4. Playwright (Chromium) avec rapport archivé en cas d'échec ;
+5. job `deploy` : `wrangler deploy` du Worker `vitrine-upk` **à chaque push sur `main`**,
+   si le secret `CLOUDFLARE_API_TOKEN` est présent. Ce déploiement est donc une mutation de
+   production automatique : tout push sur `main` publie. Le job doit être désactivé
+   (`if: false`) si le propriétaire souhaite revenir à une publication manuelle.
