@@ -94,7 +94,9 @@ export default function ContactPage() {
             </Card>
 
             <Card>
-              <h2 className="text-base font-semibold text-ink">{text("contact_product_title", "Un de nos produits")}</h2>
+              <h2 className="text-base font-semibold text-ink">
+                {text("contact_product_title", "Un de nos produits")}
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-ink">
                 {text(
                   "contact_product_description",
