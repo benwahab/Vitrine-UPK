@@ -10,7 +10,8 @@ compatibility_date = "2026-12-23"
 directory = "./build/client"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/", "/_admin", "/_admin/*", "/api/*", "/media/*"]
+# Tout passe par le Worker (mode maintenance), sauf les fichiers techniques.
+run_worker_first = ["/*", "!/assets/*", "!/icons/*", "!/logo/*", "!/theme-init.js"]
 
 # Envoi transactionnel natif Cloudflare Email Service (aucune clé API externe).
 [[send_email]]

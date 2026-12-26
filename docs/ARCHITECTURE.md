@@ -161,7 +161,7 @@ admin.universpk.com
   ├─ /api/*            API du tableau de bord (connexion, contenus, médias, maintenance)
   ├─ /media/*          aperçu des médias
   ├─ /assets/*, /robots.txt, /favicon.ico
-  └─ autres chemins    404 (pour ceux qui passent par le Worker)
+  └─ autres chemins    404
 
 www.universpk.com
   ├─ /api/public/content   contenus publiés (D1)
@@ -171,10 +171,11 @@ www.universpk.com
   └─ autres chemins        binding ASSETS
 ```
 
-Seuls les chemins de `run_worker_first` (`wrangler.toml`) passent d'abord par le Worker ; les
-autres fichiers statiques sont servis directement. Le mode maintenance s'applique donc à
-l'accueil, aux API et aux médias de la vitrine, pas aux pages internes servies directement.
-Aucun message de contact n'est écrit dans une base.
+Toutes les requêtes passent d'abord par le Worker (`run_worker_first` dans `wrangler.toml`),
+sauf `/assets/*`, `/icons/*`, `/logo/*` et `/theme-init.js`. Le mode maintenance couvre donc
+toutes les pages, les API et les médias de la vitrine, pas le tableau de bord. Si la base D1 est
+indisponible, les pages statiques restent servies et les API et médias répondent 503. Aucun
+message de contact n'est écrit dans une base.
 
 ## 7. Variables et secrets
 

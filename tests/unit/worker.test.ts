@@ -37,6 +37,30 @@ describe("Worker Vitrine-UPK", () => {
     expect(response.status).toBe(404);
   });
 
+  const database = (first: () => Promise<unknown>) => ({
+    prepare: () => ({ bind: () => ({ first }) }),
+  });
+
+  it.each(["/", "/a-propos", "/contact/", "/api/contact"])(
+    "affiche la maintenance sur %s",
+    async (path) => {
+      const response = await worker.fetch(new Request("https://www.universpk.com" + path), {
+        ASSETS: { fetch: vi.fn() },
+        CONTENT_DB: database(async () => ({ value_json: "true" })),
+      } as never);
+      expect(response.status).toBe(503);
+      expect(response.headers.get("retry-after")).toBe("3600");
+    },
+  );
+
+  it("garde les pages en ligne si la base est indisponible", async () => {
+    const response = await worker.fetch(new Request("https://www.universpk.com/a-propos"), {
+      ASSETS: { fetch: vi.fn(async () => new Response("page")) },
+      CONTENT_DB: database(async () => Promise.reject(new Error("D1"))),
+    } as never);
+    expect(response.status).toBe(200);
+  });
+
   it("route l'API contact vers le gestionnaire serveur", async () => {
     const request = new Request("https://www.universpk.com/api/contact", {
       method: "POST",

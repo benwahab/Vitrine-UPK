@@ -146,10 +146,13 @@ const worker = {
     try {
       if (await isMaintenanceEnabled(env)) return maintenancePage(request);
     } catch {
-      return new Response("Service temporarily unavailable", {
-        status: 503,
-        headers: { "Cache-Control": "no-store" },
-      });
+      // Base indisponible : les pages statiques restent servies, les données répondent 503.
+      if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/media/")) {
+        return new Response("Service temporarily unavailable", {
+          status: 503,
+          headers: { "Cache-Control": "no-store" },
+        });
+      }
     }
 
     if (url.pathname === "/api/public/content") return handlePublicContent(request, env);
