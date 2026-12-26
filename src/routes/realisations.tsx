@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/realisations";
 import { Badge, Card } from "~/components/card";
@@ -18,12 +19,12 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function ProjectsPage() {
+  const tr = useTr();
   const { pages, items } = usePublicContent();
   const page = publicPage(pages, "realisations");
-  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+  const text = (key: string, fallback: string) => publicPageText(page, key, tr(fallback));
   return (
     <>
       <PageHero
@@ -67,34 +68,38 @@ export default function ProjectsPage() {
                     <Badge tone={project.status === "en-production" ? "success" : "brand"}>
                       {projectStatusLabels[project.status]}
                     </Badge>
-                    <h2 className="text-lg font-semibold text-ink">{project.name}</h2>
+                    <h2 className="text-lg font-semibold text-ink">{tr(project.name)}</h2>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-ink">{project.summary}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-ink">
+                    {tr(project.summary)}
+                  </p>
 
                   <dl className="mt-6 grid gap-5 border-t border-hairline pt-6 md:grid-cols-3">
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
                         {text("project_goal_label", "Objectif")}
                       </dt>
-                      <dd className="mt-2 text-sm text-ink">{project.goal}</dd>
+                      <dd className="mt-2 text-sm text-ink">{tr(project.goal)}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
                         {text("project_problem_label", "Problématique")}
                       </dt>
-                      <dd className="mt-2 text-sm text-ink">{project.problem}</dd>
+                      <dd className="mt-2 text-sm text-ink">{tr(project.problem)}</dd>
                     </div>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">
                         {text("project_solution_label", "Solution")}
                       </dt>
-                      <dd className="mt-2 text-sm text-ink">{project.solution}</dd>
+                      <dd className="mt-2 text-sm text-ink">{tr(project.solution)}</dd>
                     </div>
                   </dl>
 
                   {project.link ? (
                     <div className="mt-6">
-                      <ExternalButton href={project.link.href}>{project.link.label}</ExternalButton>
+                      <ExternalButton href={project.link.href}>
+                        {tr(project.link.label)}
+                      </ExternalButton>
                     </div>
                   ) : null}
                 </Card>

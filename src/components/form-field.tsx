@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import type { ReactNode } from "react";
 import { useI18n } from "~/lib/i18n";
 
@@ -19,29 +20,30 @@ export function Field({
   error?: string;
   children: ReactNode;
 }) {
+  const tr = useTr();
   const { t } = useI18n();
 
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-ink">
-        {label}
+        {tr(label)}
         {required ? (
-          <span className="ml-1 text-brand-text" aria-hidden="true">
+          <span className="ms-1 text-brand-text" aria-hidden="true">
             *
           </span>
         ) : (
-          <span className="ml-2 text-xs font-normal text-muted-ink">{t("optional")}</span>
+          <span className="ms-2 text-xs font-normal text-muted-ink">{t("optional")}</span>
         )}
       </label>
       {children}
       {hint ? (
         <p id={`${id}-hint`} className="mt-1.5 text-xs text-muted-ink">
-          {hint}
+          {tr(hint)}
         </p>
       ) : null}
       {error ? (
         <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-danger">
-          {error}
+          {tr(error)}
         </p>
       ) : null}
     </div>

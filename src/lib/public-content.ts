@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useI18n } from "~/lib/i18n";
 
 export type PublicPage = {
   slug: string;
@@ -21,11 +22,14 @@ export type PublicItem = {
 };
 
 export function usePublicContent() {
+  const { locale } = useI18n();
   const [pages, setPages] = useState<PublicPage[]>([]);
   const [items, setItems] = useState<PublicItem[]>([]);
   useEffect(() => {
     let active = true;
-    fetch("/api/public/content?locale=fr")
+    setPages([]);
+    setItems([]);
+    fetch(`/api/public/content?locale=${locale}`)
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { pages?: PublicPage[]; items?: PublicItem[] } | null) => {
         if (!active || !data) return;
@@ -36,7 +40,7 @@ export function usePublicContent() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [locale]);
   return { pages, items };
 }
 export function publicPage(pages: PublicPage[], slug: string) {

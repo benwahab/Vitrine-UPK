@@ -88,12 +88,23 @@
   }
 }
 
-[dir="rtl"] {
-  font-family: Tahoma, Arial, sans-serif;
+[dir="rtl"],
+[dir="rtl"] body {
+  font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
 }
 
-[dir="rtl"] body {
-  text-align: start;
+/* L'espacement des lettres casse la liaison des caractères arabes. */
+[dir="rtl"] body * {
+  letter-spacing: 0 !important;
+}
+
+/* Le défilement calcule sa boucle de gauche à droite. */
+[dir="rtl"] .marquee {
+  direction: ltr;
+}
+
+[dir="rtl"] .marquee span {
+  unicode-bidi: plaintext;
 }
 
 @layer components {

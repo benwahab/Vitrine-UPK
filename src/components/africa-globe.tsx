@@ -1,14 +1,16 @@
+import { useTr } from "~/lib/i18n";
 import { AFRICA_DOTS, NIAMEY, NIGER_PATH, OTHER_DOTS } from "~/components/africa-globe-data";
 
 /** Globe en points centré sur l'Afrique, avec le Niger mis en avant. */
 export function AfricaGlobe({ className = "" }: { className?: string }) {
+  const tr = useTr();
   return (
     <svg
       viewBox="0 0 600 600"
       width="600"
       height="600"
       role="img"
-      aria-label="Globe centré sur l'Afrique, avec le Niger mis en avant"
+      aria-label={tr("Globe centré sur l'Afrique, avec le Niger mis en avant")}
       className={`globe-rise mx-auto block h-auto w-full max-w-[38rem] ${className}`}
     >
       <defs>
@@ -36,7 +38,7 @@ export function AfricaGlobe({ className = "" }: { className?: string }) {
         <path d={`M${NIAMEY.x} ${NIAMEY.y}L168 178`} fill="none" stroke="#ffffff" />
         <rect x="74" y="130" width="134" height="48" rx="24" fill="#ffffff" />
         <text x="141" y="163" textAnchor="middle" fontSize="28" fontWeight="700" fill="#0b0b0c">
-          Niger
+          {tr("Niger")}
         </text>
       </g>
     </svg>

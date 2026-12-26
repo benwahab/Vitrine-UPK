@@ -456,14 +456,14 @@ export async function handlePublicContent(request: Request, env: AdminEnv): Prom
   try {
     const [pages, items] = await Promise.all([
       env.CONTENT_DB.prepare(
-        "SELECT p.slug, COALESCE(t.title, tf.title, '') AS title, COALESCE(t.eyebrow, tf.eyebrow, '') AS eyebrow, COALESCE(t.description, tf.description, '') AS description, COALESCE(t.content_json, tf.content_json, '{}') AS content, COALESCE(t.seo_title, tf.seo_title, '') AS seoTitle, COALESCE(t.seo_description, tf.seo_description, '') AS seoDescription FROM site_pages p LEFT JOIN page_translations t ON t.page_id = p.id AND t.locale = ? LEFT JOIN page_translations tf ON tf.page_id = p.id AND tf.locale = 'fr' WHERE p.status = 'published' ORDER BY p.sort_order, p.slug",
+        "SELECT p.slug, COALESCE(t.title, tf.title, '') AS title, COALESCE(t.eyebrow, tf.eyebrow, '') AS eyebrow, COALESCE(t.description, tf.description, '') AS description, COALESCE(t.content_json, tf.content_json, '{}') AS content, COALESCE(t.seo_title, tf.seo_title, '') AS seoTitle, COALESCE(t.seo_description, tf.seo_description, '') AS seoDescription FROM site_pages p LEFT JOIN page_translations t ON t.page_id = p.id AND t.locale = ? LEFT JOIN page_translations tf ON tf.page_id = p.id AND tf.locale = 'fr' WHERE p.status = 'published' AND (? = 'fr' OR t.id IS NOT NULL) ORDER BY p.sort_order, p.slug",
       )
-        .bind(locale)
+        .bind(locale, locale)
         .all(),
       env.CONTENT_DB.prepare(
-        "SELECT c.id, c.type, c.slug, c.sort_order AS sortOrder, c.featured, COALESCE(t.title, tf.title, '') AS title, COALESCE(t.summary, tf.summary, '') AS summary, COALESCE(t.description, tf.description, '') AS description, COALESCE(t.body_json, tf.body_json, '{}') AS content, COALESCE(t.seo_title, tf.seo_title, '') AS seoTitle, COALESCE(t.seo_description, tf.seo_description, '') AS seoDescription FROM content_items c LEFT JOIN content_translations t ON t.content_id = c.id AND t.locale = ? LEFT JOIN content_translations tf ON tf.content_id = c.id AND tf.locale = 'fr' WHERE c.status = 'published' ORDER BY c.type, c.sort_order, c.slug",
+        "SELECT c.id, c.type, c.slug, c.sort_order AS sortOrder, c.featured, COALESCE(t.title, tf.title, '') AS title, COALESCE(t.summary, tf.summary, '') AS summary, COALESCE(t.description, tf.description, '') AS description, COALESCE(t.body_json, tf.body_json, '{}') AS content, COALESCE(t.seo_title, tf.seo_title, '') AS seoTitle, COALESCE(t.seo_description, tf.seo_description, '') AS seoDescription FROM content_items c LEFT JOIN content_translations t ON t.content_id = c.id AND t.locale = ? LEFT JOIN content_translations tf ON tf.content_id = c.id AND tf.locale = 'fr' WHERE c.status = 'published' AND (? = 'fr' OR c.type = 'news' OR t.id IS NOT NULL) ORDER BY c.type, c.sort_order, c.slug",
       )
-        .bind(locale)
+        .bind(locale, locale)
         .all(),
     ]);
 

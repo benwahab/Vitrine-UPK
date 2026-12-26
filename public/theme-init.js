@@ -21,3 +21,20 @@
     document.documentElement.dataset.intro = "seen";
   }
 })();
+
+/* Première visite : on suit la langue du téléphone (anglais ou arabe), sauf pour les
+   moteurs de recherche, les liens internes et le tableau de bord. */
+(function () {
+  try {
+    var path = location.pathname;
+    if (location.hostname.indexOf("admin.") === 0 || /^\/(en|ar|_admin)(\/|$)/.test(path)) return;
+    if (localStorage.getItem("upk-lang")) return;
+    if (/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+    if (document.referrer.indexOf(location.origin) === 0) return;
+    var language = (navigator.language || "").slice(0, 2).toLowerCase();
+    if (language !== "en" && language !== "ar") return;
+    location.replace("/" + language + (path === "/" ? "" : path) + location.search + location.hash);
+  } catch {
+    /* Sans accès au stockage, la page reste en français. */
+  }
+})();

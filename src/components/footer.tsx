@@ -1,9 +1,11 @@
-import { Link } from "react-router";
+import { useTr } from "~/lib/i18n";
+import { Link } from "~/components/link";
 import { Container } from "~/components/container";
 import { APP_URL, contact, nav, site, socials } from "~/content/site";
 import { useI18n } from "~/lib/i18n";
 
 export function Footer() {
+  const tr = useTr();
   const year = new Date().getFullYear();
   const { t } = useI18n();
   const companyDescription = [
@@ -32,13 +34,13 @@ export function Footer() {
             height={site.logo.height}
             className="h-9 w-auto"
           />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-ink">{site.tagline}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-ink">{tr(site.tagline)}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-ink">
-            {companyDescription}
+            {tr(companyDescription)}
           </p>
         </div>
 
-        <nav aria-label="Plan du site">
+        <nav aria-label={t("siteMap")}>
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
             {t("siteMap")}
           </h2>

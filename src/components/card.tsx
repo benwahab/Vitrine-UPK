@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import type { ReactNode } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -5,11 +6,21 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 }
 
 export function CardTitle({ children }: { children: ReactNode }) {
-  return <h3 className="text-base font-semibold text-ink">{children}</h3>;
+  const tr = useTr();
+  return (
+    <h3 className="text-base font-semibold text-ink">
+      {typeof children === "string" ? tr(children) : children}
+    </h3>
+  );
 }
 
 export function CardText({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-sm leading-relaxed text-muted-ink">{children}</p>;
+  const tr = useTr();
+  return (
+    <p className="mt-2 text-sm leading-relaxed text-muted-ink">
+      {typeof children === "string" ? tr(children) : children}
+    </p>
+  );
 }
 
 /** Visuel de carte : dégradé chaud, sans image à télécharger. */
@@ -37,6 +48,7 @@ export function Badge({
   children: ReactNode;
   tone?: "neutral" | "brand" | "success";
 }) {
+  const tr = useTr();
   const tones = {
     neutral: "border-hairline bg-card/60 text-muted-ink",
     brand: "border-brand/30 bg-brand/10 text-brand-text",
@@ -48,7 +60,7 @@ export function Badge({
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${tones[tone]}`}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {children}
+      {typeof children === "string" ? tr(children) : children}
     </span>
   );
 }

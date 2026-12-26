@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/mentions-legales";
 import { ContentPending } from "~/components/content-pending";
@@ -14,9 +15,9 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function LegalNoticePage() {
+  const tr = useTr();
   const { pages } = usePublicContent();
   const page = publicPage(pages, "mentions-legales");
   return (
@@ -50,8 +51,9 @@ export default function LegalNoticePage() {
             ]}
           />
           <p className="text-sm leading-relaxed text-muted-ink">
-            Cette page est volontairement exclue de l'indexation des moteurs de recherche (
-            <code>noindex</code>) tant que son contenu n'est pas validé.
+            {tr("Cette page est volontairement exclue de l'indexation des moteurs de recherche (")}
+            <code>noindex</code>
+            {tr(") tant que son contenu n'est pas validé.")}
           </p>
         </Container>
       </Section>

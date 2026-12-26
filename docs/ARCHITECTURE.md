@@ -71,6 +71,14 @@ Les routes publiques sont pré-rendues dans `build/client`. La page `404.html` e
 `scripts/postbuild.mjs` et servie par le comportement `not_found_handling = "404-page"` des
 Static Assets Cloudflare.
 
+### Langues
+
+Le français est servi sans préfixe, l'anglais sous `/en` et l'arabe (de droite à gauche) sous
+`/ar`, toutes les pages étant pré-rendues. Les traductions sont dans `src/lib/translations.ts`,
+indexées par le texte français. `public/theme-init.js` suit la langue du téléphone à la première
+visite. En anglais et en arabe, un contenu du tableau de bord n'est utilisé que s'il est saisi
+dans cette langue (sauf les actualités).
+
 ## 5. Design system
 
 ### 5.1. Jetons et thèmes

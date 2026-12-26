@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
@@ -7,6 +8,7 @@ function currentTheme(): Theme {
 }
 
 export function ThemeToggle() {
+  const tr = useTr();
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
@@ -31,8 +33,8 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={isDark}
-      aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
-      title={isDark ? "Thème clair" : "Thème sombre"}
+      aria-label={tr(isDark ? "Activer le thème clair" : "Activer le thème sombre")}
+      title={tr(isDark ? "Thème clair" : "Thème sombre")}
       className="inline-flex size-9 items-center justify-center rounded-full border border-hairline text-muted-ink transition-colors hover:bg-hairline/60 hover:text-ink"
     >
       <svg

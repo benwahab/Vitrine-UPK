@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/solutions";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
@@ -18,9 +19,9 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function SolutionsPage() {
+  const tr = useTr();
   const { pages, items } = usePublicContent();
   const page = publicPage(pages, "solutions");
   return (
@@ -35,7 +36,7 @@ export default function SolutionsPage() {
         actions={
           <>
             <ExternalButton href={APP_URL} variant="primary">
-              Découvrir le produit en exploitation
+              {tr("Découvrir le produit en exploitation")}
             </ExternalButton>
           </>
         }
@@ -78,8 +79,9 @@ export default function SolutionsPage() {
               description="La recherche publique de l'application s'appuie sur la position transmise par votre navigateur, après votre autorisation. Les résultats sont alors classés par distance et limités au pays où vous vous trouvez."
             />
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-ink">
-              Cette règle est volontaire : elle garantit que les lieux proposés sont réellement
-              proches et pertinents. Aucun résultat n'est affiché sans position autorisée.
+              {tr(
+                "Cette règle est volontaire : elle garantit que les lieux proposés sont réellement proches et pertinents. Aucun résultat n'est affiché sans position autorisée.",
+              )}
             </p>
           </div>
           <ol className="steps stagger grid gap-4 text-sm">
@@ -94,7 +96,7 @@ export default function SolutionsPage() {
                 className="reveal flex gap-3 rounded-xl border border-hairline bg-card p-4"
               >
                 <span className="font-bold text-brand-text">{index + 1}.</span>
-                <span className="text-ink">{step}</span>
+                <span className="text-ink">{tr(step)}</span>
               </li>
             ))}
           </ol>
@@ -134,7 +136,9 @@ export default function SolutionsPage() {
             ))}
           </div>
           <div className="mt-8">
-            <Badge tone="brand">Les réservations et les paiements ne sont pas gérés dans UPK</Badge>
+            <Badge tone="brand">
+              {tr("Les réservations et les paiements ne sont pas gérés dans UPK")}
+            </Badge>
           </div>
         </Container>
       </Section>

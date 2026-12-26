@@ -1,3 +1,5 @@
+import { useI18n, useTr } from "~/lib/i18n";
+import { Link } from "~/components/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "~/components/button";
 import { Field, fieldInputClass } from "~/components/form-field";
@@ -35,6 +37,8 @@ const emptyForm: ContactInput & { [HONEYPOT_FIELD]: string } = {
 };
 
 export function ContactForm() {
+  const { locale } = useI18n();
+  const tr = useTr();
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -56,7 +60,7 @@ export function ContactForm() {
       widgetId = window.turnstile.render(turnstileContainer.current, {
         sitekey: siteKey,
         theme: "auto",
-        language: "fr",
+        language: locale,
         callback: (token: string) => {
           setTurnstileToken(token);
           setTurnstileFailed(false);
@@ -93,7 +97,7 @@ export function ContactForm() {
       cancelled = true;
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
     };
-  }, [siteKey]);
+  }, [siteKey, locale]);
 
   function update(field: keyof typeof emptyForm, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -174,17 +178,18 @@ export function ContactForm() {
         role="status"
         className="rounded-2xl border border-success/30 bg-success/10 p-6 text-sm text-ink"
       >
-        <h2 className="text-lg font-semibold">Message envoyé</h2>
+        <h2 className="text-lg font-semibold">{tr("Message envoyé")}</h2>
         <p className="mt-2 text-muted-ink">
-          Votre message a bien été transmis à l'équipe Univers PK. Une réponse vous sera adressée à
-          l'adresse indiquée.
+          {tr(
+            "Votre message a bien été transmis à l'équipe Univers PK. Une réponse vous sera adressée à l'adresse indiquée.",
+          )}
         </p>
         <button
           type="button"
           className="mt-4 text-sm font-semibold text-brand-text hover:underline"
           onClick={() => setStatus("idle")}
         >
-          Envoyer un autre message
+          {tr("Envoyer un autre message")}
         </button>
       </div>
     );
@@ -199,10 +204,10 @@ export function ContactForm() {
           role="alert"
           className="rounded-xl border border-danger/30 bg-danger/5 p-4 text-sm text-ink"
         >
-          <p className="font-semibold">Le message n'a pas été envoyé.</p>
+          <p className="font-semibold">{tr("Le message n'a pas été envoyé.")}</p>
           <ul className="mt-2 list-inside list-disc space-y-1 text-muted-ink">
             {errorSummary.map(([field, message]) => (
-              <li key={field}>{message}</li>
+              <li key={field}>{tr(message ?? "")}</li>
             ))}
           </ul>
         </div>
@@ -213,10 +218,10 @@ export function ContactForm() {
           role="alert"
           className="rounded-xl border border-danger/30 bg-danger/5 p-4 text-sm text-ink"
         >
-          <p>{serverMessage}</p>
+          <p>{tr(serverMessage)}</p>
           {contact.email.value ? (
             <p className="mt-2">
-              Vous pouvez aussi écrire à{" "}
+              {tr("Vous pouvez aussi écrire à")}{" "}
               <a
                 className="font-semibold text-brand-text underline"
                 href={`mailto:${contact.email.value}`}
@@ -313,7 +318,7 @@ export function ContactForm() {
       </Field>
 
       <div className="hidden" aria-hidden="true">
-        <label htmlFor={HONEYPOT_FIELD}>Site web</label>
+        <label htmlFor={HONEYPOT_FIELD}>{tr("Site web")}</label>
         <input
           id={HONEYPOT_FIELD}
           name={HONEYPOT_FIELD}
@@ -328,8 +333,9 @@ export function ContactForm() {
       {siteKey ? <div ref={turnstileContainer} /> : null}
       {turnstileFailed ? (
         <p role="alert" className="text-sm text-danger">
-          La vérification anti-robot n'a pas pu se charger. Vérifiez votre connexion et actualisez
-          la page. Pour nous joindre entre-temps, écrivez directement à{" "}
+          {tr(
+            "La vérification anti-robot n'a pas pu se charger. Vérifiez votre connexion et actualisez la page. Pour nous joindre entre-temps, écrivez directement à",
+          )}{" "}
           <a className="font-semibold underline" href={`mailto:${contact.email.value}`}>
             {contact.email.value}
           </a>
@@ -342,19 +348,21 @@ export function ContactForm() {
           type="submit"
           disabled={status === "submitting" || (Boolean(siteKey) && !turnstileReady)}
         >
-          {status === "submitting" ? "Envoi en cours…" : "Envoyer le message"}
+          {tr(status === "submitting" ? "Envoi en cours…" : "Envoyer le message")}
         </Button>
         <p className="text-xs text-muted-ink">
-          Les champs marqués d'un <span aria-hidden="true">*</span> sont obligatoires.
+          {tr("Les champs marqués d'un")} <span aria-hidden="true">*</span>{" "}
+          {tr("sont obligatoires.")}
         </p>
       </div>
 
       <p className="text-xs leading-relaxed text-muted-ink">
-        Les informations transmises servent uniquement à répondre à votre demande. Aucun message
-        n'est enregistré sur ce site. Voir la{" "}
-        <a href="/confidentialite" className="underline hover:text-brand-text">
-          politique de confidentialité
-        </a>
+        {tr(
+          "Les informations transmises servent uniquement à répondre à votre demande. Aucun message n'est enregistré sur ce site. Voir la",
+        )}{" "}
+        <Link to="/confidentialite" className="underline hover:text-brand-text">
+          {tr("politique de confidentialité")}
+        </Link>
         .
       </p>
     </form>

@@ -1,3 +1,5 @@
+import { Link } from "~/components/link";
+import { useDocumentLanguage, useTr } from "~/lib/i18n";
 import {
   isRouteErrorResponse,
   Links,
@@ -25,8 +27,9 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const locale = useDocumentLanguage();
   return (
-    <html lang="fr">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,6 +56,7 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const tr = useTr();
   let title = "Une erreur est survenue";
   let message = "Le contenu demandé n'a pas pu être affiché.";
 
@@ -69,15 +73,17 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <SiteLayout>
       <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">Erreur</p>
-        <h1 className="mt-3 text-3xl font-bold text-ink">{title}</h1>
-        <p className="mt-4 text-muted-ink">{message}</p>
-        <a
-          href="/"
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
+          {tr("Erreur")}
+        </p>
+        <h1 className="mt-3 text-3xl font-bold text-ink">{tr(title)}</h1>
+        <p className="mt-4 text-muted-ink">{tr(message)}</p>
+        <Link
+          to="/"
           className="mt-8 inline-flex rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-brand-ink"
         >
-          Revenir à l'accueil
-        </a>
+          {tr("Revenir à l'accueil")}
+        </Link>
       </div>
     </SiteLayout>
   );

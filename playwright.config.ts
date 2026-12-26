@@ -11,6 +11,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
+    // Le site suit la langue du navigateur à la première visite.
+    locale: "fr-FR",
     // Les animations d'entrée modifient l'opacité des blocs : les audits axe
     // mesureraient des contrastes faussés. Le mouvement est testé séparément.
     reducedMotion: "reduce",

@@ -26,6 +26,9 @@ Chaque route définit son titre, sa description et sa canonique via `pageSeo()` 
 
 Chaque page possède un seul `<h1>`, puis une hiérarchie `h2`/`h3` cohérente.
 
+Le français est sans préfixe ; l'anglais et l'arabe ont leurs propres adresses (`/en`, `/ar`).
+Chaque page déclare sa canonique et les alternatives `hreflang` (`src/lib/seo.ts`).
+
 ## 3. Open Graph et Twitter
 
 Chaque page expose :
@@ -42,6 +45,8 @@ L'image `public/og-default.png` a été générée à partir du logo officiel et
 
 `/`, `/a-propos`, `/activites`, `/solutions`, `/realisations`, `/actualites`, `/contact`.
 
+Chaque page y figure en français, sous `/en` et sous `/ar`.
+
 Les pages légales en attente et la 404 en sont exclues (`noindex`).
 
 ## 5. Robots
@@ -57,7 +62,7 @@ Sitemap: https://www.universpk.com/sitemap.xml
 
 ## 6. URLs et redirections
 
-- URLs propres, sans paramètre, en français, sans extension.
+- URLs propres, sans paramètre, sans extension ; préfixes `/en` et `/ar` pour les traductions.
 - Pas de slash final superflu (React Router normalise).
 - Aucune redirection entre `www` et l'apex : les deux servent des applications différentes.
 - Les URL inconnues renvoient `404.html` avec un statut HTTP 404.

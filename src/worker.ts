@@ -1,3 +1,4 @@
+import { withPageCsp } from "./lib/csp";
 import { handleContact, type ContactEnv } from "../functions/api/contact";
 import {
   handleAdminApi,
@@ -16,8 +17,10 @@ type VitrineEnv = ContactEnv &
   };
 
 function maintenancePage(request: Request): Response {
+  const prefix = new URL(request.url).pathname.split("/")[1];
   const languages = (request.headers.get("accept-language") ?? "").toLowerCase();
-  const locale = languages.includes("ar") ? "ar" : languages.includes("en") ? "en" : "fr";
+  const preferred = languages.includes("ar") ? "ar" : languages.includes("en") ? "en" : "fr";
+  const locale = prefix === "ar" || prefix === "en" ? prefix : preferred;
   const copy = {
     fr: {
       title: "Nous faisons une petite pause !",
@@ -112,7 +115,7 @@ async function isMaintenanceEnabled(env: VitrineEnv): Promise<boolean> {
  * l'administration ainsi que les médias passent par ce Worker.
  */
 const worker = {
-  async fetch(request: Request, env: VitrineEnv): Promise<Response> {
+  async route(request: Request, env: VitrineEnv): Promise<Response> {
     const url = new URL(request.url);
     const hostname = url.hostname.toLowerCase();
 
@@ -163,4 +166,8 @@ const worker = {
   },
 };
 
-export default worker;
+export default {
+  async fetch(request: Request, env: VitrineEnv): Promise<Response> {
+    return withPageCsp(await worker.route(request, env));
+  },
+};

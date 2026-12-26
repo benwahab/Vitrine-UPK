@@ -103,10 +103,10 @@ Remarques :
 
 - `'unsafe-inline'` n'est autorisé que pour les **styles** (attribut `style` des visuels).
   Aucun `'unsafe-inline'` n'est accordé aux scripts.
-- React Router écrit le contexte d'hydratation dans des scripts inline : `scripts/postbuild.mjs`
-  calcule l'empreinte SHA-256 de chacun d'eux (toutes pages confondues) et l'ajoute à
-  `script-src` dans `build/client/_headers`. Sans ces empreintes, le navigateur bloque
-  l'hydratation et la page reste inerte malgré un rendu correct. La CI vérifie leur présence.
+- React Router écrit le contexte d'hydratation dans des scripts inline : le Worker
+  (`src/lib/csp.ts`) calcule pour chaque page leur empreinte SHA-256 et l'ajoute à
+  `script-src`. La limite de 2 000 caractères par ligne de `_headers` ne permet pas de les
+  lister toutes dans ce fichier.
 - Cloudflare Web Analytics est injecté par la zone sur les réponses HTML ; la CSP le bloque
   volontairement (aucun traceur tiers sans consentement). Le seul effet visible est un message
   dans la console du navigateur.

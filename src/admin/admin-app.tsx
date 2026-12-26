@@ -475,7 +475,7 @@ function AdminDashboard() {
         setError("");
         setNotice("");
       }}
-      className={`w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${activeTab === key ? "bg-brand/10 text-brand-text" : "text-muted-ink hover:bg-muted hover:text-ink"}`}
+      className={`w-full rounded-xl px-3 py-2.5 text-start text-sm font-medium transition-colors ${activeTab === key ? "bg-brand/10 text-brand-text" : "text-muted-ink hover:bg-muted hover:text-ink"}`}
     >
       {label}
     </button>
@@ -622,7 +622,7 @@ function AdminDashboard() {
                       key={setting.key}
                       type="button"
                       onClick={() => editSetting(setting)}
-                      className="w-full rounded-xl border border-line p-3 text-left hover:bg-muted"
+                      className="w-full rounded-xl border border-line p-3 text-start hover:bg-muted"
                     >
                       <span className="block font-mono text-sm font-semibold text-ink">
                         {setting.key}
@@ -760,7 +760,7 @@ function AdminDashboard() {
                       onClick={() =>
                         void openEntry(activeTab === "pages" ? "page" : "item", entry.id)
                       }
-                      className={`w-full rounded-xl border p-3 text-left transition-colors ${selectedId === entry.id ? "border-brand bg-brand/5" : "border-line hover:bg-muted"}`}
+                      className={`w-full rounded-xl border p-3 text-start transition-colors ${selectedId === entry.id ? "border-brand bg-brand/5" : "border-line hover:bg-muted"}`}
                     >
                       <span className="block truncate text-sm font-semibold text-ink">
                         {entry.slug}

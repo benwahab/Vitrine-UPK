@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/actualites";
 import { ButtonLink } from "~/components/button";
@@ -15,12 +16,12 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function NewsPage() {
+  const tr = useTr();
   const { pages, items } = usePublicContent();
   const page = publicPage(pages, "actualites");
-  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+  const text = (key: string, fallback: string) => publicPageText(page, key, tr(fallback));
   return (
     <>
       <PageHero

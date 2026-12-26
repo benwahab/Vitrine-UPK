@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/contact";
 import { ContactForm } from "~/components/contact-form";
@@ -16,12 +17,12 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function ContactPage() {
+  const tr = useTr();
   const { pages } = usePublicContent();
   const page = publicPage(pages, "contact");
-  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+  const text = (key: string, fallback: string) => publicPageText(page, key, tr(fallback));
   return (
     <>
       <PageHero

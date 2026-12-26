@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage } from "~/lib/public-content";
 import type { Route } from "./+types/confidentialite";
 import { ContentPending } from "~/components/content-pending";
@@ -15,9 +16,9 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function PrivacyPage() {
+  const tr = useTr();
   const { pages } = usePublicContent();
   const page = publicPage(pages, "confidentialite");
   return (
@@ -34,57 +35,62 @@ export default function PrivacyPage() {
       <Section>
         <Container className="max-w-3xl space-y-10">
           <div className="prose-upk text-sm">
-            <h2 className="text-lg font-semibold text-ink">Données collectées</h2>
+            <h2 className="text-lg font-semibold text-ink">{tr("Données collectées")}</h2>
             <p>
-              Le formulaire de contact demande un nom, une adresse e-mail, un sujet et un message.
-              L'organisation est facultative. Aucune autre donnée personnelle n'est demandée.
+              {tr(
+                "Le formulaire de contact demande un nom, une adresse e-mail, un sujet et un message. L'organisation est facultative. Aucune autre donnée personnelle n'est demandée.",
+              )}
             </p>
             <p>
-              Pour limiter les envois automatisés, l'adresse IP est utilisée sous forme hachée et
-              temporaire. Elle n'est ni affichée, ni conservée au-delà de la fenêtre de limitation.
-            </p>
-
-            <h2 className="mt-8 text-lg font-semibold text-ink">Finalité</h2>
-            <p>
-              Les informations transmises servent uniquement à répondre à votre demande. Elles ne
-              sont ni revendues, ni utilisées pour de la prospection, ni exploitées à d'autres fins.
+              {tr(
+                "Pour limiter les envois automatisés, l'adresse IP est utilisée sous forme hachée et temporaire. Elle n'est ni affichée, ni conservée au-delà de la fenêtre de limitation.",
+              )}
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold text-ink">Contenus du site et messages</h2>
+            <h2 className="mt-8 text-lg font-semibold text-ink">{tr("Finalité")}</h2>
             <p>
-              Les contenus éditoriaux de la vitrine (pages, traductions, activités, solutions,
-              réalisations et actualités) sont conservés dans une base de données dédiée. Les images
-              associées sont stockées dans un espace de fichiers distinct. L'accès à leur gestion
-              est protégé par Cloudflare Access.
-            </p>
-            <p>
-              En revanche, les messages envoyés par le formulaire de contact ne sont pas enregistrés
-              dans cette base : ils sont transmis par e-mail à l'adresse de réception d'Univers PK,
-              puis traités depuis la messagerie habituelle de l'entreprise.
+              {tr(
+                "Les informations transmises servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, ni exploitées à d'autres fins.",
+              )}
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold text-ink">Prestataires</h2>
+            <h2 className="mt-8 text-lg font-semibold text-ink">
+              {tr("Contenus du site et messages")}
+            </h2>
             <p>
-              L'hébergement du site, la protection anti-robot et l'acheminement des e-mails reposent
-              sur Cloudflare. Ces prestataires traitent les données techniques nécessaires au
-              fonctionnement du service.
+              {tr(
+                "Les contenus éditoriaux de la vitrine (pages, traductions, activités, solutions, réalisations et actualités) sont conservés dans une base de données dédiée. Les images associées sont stockées dans un espace de fichiers distinct. L'accès à leur gestion est protégé par un code à usage unique envoyé par e-mail.",
+              )}
+            </p>
+            <p>
+              {tr(
+                "En revanche, les messages envoyés par le formulaire de contact ne sont pas enregistrés dans cette base : ils sont transmis par e-mail à l'adresse de réception d'Univers PK, puis traités depuis la messagerie habituelle de l'entreprise.",
+              )}
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold text-ink">Cookies</h2>
+            <h2 className="mt-8 text-lg font-semibold text-ink">{tr("Prestataires")}</h2>
             <p>
-              Le site ne dépose aucun cookie publicitaire ni traceur soumis à consentement. Le thème
-              clair ou sombre suit le réglage de votre appareil. Vous pouvez le modifier pour la
-              session en cours ; ce choix n'est pas enregistré dans votre navigateur.
+              {tr(
+                "L'hébergement du site, la protection anti-robot et l'acheminement des e-mails reposent sur Cloudflare. Ces prestataires traitent les données techniques nécessaires au fonctionnement du service.",
+              )}
             </p>
 
-            <h2 className="mt-8 text-lg font-semibold text-ink">Vos droits</h2>
+            <h2 className="mt-8 text-lg font-semibold text-ink">{tr("Cookies")}</h2>
             <p>
-              Vous pouvez demander l'accès, la rectification ou la suppression des informations que
-              vous avez transmises en écrivant à l'adresse de contact indiquée ci-dessous.
+              {tr(
+                "Le site ne dépose aucun cookie publicitaire ni traceur soumis à consentement. Vos choix de langue et de thème clair ou sombre sont mémorisés uniquement dans votre navigateur.",
+              )}
+            </p>
+
+            <h2 className="mt-8 text-lg font-semibold text-ink">{tr("Vos droits")}</h2>
+            <p>
+              {tr(
+                "Vous pouvez demander l'accès, la rectification ou la suppression des informations que vous avez transmises en écrivant à l'adresse de contact indiquée ci-dessous.",
+              )}
             </p>
             {contact.email.value ? (
               <p>
-                Adresse de contact :{" "}
+                {tr("Adresse de contact :")}{" "}
                 <a
                   className="font-semibold text-brand-text underline"
                   href={`mailto:${contact.email.value}`}

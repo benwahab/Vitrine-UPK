@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import { usePublicContent, publicPage, publicPageText } from "~/lib/public-content";
 import type { Route } from "./+types/activites";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
@@ -17,12 +18,12 @@ const seo = pageSeo({
 });
 
 export const meta: Route.MetaFunction = seo.meta;
-export const links: Route.LinksFunction = seo.links;
 
 export default function ActivitiesPage() {
+  const tr = useTr();
   const { pages } = usePublicContent();
   const page = publicPage(pages, "activites");
-  const text = (key: string, fallback: string) => publicPageText(page, key, fallback);
+  const text = (key: string, fallback: string) => publicPageText(page, key, tr(fallback));
 
   const expertiseItems = activities.map((activity, index) => ({
     title: text(`expertise_${index + 1}_title`, activity.title),

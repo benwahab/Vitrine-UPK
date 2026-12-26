@@ -1,6 +1,7 @@
-import { useEffect, useState, type CSSProperties } from "react";
-import type { Route } from "./+types/home";
-import { Link } from "react-router";
+import { useTr } from "~/lib/i18n";
+import type { CSSProperties } from "react";
+import { Link } from "~/components/link";
+import { usePublicContent } from "~/lib/public-content";
 import { CircuitHero } from "~/components/circuit-hero";
 import { CtaBand } from "~/components/cta-band";
 import { GlobeSection } from "~/components/globe-section";
@@ -12,41 +13,13 @@ import { Container } from "~/components/container";
 import { Section, SectionHeading } from "~/components/section";
 import { projectStatusLabels, projects } from "~/content/content";
 import { site } from "~/content/site";
-import { buildSeo, seoLinkDescriptors, seoMetaDescriptors } from "~/lib/seo";
+import { pageSeo } from "~/lib/seo";
 
-export function meta(): ReturnType<Route.MetaFunction> {
-  return seoMetaDescriptors(
-    buildSeo({
-      title: site.name,
-      description: site.description,
-      path: "/",
-    }),
-  );
-}
-
-export function links(): ReturnType<Route.LinksFunction> {
-  return seoLinkDescriptors(
-    buildSeo({ title: site.name, description: site.description, path: "/" }),
-  );
-}
-
-type HomeContent = {
-  title?: string;
-  eyebrow?: string;
-  description?: string;
-  content?: Record<string, unknown>;
-  slug?: string;
-};
-
-type HomeItem = {
-  type: string;
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  content?: Record<string, unknown>;
-  featured?: boolean;
-};
+export const { meta } = pageSeo({
+  title: site.name,
+  description: site.description,
+  path: "/",
+});
 
 const marqueeWords = [
   "Conception numérique",
@@ -61,28 +34,13 @@ const marqueeWords = [
 const defaultSignals = ["Concevoir", "Développer", "Exploiter"];
 
 export default function HomePage() {
-  const [homeContent, setHomeContent] = useState<HomeContent | null>(null);
-  const [homeItems, setHomeItems] = useState<HomeItem[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/content?locale=fr")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { pages?: HomeContent[]; items?: HomeItem[] } | null) => {
-        if (!active || !data) return;
-        const page = data.pages?.find((entry) => entry.slug === "home");
-        if (page) setHomeContent(page);
-        if (data.items) setHomeItems(data.items);
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, []);
+  const tr = useTr();
+  const { pages, items: homeItems } = usePublicContent();
+  const homeContent = pages.find((page) => page.slug === "home");
 
   const copy = (key: string, fallback: string) => {
     const value = homeContent?.content?.[key];
-    return typeof value === "string" && value.trim() ? value : fallback;
+    return typeof value === "string" && value.trim() ? value : tr(fallback);
   };
   const list = (key: string, fallback: string[]) => {
     const value = homeContent?.content?.[key];
@@ -90,7 +48,7 @@ export default function HomePage() {
       ? value.filter(
           (entry): entry is string => typeof entry === "string" && entry.trim().length > 0,
         )
-      : fallback;
+      : fallback.map(tr);
   };
   const signals = list("companySignals", defaultSignals);
   const marquee = list("companyMarqueeWords", marqueeWords);
@@ -172,7 +130,9 @@ export default function HomePage() {
           >
             <ButtonLink to="/solutions">
               {copy("heroPrimary", "Découvrir nos solutions")}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+                ↗
+              </span>
             </ButtonLink>
             <ButtonLink to="/contact" variant="secondary">
               {copy("heroSecondary", "Nous contacter")}
@@ -205,7 +165,7 @@ export default function HomePage() {
                 height={site.logo.height}
                 className="h-8 w-auto shrink-0"
               />
-              <div className="text-left">
+              <div className="text-start">
                 <p className="text-sm font-semibold text-ink">Univers PK</p>
                 <p className="mt-1 text-sm text-muted-ink">
                   {copy(
@@ -217,7 +177,9 @@ export default function HomePage() {
             </div>
             <ButtonLink to="/contact" variant="primary" className="w-full sm:w-auto">
               {copy("companyIntroCta", "Parler de votre projet")}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+                ↗
+              </span>
             </ButtonLink>
           </div>
         </Container>
@@ -278,7 +240,10 @@ export default function HomePage() {
               to="/activites"
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text hover:underline"
             >
-              Découvrir toutes nos expertises <span aria-hidden="true">→</span>
+              {tr("Découvrir toutes nos expertises")}{" "}
+              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+                →
+              </span>
             </Link>
           </div>
         </Container>
@@ -349,7 +314,7 @@ export default function HomePage() {
             />
             <div className="bento reveal mt-14 grid gap-8 p-6 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
               <CardMedia className="min-h-56 p-8">
-                <div className="w-full text-left">
+                <div className="w-full text-start">
                   <img
                     src={site.logo.src}
                     alt={site.logo.alt}
@@ -358,7 +323,7 @@ export default function HomePage() {
                     className="h-10 w-auto"
                   />
                   <p className="mt-6 text-sm text-white/70">
-                    {featuredProject.goal || featuredProject.summary}
+                    {tr(featuredProject.goal || featuredProject.summary)}
                   </p>
                 </div>
               </CardMedia>
@@ -369,22 +334,22 @@ export default function HomePage() {
                     {copy("projectFeaturedLabel", "Projet phare")}
                   </span>
                 </div>
-                <h3 className="mt-5 text-2xl font-semibold text-ink">{featuredProject.name}</h3>
+                <h3 className="mt-5 text-2xl font-semibold text-ink">{tr(featuredProject.name)}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-ink">
-                  {featuredProject.summary}
+                  {tr(featuredProject.summary)}
                 </p>
                 <dl className="mt-7 grid gap-5 border-t border-hairline pt-6 sm:grid-cols-2">
                   <div>
                     <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-ink">
                       {copy("projectGoalLabel", "Objectif")}
                     </dt>
-                    <dd className="mt-2 text-sm text-ink">{featuredProject.goal}</dd>
+                    <dd className="mt-2 text-sm text-ink">{tr(featuredProject.goal)}</dd>
                   </div>
                   <div>
                     <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-ink">
                       {copy("projectProblemLabel", "Problème traité")}
                     </dt>
-                    <dd className="mt-2 text-sm text-ink">{featuredProject.problem}</dd>
+                    <dd className="mt-2 text-sm text-ink">{tr(featuredProject.problem)}</dd>
                   </div>
                 </dl>
                 <div className="mt-8 flex flex-wrap gap-3">

@@ -1,3 +1,4 @@
+import { useTr } from "~/lib/i18n";
 import type { ReactNode } from "react";
 import { WordReveal } from "~/components/word-reveal";
 
@@ -32,10 +33,13 @@ export function SectionHeading({
   description?: string;
   align?: "left" | "center";
 }) {
+  const tr = useTr();
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
-        <p className={`eyebrow-pill reveal ${align === "center" ? "mx-auto" : ""}`}>{eyebrow}</p>
+        <p className={`eyebrow-pill reveal ${align === "center" ? "mx-auto" : ""}`}>
+          {tr(eyebrow)}
+        </p>
       ) : null}
       <h2
         id={id}
@@ -49,7 +53,7 @@ export function SectionHeading({
             align === "center" ? "mx-auto max-w-2xl" : ""
           }`}
         >
-          {description}
+          {tr(description)}
         </p>
       ) : null}
     </div>

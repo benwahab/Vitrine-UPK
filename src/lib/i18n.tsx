@@ -1,6 +1,9 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { localeFromPath, localizePath, type Locale } from "~/lib/locale";
+import { translate } from "~/lib/translations";
 
-export type Locale = "fr" | "en" | "ar";
+export type { Locale };
 
 const messages = {
   fr: {
@@ -72,48 +75,36 @@ const messages = {
 } as const;
 
 type MessageKey = keyof typeof messages.fr;
-type I18nValue = {
-  locale: Locale;
-  t: (key: MessageKey) => string;
-  setLocale: (locale: Locale) => void;
-};
-const I18nContext = createContext<I18nValue>({
-  locale: "fr",
-  t: (key) => messages.fr[key],
-  setLocale: () => undefined,
-});
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("fr");
+/** La langue vient de l'adresse (/en, /ar) : rendu pré-généré et navigateur concordent. */
+export function useI18n() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const locale = localeFromPath(pathname);
 
-  useEffect(() => {
+  const setLocale = (next: Locale) => {
     try {
-      const saved = window.localStorage.getItem("upk-locale");
-      if (saved === "fr" || saved === "en" || saved === "ar") setLocale(saved);
+      window.localStorage.setItem("upk-lang", next);
     } catch {
-      // Le français reste la langue de repli si le stockage est indisponible.
+      // Sans stockage, l'adresse conserve tout de même la langue choisie.
     }
-  }, []);
+    void navigate(localizePath(pathname, next));
+  };
 
+  return { locale, t: (key: MessageKey) => messages[locale][key], setLocale };
+}
+
+/** Traduit un texte français du site ; un texte inconnu est rendu tel quel. */
+export function useTr() {
+  const locale = localeFromPath(useLocation().pathname);
+  return useCallback((text: string) => translate(locale, text), [locale]);
+}
+
+export function useDocumentLanguage() {
+  const locale = localeFromPath(useLocation().pathname);
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    try {
-      window.localStorage.setItem("upk-locale", locale);
-    } catch {
-      // La langue reste active pour la session même sans stockage.
-    }
   }, [locale]);
-
-  const value: I18nValue = {
-    locale,
-    t: (key) => messages[locale][key],
-    setLocale,
-  };
-
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
-
-export function useI18n() {
-  return useContext(I18nContext);
+  return locale;
 }

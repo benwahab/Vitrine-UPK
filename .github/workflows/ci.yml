@@ -64,8 +64,8 @@ jobs:
           test -f build/client/404.html
           test -f build/client/_admin/index.html
           grep -q "https://www.universpk.com/" build/client/sitemap.xml
-          grep -q "'sha256-" build/client/_headers
-          echo "empreintes inline présentes : $(grep -o "sha256-" build/client/_headers | wc -l)"
+          test -f build/client/en/404.html
+          test -f build/client/ar/404.html
 
       - name: Archive du build pour déploiement direct Cloudflare
         uses: actions/upload-artifact@v4

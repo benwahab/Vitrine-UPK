@@ -30,4 +30,10 @@ describe("SEO", () => {
       "Univers PK — Le numérique qui rapproche les opportunités.",
     );
   });
+
+  it("adapte canonique et titre à la langue", () => {
+    const seo = buildSeo({ title: "Contact", description: "x", path: "/contact" }, "ar");
+    expect(seo.canonical).toBe("https://www.universpk.com/ar/contact");
+    expect(seo.title).toBe("اتصل بنا");
+  });
 });

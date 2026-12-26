@@ -1,5 +1,7 @@
 import { useEffect, useId, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { useLocation } from "react-router";
+import { LanguageSelect } from "~/components/language-select";
+import { Link, NavLink } from "~/components/link";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { nav, site } from "~/content/site";
 import { useI18n } from "~/lib/i18n";
@@ -67,6 +69,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5">
+            <LanguageSelect />
             <ThemeToggle />
             <Link
               to="/contact"
