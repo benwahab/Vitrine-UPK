@@ -53,6 +53,16 @@ describe("Worker Vitrine-UPK", () => {
     },
   );
 
+  it("affiche le modèle Circuit dans la langue demandée, avec le lien vers l'application", async () => {
+    const response = await worker.fetch(new Request("https://www.universpk.com/?lang=ar"), {
+      ASSETS: { fetch: vi.fn() },
+      CONTENT_DB: database(async () => ({ value_json: "true" })),
+    } as never);
+    const html = await response.text();
+    expect(html).toContain('<html lang="ar" dir="rtl">');
+    expect(html).toContain('class="cta" href="https://universpk.com"');
+  });
+
   it("garde les pages en ligne si la base est indisponible", async () => {
     const response = await worker.fetch(new Request("https://www.universpk.com/a-propos"), {
       ASSETS: { fetch: vi.fn(async () => new Response("page")) },
