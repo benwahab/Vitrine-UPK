@@ -3,6 +3,7 @@ import type { Route } from "./+types/a-propos";
 import { ButtonLink } from "~/components/button";
 import { Card, CardText, CardTitle } from "~/components/card";
 import { Container } from "~/components/container";
+import { GlobeSection } from "~/components/globe-section";
 import { PageHero } from "~/components/page-hero";
 import { Section, SectionHeading } from "~/components/section";
 import { pageSeo } from "~/lib/seo";
@@ -118,7 +119,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section className="border-y border-hairline bg-muted/20" ariaLabelledBy="approche">
+      <Section className="panel-light" ariaLabelledBy="approche">
         <Container>
           <SectionHeading
             id="approche"
@@ -129,7 +130,7 @@ export default function AboutPage() {
               "Une solution réussie doit répondre à un besoin, être agréable à utiliser et pouvoir évoluer avec son environnement.",
             )}
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="stagger mt-10 grid gap-5 md:grid-cols-3">
             {principles.map((item) => (
               <Card key={item.title}>
                 <CardTitle>{item.title}</CardTitle>
@@ -139,6 +140,8 @@ export default function AboutPage() {
           </div>
         </Container>
       </Section>
+
+      <GlobeSection />
 
       <Section>
         <Container className="flex flex-col items-start gap-6 rounded-3xl border border-hairline bg-card p-8 sm:flex-row sm:items-center sm:justify-between">

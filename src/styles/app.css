@@ -332,28 +332,253 @@
     animation-play-state: paused;
   }
 
-  /* Sphère : rotation lente du semis de points, orbite en sens inverse. */
-  .globe-spin {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: upk-spin 150s linear infinite;
-  }
-
-  .globe-orbit {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: upk-spin-reverse 90s linear infinite;
-  }
-
-  .globe-flow path {
-    stroke-dasharray: 14 260;
-    animation: upk-flow 7s linear infinite;
-  }
-
+  /* Point lumineux des graphiques. */
   .globe-core {
     transform-box: fill-box;
     transform-origin: 50% 50%;
     animation: upk-core 4.5s ease-in-out infinite;
+  }
+}
+
+/* Modèle animé : ouverture, titres mot à mot, circuits, cartes et globe. */
+@layer components {
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--upk-bg);
+    pointer-events: none;
+  }
+
+  .word-in,
+  .word-scroll {
+    display: inline-block;
+  }
+
+  .hero-wire {
+    width: 1px;
+    height: 3.5rem;
+    background: linear-gradient(transparent, var(--upk-glow), transparent);
+  }
+
+  .wire-pulse {
+    stroke-dasharray: 9 191;
+    stroke-dashoffset: 9;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-intro="seen"]) .intro {
+    display: flex;
+    animation: upk-intro-out 500ms ease 900ms forwards;
+  }
+
+  .intro-logo {
+    animation: upk-intro-logo 800ms var(--motion-ease) both;
+  }
+
+  .word-in {
+    animation: upk-rise-blur 800ms var(--motion-ease) both;
+    animation-delay: calc(var(--i) * 70ms + 60ms);
+  }
+
+  html:not([data-intro="seen"]) .word-in {
+    animation-delay: calc(var(--i) * 70ms + 950ms);
+  }
+
+  .node-pop {
+    animation: upk-rise-blur 700ms var(--motion-ease) both;
+    animation-delay: calc(var(--i) * 90ms + 500ms);
+  }
+
+  .wire-pulse {
+    animation: upk-wire 3.6s linear infinite;
+  }
+
+  .chip-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: upk-breathe 4s ease-in-out infinite;
+  }
+
+  .draw {
+    stroke-dasharray: 100;
+    animation: upk-draw 5s ease-in-out infinite;
+  }
+
+  .draw-2 {
+    animation-delay: 300ms;
+  }
+
+  .draw-3 {
+    animation-delay: 600ms;
+  }
+
+  .type-line {
+    stroke-dasharray: 100;
+    animation: upk-draw 6s ease-in-out infinite;
+  }
+
+  .type-1 {
+    animation-delay: 250ms;
+  }
+
+  .type-2 {
+    animation-delay: 500ms;
+  }
+
+  .type-3 {
+    animation-delay: 750ms;
+  }
+
+  .type-4 {
+    animation-delay: 1s;
+  }
+
+  .niger-glow {
+    animation: upk-glow-pulse 2.8s ease-in-out infinite;
+  }
+
+  .niamey-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: upk-ping 2.2s ease-out infinite;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .word-scroll {
+      animation: upk-word linear both;
+      animation-timeline: view();
+      animation-range: cover calc(3% + var(--i) * 0.9%) cover calc(17% + var(--i) * 0.9%);
+    }
+
+    .stagger > :nth-child(3n + 2),
+    .stagger > :nth-child(3n + 2) > .bento {
+      animation-range: entry 16% entry 58%;
+    }
+
+    .stagger > :nth-child(3n),
+    .stagger > :nth-child(3n) > .bento {
+      animation-range: entry 24% entry 68%;
+    }
+
+    /* Les cartes s'allument en entrant dans l'écran. */
+    .bento.reveal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 24px color-mix(in srgb, var(--upk-glow) 55%, transparent);
+      pointer-events: none;
+      opacity: 0;
+      animation: upk-light linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+
+    .globe-rise {
+      animation: upk-globe-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+  }
+}
+
+@keyframes upk-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes upk-intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(8px);
+  }
+}
+
+@keyframes upk-word {
+  from {
+    opacity: 0.08;
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes upk-wire {
+  to {
+    stroke-dashoffset: -191;
+  }
+}
+
+@keyframes upk-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+
+  40%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes upk-glow-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.12;
+  }
+
+  50% {
+    stroke-opacity: 0.6;
+  }
+}
+
+@keyframes upk-ping {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes upk-light {
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes upk-globe-rise {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 14%, 0) scale(0.82);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -404,18 +629,6 @@
   }
 }
 
-@keyframes upk-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes upk-spin-reverse {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
 @keyframes upk-breathe {
   0%,
   100% {
@@ -439,12 +652,6 @@
   50% {
     opacity: 1;
     transform: scale(1.45);
-  }
-}
-
-@keyframes upk-flow {
-  to {
-    stroke-dashoffset: -260;
   }
 }
 
@@ -536,12 +743,6 @@
 }
 
 @media (max-width: 639px) {
-  /* Sur mobile, le titre reste peint immédiatement : seule la position bouge,
-     ce qui n'ajoute pas de délai au plus grand élément de contenu (LCP). */
-  .hero-in-title {
-    animation: none;
-  }
-
   /* Le faisceau flouté coûte cher à peindre sur un petit écran : il est décoratif. */
   .hero-beam {
     display: none;

@@ -91,16 +91,16 @@ Static Assets Cloudflare.
 Le site applique un langage de page d'accueil technique et sombre, cohérent avec la couleur
 principale sombre d'UPK (`#FF6B35`) et son fond `#0B0B0C` :
 
-| Élément             | Mise en œuvre                                                            |
-| ------------------- | ------------------------------------------------------------------------ |
-| Fond                | `#0B0B0C` avec halo orange (`.ambient-glow`) et trame (`.grid-veil`)     |
-| Navigation          | pastille flottante en verre (`.nav-shell`), CTA en pastille              |
-| Titres              | centrés, `letter-spacing` négatif (`.display-title`)                     |
-| Libellés de section | pastille avec point d'accent (`.eyebrow-pill`)                           |
-| Cartes              | bento arrondi, dégradé chaud, halo au survol (`.bento`)                  |
-| Rupture de rythme   | panneau clair crème (`.panel-light`) qui redéfinit localement les jetons |
-| Appel au contact    | bandeau dégradé « lever de soleil » (`.cta-sunrise`)                     |
-| Visuel d'ambiance   | sphère de points SVG générée (`ambient-globe.tsx`), aucune image lourde  |
+| Élément             | Mise en œuvre                                                             |
+| ------------------- | ------------------------------------------------------------------------- |
+| Fond                | `#0B0B0C` avec halo orange (`.ambient-glow`) et trame (`.grid-veil`)      |
+| Navigation          | pastille flottante en verre (`.nav-shell`), CTA en pastille               |
+| Titres              | centrés, `letter-spacing` négatif (`.display-title`)                      |
+| Libellés de section | pastille avec point d'accent (`.eyebrow-pill`)                            |
+| Cartes              | bento arrondi, dégradé chaud, halo au survol (`.bento`)                   |
+| Rupture de rythme   | panneau clair crème (`.panel-light`) qui redéfinit localement les jetons  |
+| Appel au contact    | bandeau dégradé « lever de soleil » (`.cta-sunrise`)                      |
+| Visuels d'ambiance  | circuits (`circuit-hero.tsx`) et globe Afrique/Niger (`africa-globe.tsx`) |
 
 Le thème **sombre est le thème par défaut** (décision du 23/12/2026) : c'est le rendu de
 référence. Le thème clair reste disponible via le sélecteur du bandeau et conserve les jetons
@@ -113,16 +113,19 @@ supplémentaire.
 
 ### 5.3. Composants
 
-| Composant              | Rôle                                                      |
-| ---------------------- | --------------------------------------------------------- |
-| `announcement-bar.tsx` | bandeau d'information, lien vers l'application            |
-| `header.tsx`           | pastille de navigation, menu mobile, CTA                  |
-| `footer.tsx`           | plan du site, coordonnées, mentions légales, halo         |
-| `ambient-globe.tsx`    | sphère de points déterministe (aucun aléatoire, SSR sûr)  |
-| `card.tsx`             | `Card`, `CardTitle`, `CardText`, `CardMedia`, `Badge`     |
-| `button.tsx`           | boutons en pastille (`primary`, `secondary`, `ghost`)     |
-| `section.tsx`          | `Section`, `SectionHeading` (alignement gauche ou centré) |
-| `page-hero.tsx`        | en-tête de page interne avec halo                         |
+| Composant              | Rôle                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| `announcement-bar.tsx` | bandeau d'information, lien vers l'application                       |
+| `header.tsx`           | pastille de navigation, menu mobile, CTA                             |
+| `footer.tsx`           | plan du site, coordonnées, mentions légales, halo                    |
+| `africa-globe.tsx`     | globe précalculé (Natural Earth via world-atlas), Niger mis en avant |
+| `circuit-hero.tsx`     | puce centrale et circuits animés                                     |
+| `word-reveal.tsx`      | titres révélés mot à mot                                             |
+| `intro.tsx`            | ouverture avec le logo, une fois par visite                          |
+| `card.tsx`             | `Card`, `CardTitle`, `CardText`, `CardMedia`, `Badge`                |
+| `button.tsx`           | boutons en pastille (`primary`, `secondary`, `ghost`)                |
+| `section.tsx`          | `Section`, `SectionHeading` (alignement gauche ou centré)            |
+| `page-hero.tsx`        | en-tête de page interne avec halo                                    |
 
 Aucune police, image ou feuille de style n'est chargée depuis un domaine tiers.
 
@@ -136,7 +139,7 @@ pilotées par le compositeur (`transform`, `opacity`), jamais par des écouteurs
 | Entrée du héros          | `.hero-in` + `--hero-delay` (pastille, titre, texte, boutons, sphère)     | 1 animation, 1,1 s     |
 | Révélation au défilement | `.reveal`, `animation-timeline: view()` (aucun JavaScript)                | 0 octet de JS          |
 | Échelonnement            | `.reveal-d1`, `.reveal-d2` décalent la plage de la timeline               | —                      |
-| Sphère                   | rotation du semis de points, orbite inverse, arcs de données animés       | SVG + CSS              |
+| Circuits et globe        | impulsions SVG, halo du Niger, montée du globe au défilement              | SVG + CSS              |
 | Faisceau du héros        | `.hero-beam`, dégradé flouté qui balaie lentement                         | désactivé sous 640 px  |
 | Bandeau défilant         | `.marquee` / `.marquee-track`, deux copies, translation de −50 %          | pause au survol        |
 | Changement de page       | View Transitions de React Router (`viewTransition` sur les liens du menu) | natif, sans dépendance |

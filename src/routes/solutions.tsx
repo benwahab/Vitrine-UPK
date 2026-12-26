@@ -3,6 +3,7 @@ import type { Route } from "./+types/solutions";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
 import { ExternalButton } from "~/components/button";
 import { Container } from "~/components/container";
+import { CtaBand } from "~/components/cta-band";
 import { PageHero } from "~/components/page-hero";
 import { Section, SectionHeading } from "~/components/section";
 import { solutionModules } from "~/content/content";
@@ -48,7 +49,7 @@ export default function SolutionsPage() {
             title="Un produit numérique déjà en exploitation"
             description="Les fonctionnalités présentées ci-dessous décrivent le périmètre de ce premier projet. Elles ne limitent pas les types de solutions qu’Univers PK peut concevoir pour d’autres besoins."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(items.some((item) => item.type === "solution")
               ? items
                   .filter((item) => item.type === "solution")
@@ -81,14 +82,17 @@ export default function SolutionsPage() {
               proches et pertinents. Aucun résultat n'est affiché sans position autorisée.
             </p>
           </div>
-          <ol className="grid gap-4 text-sm">
+          <ol className="steps stagger grid gap-4 text-sm">
             {[
               "Vous ouvrez l'application et autorisez la géolocalisation.",
               "Vous cherchez un lieu, un produit ou un service.",
               "Les établissements les plus proches s'affichent, avec leurs informations.",
               "Vous contactez l'établissement ou calculez votre itinéraire.",
             ].map((step, index) => (
-              <li key={step} className="flex gap-3 rounded-xl border border-hairline bg-card p-4">
+              <li
+                key={step}
+                className="reveal flex gap-3 rounded-xl border border-hairline bg-card p-4"
+              >
                 <span className="font-bold text-brand-text">{index + 1}.</span>
                 <span className="text-ink">{step}</span>
               </li>
@@ -97,7 +101,7 @@ export default function SolutionsPage() {
         </Container>
       </Section>
 
-      <Section ariaLabelledBy="pros">
+      <Section ariaLabelledBy="pros" className="panel-light">
         <Container>
           <SectionHeading
             id="pros"
@@ -105,7 +109,7 @@ export default function SolutionsPage() {
             title="Des besoins métiers pris en compte dans le produit"
             description="Les professionnels disposent d'un espace adapté à leur activité pour présenter leur établissement et tenir leurs informations à jour."
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="stagger mt-10 grid gap-5 md:grid-cols-3">
             {[
               {
                 title: "Commerce",
@@ -134,6 +138,8 @@ export default function SolutionsPage() {
           </div>
         </Container>
       </Section>
+
+      <CtaBand />
     </>
   );
 }

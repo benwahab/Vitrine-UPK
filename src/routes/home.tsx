@@ -1,7 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Route } from "./+types/home";
 import { Link } from "react-router";
-import { AmbientGlobe } from "~/components/ambient-globe";
+import { CircuitHero } from "~/components/circuit-hero";
+import { CtaBand } from "~/components/cta-band";
+import { GlobeSection } from "~/components/globe-section";
+import { MiniVisual } from "~/components/mini-visual";
+import { WordReveal } from "~/components/word-reveal";
 import { Badge, Card, CardMedia, CardText, CardTitle } from "~/components/card";
 import { ButtonLink } from "~/components/button";
 import { Container } from "~/components/container";
@@ -145,14 +149,13 @@ export default function HomePage() {
           >
             {copy("companyHeroEyebrow", "Univers PK · Entreprise numérique")}
           </p>
-          <h1
-            className="display-title hero-in hero-in-title mx-auto mt-7 max-w-4xl text-[2.6rem] text-ink sm:text-6xl lg:text-[4.5rem]"
-            style={{ "--hero-delay": "70ms" } as CSSProperties}
-          >
-            {copy(
-              "companyHeroTitle",
-              "Nous concevons des solutions numériques qui font avancer vos projets.",
-            )}
+          <h1 className="display-title mx-auto mt-7 max-w-4xl text-[2.6rem] text-ink sm:text-6xl lg:text-[4.5rem]">
+            <WordReveal
+              text={copy(
+                "companyHeroTitle",
+                "Nous concevons des solutions numériques qui font avancer vos projets.",
+              )}
+            />
           </h1>
           <p
             className="hero-in mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-ink sm:text-lg"
@@ -177,7 +180,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-in" style={{ "--hero-delay": "320ms" } as CSSProperties}>
-            <AmbientGlobe className="mt-8 sm:mt-12" />
+            <CircuitHero className="mt-10 sm:mt-14" />
           </div>
         </Container>
 
@@ -252,9 +255,13 @@ export default function HomePage() {
               "Nous intervenons à chaque étape du cycle de vie d'une solution numérique : comprendre, concevoir, développer, mettre en service et améliorer.",
             )}
           />
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
+          <div className="stagger mt-14 grid gap-4 md:grid-cols-5">
             {companyExpertises.map((expertise, index) => (
-              <Card key={expertise.title} className={`group flex flex-col reveal reveal-d${index}`}>
+              <Card
+                key={expertise.title}
+                className={`group flex flex-col ${["md:col-span-3", "md:col-span-2", "md:col-span-5"][index]}`}
+              >
+                <MiniVisual index={index} />
                 <div className="mb-6 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-[0.18em] text-brand-text">
                     0{index + 1}
@@ -291,7 +298,7 @@ export default function HomePage() {
               "Nous ne nous limitons pas à livrer du code : nous cherchons à comprendre les usages, construire des outils pertinents et accompagner leur évolution.",
             )}
           />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="stagger mt-10 grid gap-4 md:grid-cols-3">
             <Card>
               <CardTitle>{copy("companyApproach1Title", "Comprendre le besoin")}</CardTitle>
               <CardText>
@@ -322,6 +329,8 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      <GlobeSection />
 
       {featuredProject ? (
         <Section ariaLabelledBy="project-preview">
@@ -389,41 +398,19 @@ export default function HomePage() {
         </Section>
       ) : null}
 
-      <Section>
-        <Container>
-          <div className="cta-sunrise reveal px-6 pb-28 pt-14 text-center sm:px-12 sm:pb-36 sm:pt-20">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
-              {copy("contactEyebrow", "Parlons de votre projet")}
-            </p>
-            <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-              {copy(
-                "contactTitle",
-                "Vous avez un projet numérique ou souhaitez collaborer avec nous ?",
-              )}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/75">
-              {copy(
-                "contactDescription",
-                "Que vous souhaitiez faire développer une solution, en savoir plus sur l'entreprise ou étudier un partenariat, notre équipe est à votre écoute.",
-              )}
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0b0b0c] transition-opacity hover:opacity-90"
-              >
-                {copy("contactPrimary", "Écrire à Univers PK")}
-              </Link>
-              <Link
-                to="/a-propos"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                {copy("contactSecondary", "En savoir plus")}
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <CtaBand
+        eyebrow={copy("contactEyebrow", "Parlons de votre projet")}
+        title={copy(
+          "contactTitle",
+          "Vous avez un projet numérique ou souhaitez collaborer avec nous ?",
+        )}
+        description={copy(
+          "contactDescription",
+          "Que vous souhaitiez faire développer une solution, en savoir plus sur l'entreprise ou étudier un partenariat, notre équipe est à votre écoute.",
+        )}
+        primary={copy("contactPrimary", "Écrire à Univers PK")}
+        secondary={copy("contactSecondary", "En savoir plus")}
+      />
     </>
   );
 }

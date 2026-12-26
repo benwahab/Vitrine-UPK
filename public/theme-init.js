@@ -11,3 +11,13 @@
     document.documentElement.dataset.theme = "dark";
   }
 })();
+
+/* L'ouverture animée n'est jouée qu'une fois par visite. */
+(function () {
+  try {
+    if (sessionStorage.getItem("upk-intro")) document.documentElement.dataset.intro = "seen";
+    else sessionStorage.setItem("upk-intro", "1");
+  } catch {
+    document.documentElement.dataset.intro = "seen";
+  }
+})();

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { WordReveal } from "~/components/word-reveal";
 
 export function Section({
   children,
@@ -38,9 +39,9 @@ export function SectionHeading({
       ) : null}
       <h2
         id={id}
-        className="reveal reveal-d1 mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
+        className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
       >
-        {title}
+        <WordReveal text={title} mode="scroll" />
       </h2>
       {description ? (
         <p

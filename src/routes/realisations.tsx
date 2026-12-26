@@ -3,6 +3,8 @@ import type { Route } from "./+types/realisations";
 import { Badge, Card } from "~/components/card";
 import { ExternalButton } from "~/components/button";
 import { Container } from "~/components/container";
+import { CtaBand } from "~/components/cta-band";
+import { MiniVisual } from "~/components/mini-visual";
 import { PageHero } from "~/components/page-hero";
 import { Section } from "~/components/section";
 import { projectStatusLabels, projects } from "~/content/content";
@@ -60,6 +62,7 @@ export default function ProjectsPage() {
             ).map((project) => (
               <li key={project.slug}>
                 <Card>
+                  <MiniVisual index={2} />
                   <div className="flex flex-wrap items-center gap-3">
                     <Badge tone={project.status === "en-production" ? "success" : "brand"}>
                       {projectStatusLabels[project.status]}
@@ -107,6 +110,8 @@ export default function ProjectsPage() {
           </p>
         </Container>
       </Section>
+
+      <CtaBand />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AnnouncementBar } from "~/components/announcement-bar";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
+import { Intro } from "~/components/intro";
 import { I18nProvider, useI18n } from "~/lib/i18n";
 
 function SkipLink() {
@@ -21,6 +22,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <I18nProvider>
       <div className="flex min-h-dvh flex-col">
+        <Intro />
         <SkipLink />
         <AnnouncementBar />
         <Header />

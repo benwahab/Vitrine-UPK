@@ -2,6 +2,8 @@ import { usePublicContent, publicPage, publicPageText } from "~/lib/public-conte
 import type { Route } from "./+types/activites";
 import { Badge, Card, CardText, CardTitle } from "~/components/card";
 import { Container } from "~/components/container";
+import { CtaBand } from "~/components/cta-band";
+import { MiniVisual } from "~/components/mini-visual";
 import { PageHero } from "~/components/page-hero";
 import { Section } from "~/components/section";
 import { activities } from "~/content/content";
@@ -48,13 +50,14 @@ export default function ActivitiesPage() {
 
       <Section>
         <Container>
-          <ul className="grid gap-6">
+          <ul className="stagger grid gap-6 lg:grid-cols-2">
             {expertiseItems.map((activity, index) => (
               <li key={activity.title}>
-                <Card className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
+                <Card className="h-full">
+                  <MiniVisual index={index} />
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-lg font-bold text-brand-text"
+                    className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-lg font-bold text-brand-text"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -75,6 +78,8 @@ export default function ActivitiesPage() {
           </ul>
         </Container>
       </Section>
+
+      <CtaBand />
     </>
   );
 }
