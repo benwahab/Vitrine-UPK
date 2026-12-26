@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { site } from "~/content/site";
 
 type Node = { x: number; y: number; wire: string; icon: string };
 
@@ -63,29 +64,20 @@ export function CircuitHero({ className = "" }: { className?: string }) {
             <path key={`v${x}`} d={`M${x} 102v8M${x} 170v8`} />
           ))}
           {[118, 129, 140, 151, 162].map((y) => (
-            <path key={`h${y}`} d={`M182 ${y}h8M250 ${y}h8`} />
+            <path key={`h${y}`} d={`M170 ${y}h8M262 ${y}h8`} />
           ))}
         </g>
         <rect
-          x="190"
+          x="178"
           y="110"
-          width="60"
+          width="84"
           height="60"
           rx="13"
           fill="var(--upk-card)"
           stroke="var(--upk-glow)"
           strokeOpacity="0.55"
         />
-        <text
-          x="220"
-          y="147"
-          textAnchor="middle"
-          fontSize="19"
-          fontWeight="800"
-          fill="var(--upk-fg)"
-        >
-          UPK
-        </text>
+        <image href={site.logo.src} x="187" y="126" width="66" height="28" />
 
         {NODES.map((node, index) => (
           <g key={node.icon} transform={`translate(${node.x - 18} ${node.y - 18})`}>
