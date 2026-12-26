@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import type { Route } from "./+types/admin";
 
 type Locale = "fr" | "en" | "ar";
 type Kind = "page" | "item";
@@ -102,11 +101,6 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Administration — Univers PK" },
-  { name: "robots", content: "noindex, nofollow" },
-];
-
 function AdminDashboard() {
   const [data, setData] = useState<AdminData>({
     pages: [],
@@ -134,7 +128,7 @@ function AdminDashboard() {
   const [maintenanceBusy, setMaintenanceBusy] = useState(false);
 
   useEffect(() => {
-    void api<{ enabled: boolean }>("/admin/api/maintenance")
+    void api<{ enabled: boolean }>("/api/maintenance")
       .then((result) => setMaintenanceEnabled(result.enabled))
       .catch(() => setError("Impossible de vérifier le mode maintenance."));
   }, []);
@@ -144,7 +138,7 @@ function AdminDashboard() {
     setError("");
     setNotice("");
     try {
-      const result = await api<{ enabled: boolean }>("/admin/api/maintenance", {
+      const result = await api<{ enabled: boolean }>("/api/maintenance", {
         method: "POST",
         body: JSON.stringify({ enabled: !maintenanceEnabled }),
       });
@@ -155,7 +149,9 @@ function AdminDashboard() {
           : "Mode maintenance désactivé. Le site public est de nouveau accessible.",
       );
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Impossible de modifier le mode maintenance.");
+      setError(
+        cause instanceof Error ? cause.message : "Impossible de modifier le mode maintenance.",
+      );
     } finally {
       setMaintenanceBusy(false);
     }
@@ -165,7 +161,7 @@ function AdminDashboard() {
     setLoading(true);
     setError("");
     try {
-      const result = await api<AdminData>("/admin/api/content");
+      const result = await api<AdminData>("/api/content");
       setData(result);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Impossible de charger les contenus.");
@@ -211,7 +207,7 @@ function AdminDashboard() {
           seoTitle: string;
           seoDescription: string;
         }>;
-      }>(`/admin/api/${kind === "page" ? "pages" : "items"}/${id}`);
+      }>(`/api/${kind === "page" ? "pages" : "items"}/${id}`);
       const entity = result.page ?? result.item;
       if (!entity) throw new Error("Contenu introuvable.");
       const next = emptyDraft(kind, result.item?.type ?? "activity");
@@ -337,7 +333,7 @@ function AdminDashboard() {
         translations,
       };
       await api(
-        `/admin/api/${draft.kind === "page" ? "pages" : "items"}${draft.id ? `/${draft.id}` : ""}`,
+        `/api/${draft.kind === "page" ? "pages" : "items"}${draft.id ? `/${draft.id}` : ""}`,
         {
           method: draft.id ? "PATCH" : "POST",
           body: JSON.stringify(payload),
@@ -378,7 +374,7 @@ function AdminDashboard() {
       const form = new FormData();
       form.set("file", imageFile);
       form.set("altText", imageAlt);
-      await api("/admin/api/media", { method: "POST", body: form });
+      await api("/api/media", { method: "POST", body: form });
       setImageFile(null);
       setImageAlt("");
       setNotice("Image ajoutée à la médiathèque.");
@@ -396,7 +392,7 @@ function AdminDashboard() {
     setError("");
     setNotice("");
     try {
-      await api(`/admin/api/media/${id}`, { method: "DELETE" });
+      await api(`/api/media/${id}`, { method: "DELETE" });
       setNotice("Image supprimée de la médiathèque.");
       await refresh();
     } catch (cause) {
@@ -426,7 +422,7 @@ function AdminDashboard() {
     setError("");
     setNotice("");
     try {
-      await api("/admin/api/settings", {
+      await api("/api/settings", {
         method: "POST",
         body: JSON.stringify({ key, value }),
       });
@@ -1117,7 +1113,7 @@ function AdminDashboard() {
   );
 }
 
-export default function AdminPage() {
+export default function AdminApp() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [email, setEmail] = useState("");
@@ -1129,7 +1125,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     let active = true;
-    void fetch("/admin/api/auth/session", { credentials: "same-origin" })
+    void fetch("/api/auth/session", { credentials: "same-origin" })
       .then((response) => response.json() as Promise<{ authenticated?: boolean }>)
       .then((result) => {
         if (active) setAuthenticated(result.authenticated === true);
@@ -1151,15 +1147,12 @@ export default function AdminPage() {
     setError("");
     setMessage("");
     try {
-      const response = await fetch(
-        step === "email" ? "/admin/api/auth/request" : "/admin/api/auth/verify",
-        {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(step === "email" ? { email } : { email, code }),
-        },
-      );
+      const response = await fetch(step === "email" ? "/api/auth/request" : "/api/auth/verify", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(step === "email" ? { email } : { email, code }),
+      });
       const result = (await response.json()) as { error?: string; message?: string };
       if (!response.ok) throw new Error(result.error ?? "La demande a échoué.");
       if (step === "email") {
@@ -1176,7 +1169,7 @@ export default function AdminPage() {
   }
 
   async function logout() {
-    await fetch("/admin/api/auth/logout", {
+    await fetch("/api/auth/logout", {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },

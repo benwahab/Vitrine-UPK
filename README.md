@@ -1,8 +1,9 @@
 # Vitrine-UPK — site corporate d'Univers PK
 
-Site vitrine corporate d'Univers PK, indépendant de l'application UPK.
+Site vitrine corporate d'Univers PK et son tableau de bord, indépendants de l'application UPK.
 
 - Vitrine : `https://www.universpk.com`
+- Tableau de bord : `https://admin.universpk.com`
 - Application UPK (existante, non concernée par ce dépôt) : `https://universpk.com`
 
 ## Stack
@@ -10,8 +11,9 @@ Site vitrine corporate d'Univers PK, indépendant de l'application UPK.
 React 19 · React Router 7 (mode framework, `ssr: false`, pages pré-rendues) · Vite 7 ·
 TypeScript strict · Tailwind CSS 4 · **Cloudflare Worker autonome** avec Static Assets.
 
-Le Worker porte le nom `vitrine-upk`. Il sert les pages statiques et exécute uniquement
-`POST /api/contact`. Il ne partage aucune configuration avec le Worker de l'application UPK.
+Le Worker porte le nom `vitrine-upk`. Il sert les pages statiques, le formulaire
+(`POST /api/contact`), les contenus publiés, les médias et le tableau de bord (base D1,
+stockage R2). Il ne partage aucune configuration avec le Worker de l'application UPK.
 
 ## Démarrage
 
@@ -26,6 +28,7 @@ npm run dev            # http://localhost:5173
 | Commande               | Rôle                                                             |
 | ---------------------- | ---------------------------------------------------------------- |
 | `npm run dev`          | Serveur de développement                                         |
+| `npm run dev:admin`    | Interface du tableau de bord seule (sans API)                    |
 | `npm run build`        | Build statique dans `build/client` (+ `404.html`, `sitemap.xml`) |
 | `npm run typecheck`    | Génération des types de routes + `tsc --noEmit`                  |
 | `npm run lint`         | ESLint                                                           |
@@ -40,10 +43,14 @@ npm run dev            # http://localhost:5173
 
 ```text
 functions/api/contact.ts   Logique serveur du formulaire (validation, anti-spam, e-mail)
+functions/api/admin*.ts    API du tableau de bord et connexion par code e-mail
+_admin/index.html          Page d'entrée du tableau de bord
+migrations/                Schéma de la base D1
 public/                    Logo, icônes, robots.txt, _headers, theme-init.js
 src/worker.ts              Entrée du Worker vitrine-upk
 src/components/            Composants d'interface
-src/content/               Contenus éditoriaux (aucun CMS, aucun dashboard)
+src/admin/                 Tableau de bord (admin.universpk.com)
+src/content/               Contenus par défaut du site
 src/lib/                   SEO, validation du formulaire
 src/routes/                Pages
 src/styles/                tokens.css (palette officielle) et app.css (thème Tailwind)
@@ -65,16 +72,15 @@ wrangler.toml               Configuration du Worker et de ses Static Assets
 
 ## État
 
-Le code du Worker indépendant et son routage local sont présents. Aucune publication en
-production ni mutation de domaine n'a été effectuée. Le namespace KV, les secrets du formulaire
-et le raccordement GitHub/Cloudflare restent à configurer. Le domaine `www.universpk.com`
-reste actuellement associé à l'application existante jusqu'à une opération séparée autorisée.
+La vitrine et le tableau de bord sont publiés par la CI à chaque mise à jour de `main`.
+Détail et tâches restantes : [Reprise du projet](docs/AI_HANDOFF.md).
 
 ## Règles du projet
 
 - Branche `main` uniquement.
 - Aucune modification de l'application UPK (`benwahab/UPK`).
 - Aucune redirection entre l'apex et `www`.
-- Aucun dashboard, aucun stockage des messages de contact.
+- Le tableau de bord n'existe que sur `admin.universpk.com` ; aucun chemin `/admin`.
+- Aucun stockage des messages de contact.
 - Aucune information institutionnelle inventée.
 - Aucun déploiement ni changement de domaine sans autorisation explicite.

@@ -2,11 +2,11 @@
 
 ## 1. Périmètre
 
-Le site vitrine est statique, à l'exception de `POST /api/contact`. La surface d'attaque se
-limite donc à :
+Les pages sont statiques. La partie serveur comprend `POST /api/contact`, les contenus et médias
+publics, et le tableau de bord de `admin.universpk.com`. La surface d'attaque comprend :
 
 1. les dépendances JavaScript livrées au navigateur ;
-2. l'endpoint du formulaire ;
+2. l'endpoint du formulaire et l'API du tableau de bord ;
 3. les secrets Cloudflare ;
 4. les en-têtes HTTP.
 
@@ -68,13 +68,24 @@ Aucun CAPTCHA visible n'est affiché tant que Turnstile fonctionne en mode invis
 
 ## 6. Données personnelles
 
-- Aucune base de données, aucun stockage applicatif des messages.
+- Aucun stockage applicatif des messages de contact (la base D1 ne contient que les contenus du
+  site et le journal d'administration).
 - L'adresse IP n'est jamais conservée en clair : seul un hachage salé est stocké, avec une
   expiration d'une heure.
 - Les journaux ne contiennent ni nom, ni e-mail, ni contenu du message : uniquement
   `requestId`, statut HTTP et durée.
 - Le contenu des messages est conservé par la messagerie du destinataire et traité par Cloudflare
   Email Service selon ses conditions de service et de conservation.
+
+## 6 bis. Tableau de bord
+
+- Une seule adresse autorisée ; code à 6 chiffres envoyé par e-mail, valable 5 minutes, usage
+  unique, 5 essais maximum.
+- Demandes de code limitées par IP hachée (5 par 15 minutes) et espacées de 60 secondes.
+- Session de 8 heures dans un cookie `__Host-` (`HttpOnly`, `Secure`, `SameSite=Strict`) ; seul
+  le hachage du jeton est conservé dans KV.
+- Les requêtes de modification exigent l'origine `https://admin.universpk.com`.
+- La durée de conservation du journal `admin_audit_log` reste à définir.
 
 ## 7. En-têtes HTTP (`public/_headers`)
 

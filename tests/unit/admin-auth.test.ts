@@ -30,7 +30,12 @@ function setup() {
   return { env, values, send };
 }
 
-function post(path: string, body: unknown, cookie?: string, origin = "https://admin.universpk.com") {
+function post(
+  path: string,
+  body: unknown,
+  cookie?: string,
+  origin = "https://admin.universpk.com",
+) {
   return new Request("https://admin.universpk.com" + path, {
     method: "POST",
     headers: {
@@ -46,10 +51,7 @@ function post(path: string, body: unknown, cookie?: string, origin = "https://ad
 describe("authentification administrateur par code e-mail", () => {
   it("envoie un code uniquement à l'adresse autorisée et crée une session à usage unique", async () => {
     const { env, send } = setup();
-    const requested = await handleAdminAuth(
-      post("/admin/api/auth/request", { email: ADMIN_EMAIL }),
-      env,
-    );
+    const requested = await handleAdminAuth(post("/api/auth/request", { email: ADMIN_EMAIL }), env);
     expect(requested?.status).toBe(200);
     expect(send).toHaveBeenCalledOnce();
     expect(send.mock.calls[0]?.[0].to).toBe(ADMIN_EMAIL);
@@ -58,7 +60,7 @@ describe("authentification administrateur par code e-mail", () => {
     expect(code).toBeTruthy();
 
     const verified = await handleAdminAuth(
-      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }),
+      post("/api/auth/verify", { email: ADMIN_EMAIL, code }),
       env,
     );
     expect(verified?.status).toBe(200);
@@ -67,13 +69,13 @@ describe("authentification administrateur par code e-mail", () => {
     expect(cookie).toContain("Secure");
     const token = cookie.match(/__Host-universpk_admin=([^;]+)/)?.[1];
     expect(token).toBeTruthy();
-    const sessionRequest = new Request("https://admin.universpk.com/admin/api/auth/session", {
+    const sessionRequest = new Request("https://admin.universpk.com/api/auth/session", {
       headers: { cookie: "__Host-universpk_admin=" + token },
     });
     expect(await readAdminSession(sessionRequest, env)).toEqual({ email: ADMIN_EMAIL });
 
     const replay = await handleAdminAuth(
-      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code }),
+      post("/api/auth/verify", { email: ADMIN_EMAIL, code }),
       env,
     );
     expect(replay?.status).toBe(401);
@@ -81,7 +83,10 @@ describe("authentification administrateur par code e-mail", () => {
 
   it("refuse les requêtes OTP provenant de l'ancien hôte public", async () => {
     const { env, send } = setup();
-    const response = await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }, undefined, "https://www.universpk.com"), env);
+    const response = await handleAdminAuth(
+      post("/api/auth/request", { email: ADMIN_EMAIL }, undefined, "https://www.universpk.com"),
+      env,
+    );
     expect(response?.status).toBe(403);
     expect(send).not.toHaveBeenCalled();
   });
@@ -89,7 +94,7 @@ describe("authentification administrateur par code e-mail", () => {
   it("ne révèle pas si une adresse est autorisée", async () => {
     const { env, send } = setup();
     const response = await handleAdminAuth(
-      post("/admin/api/auth/request", { email: "intrus@example.com" }),
+      post("/api/auth/request", { email: "intrus@example.com" }),
       env,
     );
     expect(response?.status).toBe(200);
@@ -99,9 +104,9 @@ describe("authentification administrateur par code e-mail", () => {
 
   it("refuse un code incorrect", async () => {
     const { env } = setup();
-    await handleAdminAuth(post("/admin/api/auth/request", { email: ADMIN_EMAIL }), env);
+    await handleAdminAuth(post("/api/auth/request", { email: ADMIN_EMAIL }), env);
     const response = await handleAdminAuth(
-      post("/admin/api/auth/verify", { email: ADMIN_EMAIL, code: "000000" }),
+      post("/api/auth/verify", { email: ADMIN_EMAIL, code: "000000" }),
       env,
     );
     expect(response?.status).toBe(401);

@@ -8,7 +8,8 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 `main` uniquement. Il est indépendant de l'application UPK (`benwahab/UPK`), qui n'a **jamais**
 été modifiée.
 
-- Site vitrine : `https://www.universpk.com` (à publier)
+- Site vitrine : `https://www.universpk.com` (publié par la CI)
+- Tableau de bord : `https://admin.universpk.com`
 - Application UPK : `https://universpk.com` (existante, à préserver)
 
 ## 2. Décisions validées
@@ -17,13 +18,12 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 | ------------------------------------------------------------------------------- | -------------------------------- |
 | Stack React + React Router 7 (mode framework, `ssr: false`) + Vite + Tailwind 4 | appliquée                        |
 | Pré-rendu statique de toutes les pages                                          | appliqué                         |
-| Aucun dashboard, aucun espace de connexion, aucune base de données              | appliqué                         |
-| Contenus en fichiers TypeScript dans le dépôt                                   | appliqué                         |
+| Tableau de bord sur `admin.universpk.com`, base D1, médias R2                   | appliqué                         |
+| Contenus par défaut en TypeScript, remplaçables depuis le tableau de bord       | appliqué                         |
 | Palette officielle reprise de `packages/ui/src/tokens.css` d'UPK                | appliqué                         |
 | `bg-action` = `#C4002F` pour les boutons (contraste AA)                         | appliqué                         |
 | Formulaire : Cloudflare Pages Function + Turnstile + honeypot + KV              | appliqué                         |
 | Envoi d'e-mail par API HTTP (Resend ou Brevo)                                   | appliqué (fournisseur à choisir) |
-| Aucune mutation Cloudflare, aucun DNS modifié                                   | respecté                         |
 | Langage visuel sombre (halo orange, pastille de navigation, cartes bento)       | appliqué (24/12/2026)            |
 | Thème sombre par défaut, thème clair conservé via le sélecteur                  | appliqué                         |
 
@@ -110,15 +110,11 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    passer par un sous-ensemble critique en plus du lien, jamais à sa place.
 9. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-10. **Tableau de bord `/admin` autorisé par le propriétaire (25/12/2026).** La branche `main`
-    contient une route `/admin` (gestion des pages, contenus, médias), une base D1
-    (`migrations/0001_admin_content.sql`) et `/api/public/content` qui alimente le site. Le
-    cahier des charges §6 interdisait tout dashboard : le propriétaire a levé cette règle pour
-    pouvoir gérer les informations affichées. Les tables créées sont `site_pages`,
-    `page_translations`, `content_items`, `content_translations`, `media_assets`, `site_settings`
-    et `admin_audit_log` : **aucune table de messages de contact**, le §7.6 (aucun stockage des
-    demandes) reste donc respecté. L'authentification de l'admin et la rétention des données du
-    dashboard restent à documenter dans `docs/SECURITY.md`.
+10. **Tableau de bord (autorisé par le propriétaire le 25/12/2026).** Il vit à la racine de
+    `https://admin.universpk.com` ; le chemin `/admin` a été supprimé le 26/12/2026. Page
+    d'entrée `_admin/index.html`, code `src/admin/`, API `/api/*` de ce seul domaine. Contenus
+    dans la base D1 (`migrations/0001_admin_content.sql`), médias dans R2. Aucune table de
+    messages de contact.
 11. **Incohérences de tokens de l'application UPK** (documentées, non corrigées) :
     `tokens.ts` contient une ancienne valeur verte obsolète, l'authentification utilise un
     orange spécifique. Ces valeurs ne sont pas utilisées par la vitrine.
@@ -144,7 +140,8 @@ avec un fichier `.dev.vars`.
 3. Ne jamais modifier les DNS, les domaines personnalisés ou les ressources Cloudflare sans
    autorisation explicite.
 4. Ne jamais créer de redirection entre `universpk.com` et `www.universpk.com`.
-5. Ne jamais ajouter de dashboard, d'espace de connexion ou de base de données de messages.
+5. Ne jamais ajouter de base de données de messages ; le tableau de bord reste limité à
+   `admin.universpk.com`.
 6. Ne jamais inventer une coordonnée, un client, un partenaire, un chiffre ou une date.
 7. Ne jamais déclarer une fonctionnalité terminée ou un test réussi sans l'avoir exécuté.
 8. Ne jamais exposer un secret dans le JavaScript public ou dans le dépôt.
@@ -158,6 +155,7 @@ avec un fichier `.dev.vars`.
 | Palette             | `src/styles/tokens.css`                                             |
 | Thème Tailwind      | `src/styles/app.css`                                                |
 | Contenus            | `src/content/site.ts`, `src/content/content.ts`                     |
+| Tableau de bord     | `src/admin/`, `_admin/index.html`, `functions/api/admin*.ts`        |
 | SEO                 | `src/lib/seo.ts`                                                    |
 | Formulaire (client) | `src/components/contact-form.tsx`                                   |
 | Validation partagée | `src/lib/contact-validation.ts`                                     |

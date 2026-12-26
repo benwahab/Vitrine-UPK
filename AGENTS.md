@@ -7,7 +7,8 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
 - Dépôt unique : `benwahab/Vitrine-UPK`, branche `main` **exclusivement**. Aucune branche, aucune PR.
 - Ne jamais modifier `benwahab/UPK` (application) : ni code, ni auth, ni base, ni DNS de production.
 - `https://universpk.com` = application UPK. `https://www.universpk.com` = vitrine. Aucune redirection entre les deux.
-- Aucun dashboard, aucun espace de connexion, aucune base de données, aucun stockage des messages de contact.
+- Tableau de bord uniquement à la racine de `https://admin.universpk.com` (aucun chemin `/admin`).
+- Aucun stockage des messages de contact.
 - Ne jamais inventer une information institutionnelle (date, fondateur, téléphone, e-mail, client, chiffre, certification).
 - Ne jamais déclarer un test réussi sans l'avoir exécuté, ni un site publié sans vérification.
 - Toute mutation Cloudflare (DNS, domaine, Worker, Pages) exige une autorisation explicite du propriétaire.
@@ -22,14 +23,16 @@ Mémoire de travail pour toute IA intervenant sur ce dépôt. Complète `docs/AU
   contact mobile 96/100/100/100, CLS 0.
 - Langage visuel refondu le 24/12/2026 (halo orange, pastille de navigation, bento, panneau
   clair, bandeau « lever de soleil »). Thème sombre par défaut. Voir `docs/ARCHITECTURE.md` §5.
-- Phases 7 et 8 (recette sur production, publication) : non démarrées. Aucune mutation
-  Cloudflare n'a été effectuée.
+- La CI publie le Worker `vitrine-upk` à chaque push sur `main`.
+- Tableau de bord (code dans `src/admin/`, API sous `/api/` sur `admin.universpk.com`) : contenus
+  dans la base D1, médias dans R2, mode maintenance, connexion par code e-mail.
 
 ## Commandes
 
 - `npm run dev` — serveur local (5173).
 - `npm run typecheck` / `npm run lint` / `npm test` — contrôles.
-- `npm run build` — build statique + `404.html` + `sitemap.xml`.
+- `npm run build` — vitrine + tableau de bord (`build/client/_admin`) + `404.html` + `sitemap.xml`.
+- `npm run dev:admin` — interface du tableau de bord seule.
 - `npm run e2e` — Playwright (desktop + mobile, axe-core inclus).
 
 ## Pièges constatés

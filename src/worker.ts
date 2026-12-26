@@ -22,14 +22,16 @@ function maintenancePage(request: Request): Response {
     fr: {
       title: "Nous faisons une petite pause !",
       subtitle: "Notre application est temporairement en maintenance.",
-      message: "Nous effectuons quelques améliorations afin de mieux vous accueillir. Merci de votre patience, nous revenons très bientôt.",
+      message:
+        "Nous effectuons quelques améliorations afin de mieux vous accueillir. Merci de votre patience, nous revenons très bientôt.",
       link: "Accéder à notre application",
       note: "Merci de votre compréhension.",
     },
     en: {
       title: "We’ll be back shortly!",
       subtitle: "Our application is temporarily under maintenance.",
-      message: "We’re making a few improvements to serve you better. Thank you for your patience — we’ll be back very soon.",
+      message:
+        "We’re making a few improvements to serve you better. Thank you for your patience — we’ll be back very soon.",
       link: "Open our application",
       note: "Thank you for your understanding.",
     },
@@ -84,6 +86,13 @@ a:hover{filter:brightness(1.05);transform:translateY(-1px)}
   });
 }
 
+function notFound(): Response {
+  return new Response("Not found", {
+    status: 404,
+    headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+  });
+}
+
 async function isMaintenanceEnabled(env: VitrineEnv): Promise<boolean> {
   const setting = await env.CONTENT_DB.prepare(
     "SELECT value_json FROM site_settings WHERE setting_key = ?",
@@ -104,39 +113,27 @@ async function isMaintenanceEnabled(env: VitrineEnv): Promise<boolean> {
  */
 const worker = {
   async fetch(request: Request, env: VitrineEnv): Promise<Response> {
-    let url = new URL(request.url);
+    const url = new URL(request.url);
     const hostname = url.hostname.toLowerCase();
-
-    if (
-      hostname === "www.universpk.com" &&
-      (url.pathname === "/admin" || url.pathname === "/admin/") &&
-      (request.method === "GET" || request.method === "HEAD")
-    ) {
-      const destination = new URL("https://admin.universpk.com/");
-      destination.search = url.search;
-      return Response.redirect(destination, 301);
-    }
 
     if (hostname === "admin.universpk.com") {
       if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) {
-        url = new URL("/admin", url);
-        request = new Request(url, request);
+        return env.ASSETS.fetch(new Request(new URL("/_admin/", url), request));
       }
-      if (url.pathname.startsWith("/admin/api/")) return handleAdminApi(request, env);
+      if (url.pathname.startsWith("/api/")) return handleAdminApi(request, env);
+      if (url.pathname.startsWith("/media/")) return handlePublicMedia(request, env);
       if (
-        url.pathname === "/admin" ||
-        url.pathname.startsWith("/admin/") ||
         url.pathname.startsWith("/assets/") ||
         url.pathname === "/favicon.ico" ||
         url.pathname === "/robots.txt"
-      ) return env.ASSETS.fetch(request);
-      return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+      ) {
+        return env.ASSETS.fetch(request);
+      }
+      return notFound();
     }
 
-    if (url.pathname.startsWith("/admin")) {
-      if (url.pathname.startsWith("/admin/api/")) return handleAdminApi(request, env);
-      return env.ASSETS.fetch(request);
-    }
+    // Le tableau de bord n'existe que sur admin.universpk.com.
+    if (url.pathname === "/_admin" || url.pathname.startsWith("/_admin/")) return notFound();
 
     if (
       url.pathname.startsWith("/assets/") ||

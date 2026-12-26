@@ -11,7 +11,6 @@ export default {
     "/realisations",
     "/actualites",
     "/contact",
-    "/admin",
     "/mentions-legales",
     "/confidentialite",
     "/404",

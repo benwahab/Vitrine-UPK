@@ -2,8 +2,9 @@
 
 ## 1. Principe
 
-Aucun dashboard, aucun CMS. Les contenus sont des fichiers TypeScript typés, versionnés dans
-Git. Une mise à jour de contenu = une modification de fichier + un commit + un déploiement.
+Les contenus par défaut sont des fichiers TypeScript typés, versionnés dans Git. Le tableau de
+bord (`https://admin.universpk.com`) permet de publier des pages, contenus et médias qui les
+complètent ou les remplacent.
 
 ## 2. Où modifier quoi
 

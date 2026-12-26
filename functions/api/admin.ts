@@ -256,7 +256,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
   }
 
   try {
-    if (method === "GET" && path === "/admin/api/maintenance") {
+    if (method === "GET" && path === "/api/maintenance") {
       const setting = await env.CONTENT_DB.prepare(
         "SELECT value_json FROM site_settings WHERE setting_key = ?",
       )
@@ -271,7 +271,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       return json({ enabled });
     }
 
-    if (method === "POST" && path === "/admin/api/maintenance") {
+    if (method === "POST" && path === "/api/maintenance") {
       const body = await readJson(request);
       if (!body || typeof body.enabled !== "boolean") {
         return json({ error: "État de maintenance invalide." }, 400);
@@ -285,7 +285,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       return json({ enabled: body.enabled });
     }
 
-    if (method === "GET" && path === "/admin/api/content") {
+    if (method === "GET" && path === "/api/content") {
       const [pages, items, settings, media] = await Promise.all([
         env.CONTENT_DB.prepare(
           "SELECT p.id, p.slug, p.status, p.sort_order AS sortOrder, p.updated_at AS updatedAt, (SELECT COUNT(*) FROM page_translations t WHERE t.page_id=p.id) AS translationCount FROM site_pages p ORDER BY p.sort_order, p.slug",
@@ -308,7 +308,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       });
     }
 
-    if (method === "GET" && /^\/admin\/api\/(pages|items)\/[a-f0-9-]+$/.test(path)) {
+    if (method === "GET" && /^\/api\/(pages|items)\/[a-f0-9-]+$/.test(path)) {
       const parts = path.split("/");
       const kind = parts[3];
       const id = parts[4];
@@ -336,14 +336,14 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       return json({ item, translations: translations.results });
     }
 
-    if (method === "POST" && path === "/admin/api/pages") return savePage(request, env, actor);
-    if (method === "POST" && path === "/admin/api/items") return saveItem(request, env, actor);
-    const pageMatch = path.match(/^\/admin\/api\/pages\/([a-f0-9-]+)$/);
+    if (method === "POST" && path === "/api/pages") return savePage(request, env, actor);
+    if (method === "POST" && path === "/api/items") return saveItem(request, env, actor);
+    const pageMatch = path.match(/^\/api\/pages\/([a-f0-9-]+)$/);
     if (method === "PATCH" && pageMatch) return savePage(request, env, actor, pageMatch[1]);
-    const itemMatch = path.match(/^\/admin\/api\/items\/([a-f0-9-]+)$/);
+    const itemMatch = path.match(/^\/api\/items\/([a-f0-9-]+)$/);
     if (method === "PATCH" && itemMatch) return saveItem(request, env, actor, itemMatch[1]);
 
-    const mediaMatch = path.match(/^\/admin\/api\/media\/([a-f0-9-]{36})$/);
+    const mediaMatch = path.match(/^\/api\/media\/([a-f0-9-]{36})$/);
     if (method === "DELETE" && mediaMatch) {
       const media = await env.CONTENT_DB.prepare("SELECT object_key FROM media_assets WHERE id = ?")
         .bind(mediaMatch[1])
@@ -357,7 +357,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       return json({ deleted: true });
     }
 
-    if (method === "POST" && path === "/admin/api/media") {
+    if (method === "POST" && path === "/api/media") {
       const form = await request.formData();
       const file = form.get("file");
       const altText = text(form.get("altText"), 500);
@@ -389,7 +389,7 @@ export async function handleAdminApi(request: Request, env: AdminEnv): Promise<R
       return json({ id, objectKey, url: `/media/${id}`, filename: file.name, altText }, 201);
     }
 
-    if (method === "POST" && path === "/admin/api/settings") {
+    if (method === "POST" && path === "/api/settings") {
       const body = await readJson(request);
       if (
         !body ||

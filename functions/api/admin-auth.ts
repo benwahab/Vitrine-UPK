@@ -105,12 +105,12 @@ export async function handleAdminAuth(
   const path = new URL(request.url).pathname.replace(/\/$/, "");
   const method = request.method.toUpperCase();
 
-  if (path === "/admin/api/auth/session" && method === "GET") {
+  if (path === "/api/auth/session" && method === "GET") {
     const session = await readAdminSession(request, env);
     return json({ authenticated: Boolean(session), email: session?.email ?? null });
   }
 
-  if (path === "/admin/api/auth/request" && method === "POST") {
+  if (path === "/api/auth/request" && method === "POST") {
     if (!originAllowed(request)) return json({ error: "Origine non autorisée." }, 403);
     const body = parseBody(await request.json().catch(() => null));
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -138,7 +138,9 @@ export async function handleAdminAuth(
             '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden">',
             '<tr><td style="padding:28px 32px;background:#142b4a;color:#fff"><div style="font-size:13px;letter-spacing:1.5px;font-weight:700">UNIVERS PK</div><div style="font-size:24px;font-weight:700;margin-top:12px">Code de connexion</div><div style="font-size:14px;margin-top:8px;color:#dbe5f1">Accès sécurisé à votre espace d’administration</div></td></tr>',
             '<tr><td style="padding:32px"><p style="font-size:15px;line-height:1.7">Bonjour,</p><p style="font-size:15px;line-height:1.7">Utilisez le code ci-dessous pour vous connecter :</p>',
-            '<div style="padding:22px 16px;background:#f1f5f9;border:1px solid #dce4ee;border-radius:12px;text-align:center"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;font-weight:700;margin-bottom:10px">Votre code à usage unique</div><div style="font-size:34px;line-height:1.3;font-weight:700;letter-spacing:9px;color:#142b4a">' + code + '</div></div>',
+            '<div style="padding:22px 16px;background:#f1f5f9;border:1px solid #dce4ee;border-radius:12px;text-align:center"><div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#64748b;font-weight:700;margin-bottom:10px">Votre code à usage unique</div><div style="font-size:34px;line-height:1.3;font-weight:700;letter-spacing:9px;color:#142b4a">' +
+              code +
+              "</div></div>",
             '<p style="font-size:14px;line-height:1.7;color:#475569;margin-top:22px"><strong>Validité :</strong> 5 minutes. Ce code ne peut être utilisé qu’une seule fois.</p><p style="font-size:13px;line-height:1.7;color:#64748b">Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail. Ne communiquez ce code à personne.</p></td></tr>',
             '<tr><td style="padding:18px 32px;background:#f8fafc;border-top:1px solid #e8edf3;font-size:12px;color:#94a3b8">© Univers PK — Message automatique, merci de ne pas répondre.</td></tr></table></body></html>',
           ].join("");
@@ -165,7 +167,7 @@ export async function handleAdminAuth(
     });
   }
 
-  if (path === "/admin/api/auth/verify" && method === "POST") {
+  if (path === "/api/auth/verify" && method === "POST") {
     if (!originAllowed(request)) return json({ error: "Origine non autorisée." }, 403);
     const body = parseBody(await request.json().catch(() => null));
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -202,7 +204,7 @@ export async function handleAdminAuth(
     return json({ ok: true }, 200, { "Set-Cookie": sessionCookie(token, SESSION_TTL) });
   }
 
-  if (path === "/admin/api/auth/logout" && method === "POST") {
+  if (path === "/api/auth/logout" && method === "POST") {
     if (!originAllowed(request)) return json({ error: "Origine non autorisée." }, 403);
     const token = cookieValue(request);
     if (token && /^[a-f0-9]{64}$/.test(token))
@@ -210,6 +212,6 @@ export async function handleAdminAuth(
     return json({ ok: true }, 200, { "Set-Cookie": sessionCookie("", 0) });
   }
 
-  if (path.startsWith("/admin/api/auth/")) return json({ error: "Route introuvable." }, 404);
+  if (path.startsWith("/api/auth/")) return json({ error: "Route introuvable." }, 404);
   return null;
 }

@@ -46,7 +46,7 @@ jobs:
 
       - name: Format
         run: |
-          npx prettier --write functions/api/admin-auth.ts functions/api/admin.ts src/routes/admin.tsx src/worker.ts tests/unit/admin-auth.test.ts tests/unit/worker.test.ts
+          npx prettier --write functions/api/admin-auth.ts functions/api/admin.ts src/admin/admin-app.tsx src/worker.ts tests/unit/admin-auth.test.ts tests/unit/worker.test.ts
           npm run format:check
 
       - name: Tests unitaires
@@ -62,7 +62,7 @@ jobs:
         run: |
           test -f build/client/sitemap.xml
           test -f build/client/404.html
-          test -f build/client/admin/index.html
+          test -f build/client/_admin/index.html
           grep -q "https://www.universpk.com/" build/client/sitemap.xml
           grep -q "'sha256-" build/client/_headers
           echo "empreintes inline présentes : $(grep -o "sha256-" build/client/_headers | wc -l)"

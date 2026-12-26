@@ -1,7 +1,6 @@
 # Déploiement — site vitrine Univers PK
 
-> Aucune publication en production ni mutation de domaine n'a été effectuée.
-> La cible du dépôt est le Worker Cloudflare indépendant nommé vitrine-upk.
+> La CI publie le Worker `vitrine-upk` à chaque push sur `main`, après les contrôles et les tests.
 
 ## 1. Cibles impératives
 
@@ -11,24 +10,16 @@
 | Branche               | main uniquement                    |
 | Worker vitrine        | vitrine-upk                        |
 | Site vitrine          | https://www.universpk.com          |
+| Tableau de bord       | https://admin.universpk.com        |
 | Application existante | https://universpk.com → Worker upk |
 
 Ne jamais modifier le Worker upk ni l'association de l'apex universpk.com.
 
-## 2. Domaine : précaution obligatoire
+## 2. Domaines
 
-www.universpk.com et universpk.com sont actuellement associés au Worker existant upk.
-Déplacer www vers vitrine-upk est une mutation de production.
-
-Avant ce transfert :
-
-1. relire les domaines personnalisés et routes du Worker upk ;
-2. consigner l'état permettant un retour arrière ;
-3. vérifier la vitrine sur son URL workers.dev ;
-4. obtenir l'autorisation explicite pour déplacer uniquement www ;
-5. confirmer que l'apex reste attaché à upk.
-
-Aucune redirection entre l'apex et www ne doit être créée.
+`www.universpk.com` et `admin.universpk.com` servent le Worker `vitrine-upk` ; `universpk.com`
+reste sur le Worker `upk`. Ne modifier aucun domaine sans autorisation explicite. Aucune
+redirection entre l'apex et `www`.
 
 ## 3. Build et contrôles
 
@@ -45,9 +36,9 @@ Le build produit les pages pré-rendues dans build/client, avec 404.html et site
 
 ## 4. Configuration du Worker
 
-wrangler.toml définit le nom vitrine-upk, l'entrée src/worker.ts et les Static Assets
-servis depuis build/client. Le Worker route /api/contact vers la fonction serveur et
-transmet les autres requêtes au binding ASSETS.
+wrangler.toml définit le nom vitrine-upk, l'entrée src/worker.ts, les Static Assets de
+build/client, le KV `RATE_LIMIT`, la base D1 `CONTENT_DB` et le bucket R2 `MEDIA_BUCKET`.
+Le build produit aussi le tableau de bord dans build/client/_admin.
 
 Prévisualisation locale :
 
@@ -56,30 +47,10 @@ npm run build
 npx wrangler dev
 \`\`\`
 
-Déploiement, uniquement après autorisation explicite :
+## 5. Déploiement continu
 
-\`\`\`bash
-npm run build
-npx wrangler deploy
-\`\`\`
-
-Le Worker doit d'abord être testé sur workers.dev. Aucun domaine personnalisé ne doit être
-raccordé avant la vérification.
-
-## 5. Connexion GitHub / déploiement continu
-
-La cible souhaitée est benwahab/Vitrine-UPK, branche main, Worker vitrine-upk.
-
-| Paramètre      | Valeur                  |
-| -------------- | ----------------------- |
-| Repository     | benwahab/Vitrine-UPK    |
-| Branch         | main                    |
-| Build command  | npm ci && npm run build |
-| Deploy command | npx wrangler deploy     |
-| Worker         | vitrine-upk             |
-
-La connexion Workers Builds et le jeton dédié doivent être vérifiés. Ne pas réutiliser le
-jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré.
+Le job `deploy` de `.github/workflows/ci.yml` lance `wrangler deploy` à chaque push sur `main`,
+si le secret GitHub `CLOUDFLARE_API_TOKEN` est présent. Un push vaut donc mise en production.
 
 ## 6. Secrets, variables et KV
 
@@ -94,14 +65,7 @@ jeton d'un autre projet. Le déploiement automatique n'est pas encore configuré
 | ALLOWED_ORIGINS         | variable          | https://www.universpk.com      |
 | VITE_TURNSTILE_SITE_KEY | variable de build | Clé publique Turnstile         |
 
-Créer un namespace KV dédié à la vitrine, sans réutiliser celui d'un autre projet :
-
-\`\`\`bash
-npx wrangler kv namespace create VITRINE_UPK_RATE_LIMIT
-\`\`\`
-
-Renseigner son identifiant dans wrangler.toml sous [[kv_namespaces]] avec le binding
-RATE_LIMIT. Tant que KV ou le sel manque, l'API renvoie 503 et n'envoie aucun message.
+Sans le namespace KV `RATE_LIMIT` ou le sel, l'API de contact renvoie 503 et n'envoie rien.
 
 L'envoi utilise le binding natif Cloudflare Email Service `EMAIL`, déclaré dans
 `wrangler.toml` avec `[[send_email]]`. Aucun fournisseur tiers ni clé API d'e-mail n'est
@@ -109,45 +73,12 @@ utilisé. Le domaine `universpk.com` est déjà activé pour Email Sending et so
 est `ready`. Le destinataire et l'expéditeur validés sont configurés dans `[vars]`.
 Aucun secret ne doit être copié dans le dépôt.
 
-## 7. Domaine personnalisé
+## 7. Vérifications après publication
 
-Cette étape requiert une autorisation explicite.
+Contrôler la vitrine sur `www`, le tableau de bord sur `admin` (réception du code e-mail,
+connexion, enregistrement), l'application sur l'apex, les certificats HTTPS, le sitemap, la
+page 404 et l'envoi réel du formulaire.
 
-1. Vérifier vitrine-upk sur workers.dev.
-2. Vérifier que upk sert toujours l'apex.
-3. Retirer uniquement www.universpk.com du Worker upk.
-4. Associer www.universpk.com au Worker vitrine-upk.
-5. Vérifier DNS, HTTPS, contenu et formulaire.
-6. Confirmer que universpk.com sert toujours l'application UPK.
+## 8. Retour arrière
 
-Ne jamais supprimer ni modifier l'association de universpk.com.
-
-## 8. Vérifications après raccordement
-
-\`\`\`bash
-curl -sI https://www.universpk.com
-curl -sI https://universpk.com
-\`\`\`
-
-Contrôler la vitrine sur www, l'application sur l'apex, les certificats HTTPS, l'absence de
-redirection entre les domaines, le sitemap, robots.txt, le statut 404, les en-têtes de
-sécurité et l'envoi réel d'un e-mail. Effectuer aussi un test mobile Android.
-
-## 9. Retour arrière
-
-En cas de problème après le transfert de www :
-
-1. retirer www.universpk.com du Worker vitrine-upk ;
-2. réassocier uniquement www au Worker upk selon l'état consigné avant l'opération ;
-3. vérifier l'application sur www et sur l'apex ;
-4. conserver le Worker vitrine et son dépôt.
-
-## 10. État actuel
-
-- Entrée Worker et configuration Static Assets : ajoutées au dépôt.
-- Worker placeholder créé antérieurement : nom Cloudflare à harmoniser avec vitrine-upk.
-- Connexion GitHub Workers Builds : non confirmée.
-- Namespace KV dédié et secrets : à configurer.
-- Domaine www : toujours associé à l'ancien Worker upk.
-- Apex universpk.com : doit rester sur l'application UPK.
-- Aucun déploiement de la vitrine ni changement DNS effectué.
+Annuler le commit sur `main` (`git revert`) puis pousser : la CI republie la version précédente.

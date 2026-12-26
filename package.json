@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/postbuild.mjs",
+    "build": "react-router build && vite build -c vite.admin.config.ts && node scripts/postbuild.mjs",
+    "dev:admin": "vite -c vite.admin.config.ts --open /_admin/",
     "preview": "vite preview",
     "typecheck": "react-router typegen && tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",

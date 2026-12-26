@@ -7,20 +7,21 @@
 - `https://www.universpk.com` sert la vitrine. `https://universpk.com` continue de servir
   l'application UPK. Aucune redirection n'est créée entre les deux.
 - Un Worker Cloudflare dédié nommé `vitrine-upk` sert le site et son endpoint de contact.
-- Aucun dashboard, aucun espace de connexion, aucune base de données applicative.
-- Les contenus vivent dans le dépôt, sous forme de fichiers TypeScript typés.
+- `https://admin.universpk.com` sert le tableau de bord, par le même Worker.
+- Les contenus par défaut sont en TypeScript ; le tableau de bord peut les remplacer (base D1,
+  médias R2).
 
 ## 2. Stack retenue
 
-| Choix                                               | Version | Rôle                                                        |
-| --------------------------------------------------- | ------- | ----------------------------------------------------------- |
-| React + React Router (mode framework, `ssr: false`) | 7.18.x  | Pages pré-rendues en HTML au build.                         |
-| TypeScript strict                                   | 5.9.x   | Vérification statique stricte.                              |
-| Vite                                                | 7.3.x   | Build dans `build/client`.                                  |
-| Tailwind CSS                                        | 4.2.x   | Design system et jetons de thème.                           |
-| Vitest + Testing Library                            | 5.1.x   | Tests unitaires du validateur, de l'API et du Worker.       |
-| Playwright + axe-core                               | 1.66.x  | Parcours utilisateurs, responsive et accessibilité.         |
-| Cloudflare Workers + Static Assets                  | —       | Sert les fichiers statiques et exécute `POST /api/contact`. |
+| Choix                                               | Version | Rôle                                                  |
+| --------------------------------------------------- | ------- | ----------------------------------------------------- |
+| React + React Router (mode framework, `ssr: false`) | 7.18.x  | Pages pré-rendues en HTML au build.                   |
+| TypeScript strict                                   | 5.9.x   | Vérification statique stricte.                        |
+| Vite                                                | 7.3.x   | Build dans `build/client`.                            |
+| Tailwind CSS                                        | 4.2.x   | Design system et jetons de thème.                     |
+| Vitest + Testing Library                            | 5.1.x   | Tests unitaires du validateur, de l'API et du Worker. |
+| Playwright + axe-core                               | 1.66.x  | Parcours utilisateurs, responsive et accessibilité.   |
+| Cloudflare Workers + Static Assets                  | —       | Sert les fichiers statiques et exécute les API.       |
 
 Le monorepo de l'application UPK n'est pas reproduit : il n'y a qu'une application, un
 `package.json` et une sortie de build.
@@ -30,10 +31,14 @@ Le monorepo de l'application UPK n'est pas reproduit : il n'y a qu'une applicati
 ```text
 Vitrine-UPK/
 ├── functions/api/contact.ts     Logique POST /api/contact (validation, anti-spam, e-mail)
+├── functions/api/admin*.ts      API du tableau de bord et connexion par code
+├── _admin/index.html            Page d'entrée du tableau de bord
+├── migrations/                  Schéma D1
 ├── public/                      Logo, icônes, robots.txt, _headers, theme-init.js
 ├── scripts/postbuild.mjs        Génère 404.html et sitemap.xml après le build
 ├── src/
 │   ├── worker.ts                Entrée du Worker Cloudflare vitrine-upk
+│   ├── admin/                   Tableau de bord
 │   ├── components/              Composants d'interface réutilisables
 │   ├── content/                 Contenus éditoriaux versionnés dans Git
 │   ├── layouts/                  Structure commune du site
@@ -151,25 +156,25 @@ Les durées et la courbe sont centralisées dans `src/styles/tokens.css`
 ## 6. Routage du Worker
 
 ```text
-Requête entrante
-  └─ Worker src/worker.ts
-       ├─ /api/contact
-       │    └─ handleContact() dans functions/api/contact.ts
-       │         1. contrôle de l'origine et du type/taille du corps
-       │         2. honeypot
-       │         3. limitation KV (5 envois/heure/IP hachée)
-       │         4. vérification Turnstile
-       │         5. validation serveur
-       │         6. envoi e-mail via le binding natif Cloudflare Email Service (`EMAIL`)
-       └─ toutes les autres routes
-            └─ binding ASSETS → build/client
+admin.universpk.com
+  ├─ /                 page du tableau de bord (build/client/_admin)
+  ├─ /api/*            API du tableau de bord (connexion, contenus, médias, maintenance)
+  ├─ /media/*          aperçu des médias
+  ├─ /assets/*, /robots.txt, /favicon.ico
+  └─ autres chemins    404 (pour ceux qui passent par le Worker)
+
+www.universpk.com
+  ├─ /api/public/content   contenus publiés (D1)
+  ├─ /api/contact          formulaire (origine, honeypot, KV, Turnstile, e-mail)
+  ├─ /media/*              médias (R2)
+  ├─ /_admin*              404
+  └─ autres chemins        binding ASSETS
 ```
 
-Le Worker ne sert pas l'application UPK. Il n'a qu'un endpoint dynamique et des fichiers
-statiques. Aucun message n'est écrit dans une base ou un fichier ; les journaux ne contiennent
-que l'identifiant de requête, le statut et la durée.
-
-Le navigateur n'affiche un succès qu'après une réponse positive de l'envoi serveur.
+Seuls les chemins de `run_worker_first` (`wrangler.toml`) passent d'abord par le Worker ; les
+autres fichiers statiques sont servis directement. Le mode maintenance s'applique donc à
+l'accueil, aux API et aux médias de la vitrine, pas aux pages internes servies directement.
+Aucun message de contact n'est écrit dans une base.
 
 ## 7. Variables et secrets
 
@@ -183,8 +188,7 @@ configurés dans le Worker Cloudflare, jamais dans le dépôt.
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | Pré-rendu statique        | Aucun serveur Node à maintenir, temps de réponse minimal, SEO complet.             |
 | Worker avec Static Assets | Un seul Worker dédié sert le site et le formulaire ; pas de projet Pages distinct. |
-| Pas de CMS ni dashboard   | Les contenus sont versionnés dans Git, conformément au cahier des charges.         |
-| Un seul endpoint serveur  | Le formulaire est la seule fonctionnalité nécessitant du code serveur.             |
+| Tableau de bord séparé    | Build Vite distinct, servi à la racine de `admin.universpk.com`.                   |
 | Turnstile + honeypot + KV | Protection anti-abus sans CAPTCHA intrusif en usage normal.                        |
 | Cloudflare Email Service  | Binding natif `EMAIL`, sans fournisseur tiers ni clé API e-mail.                   |
 
