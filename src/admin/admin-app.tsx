@@ -1219,7 +1219,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
             </div>
           )}
         </section>
-      </div>
+          </main>
       {previewOpen && draft ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
@@ -1271,8 +1271,6 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
           </div>
         </div>
       ) : null}
-    </section>
-          </main>
         </div>
       </div>
 
