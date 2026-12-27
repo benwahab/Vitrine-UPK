@@ -11,19 +11,17 @@ npm run build        # build de production + postbuild
 npm run e2e          # Playwright (desktop + mobile)
 ```
 
-## 2. Résultats mesurés (23 décembre 2026)
+## 2. Dernière exécution CI vérifiée (27 décembre 2026)
 
-| Contrôle               | Résultat                                                                  |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `npm run typecheck`    | OK — aucune erreur TypeScript                                             |
-| `npm run lint`         | OK — 0 erreur                                                             |
-| `npm run format:check` | OK                                                                        |
-| `npm test`             | **30 tests réussis** (3 fichiers)                                         |
-| `npm run build`        | OK — 10 pages pré-rendues, `404.html` et `sitemap.xml` générés            |
-| `npm run e2e`          | **26 tests réussis**, 2 ignorés (tests réservés à un profil) sur Chromium |
+L'exécution GitHub Actions `52153174012`, associée au commit
+`bcaa23fb0a99122b5fb72399ec589a2a8b006ae41bfb9ecae7a89386603ab16f`, est terminée avec
+succès. Les trois jobs ont réussi : qualité/tests/build, parcours Playwright et déploiement
+Cloudflare. Les étapes TypeScript, ESLint, format, tests unitaires, build, préparation Worker
+(`wrangler deploy --dry-run`), Playwright et déploiement sont toutes marquées réussies.
 
-Ces valeurs correspondent à des exécutions réelles sur la machine de développement. Elles
-doivent être reconduites après toute modification.
+Cette vérification confirme le résultat de cette exécution précise ; elle ne remplace pas une
+nouvelle exécution après les changements suivants et ne prouve pas les scénarios manuels de
+production listés ci-dessous.
 
 ## 3. Tests unitaires (`tests/unit/`)
 
@@ -77,6 +75,21 @@ Profils : `desktop` (Chrome 1440×900) et `mobile` (Pixel 7).
 - accessibilité : axe-core (WCAG 2.0/2.1 A et AA) sur `/` et `/contact`, en thème clair et en
   thème sombre → **aucune violation**.
 
+### Couverture actuelle de l'administration
+
+Le test E2E d'administration dans `tests/e2e/site.spec.ts` vérifie le parcours OTP avec des
+réponses API simulées, l'absence d'accès avant authentification, l'affichage du titre du
+tableau de bord et la présence du bouton de déconnexion. Les tests unitaires
+`tests/unit/admin-auth.test.ts` couvrent l'envoi OTP à l'adresse autorisée, le refus de
+l'ancien hôte public, la non-divulgation de l'existence d'une adresse autorisée, le refus d'un
+code incorrect et l'usage unique du code.
+
+**Limite connue :** les tests automatisés ne couvrent pas encore les opérations CMS de bout en
+bout (création, édition, publication, persistance après rechargement), la gestion réelle des
+médias, les réglages, le mode maintenance ni le parcours responsive complet du dashboard.
+Le test OTP simulé ne valide pas la réception d'un véritable e-mail ni l'authentification en
+production.
+
 ## 5. Tests manuels à effectuer avant mise en production
 
 Non automatisables ou dépendants de la production :
@@ -98,8 +111,9 @@ Non automatisables ou dépendants de la production :
 
 ## 6. Résultats Lighthouse
 
-Mesures réelles, Lighthouse 12, sur le build de production servi en local
-(`npx serve build/client`), Chromium fourni par Playwright.
+Mesures historiques Lighthouse 12, sur le build de production servi en local
+(`npx serve build/client`), Chromium fourni par Playwright. Ces résultats sont datés et ne
+doivent pas être présentés comme une mesure actuelle du site publié.
 
 Dernière campagne (24 décembre 2026, après la refonte du langage visuel) :
 
@@ -112,7 +126,7 @@ Les 96 en bonnes pratiques correspondent au seul audit resté en échec : un 404
 `/api/public/content`, normal en prévisualisation statique (`npx serve build/client`) puisque
 l'API est servie par le Worker.
 
-Mesure sur le domaine publié (`https://www.universpk.com`, 25 décembre 2026) :
+Mesure historique sur le domaine publié (`https://www.universpk.com`, 25 décembre 2026) :
 
 | Page | Profil  | Performance | Accessibilité | Bonnes pratiques | SEO |
 | ---- | ------- | ----------: | ------------: | ---------------: | --: |
@@ -139,8 +153,8 @@ Limites de ces mesures :
 - elles portent sur un serveur local, sans le cache CDN de Cloudflare : les règles de
   `public/_headers` (cache long sur `/assets/*`) ne s'appliquent pas ici, donc la performance
   réelle en production devrait être au moins égale ;
-- elles ne remplacent pas une mesure sur `https://www.universpk.com` après publication, qui
-  reste à faire (voir `docs/AI_HANDOFF.md`, tâche 7) ;
+- elles ne remplacent pas une nouvelle mesure sur `https://www.universpk.com` après la
+  publication du 27 décembre 2026 ; cette campagne reste à faire ;
 - la latence réseau est simulée par Lighthouse, elle n'est pas mesurée depuis le Niger.
 
 ## 6 bis. Mouvement
