@@ -46,19 +46,28 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 - **Phase 6 — SEO/performance (partiel)** : métadonnées, canonique, Open Graph, sitemap,
   robots, image de partage, police unique, cache long.
 
-## 4. Tâches restantes
+## 4. État opérationnel vérifié — 27 décembre 2026
 
-| #   | Tâche                                                                            | Bloqué par                 |
-| --- | -------------------------------------------------------------------------------- | -------------------------- |
-| 1   | Fournir les coordonnées officielles (téléphone, WhatsApp, adresse, e-mail dédié) | propriétaire               |
-| 2   | Fournir l'identité légale (raison sociale, RCCM/NIF, siège, représentant)        | propriétaire               |
-| 3   | Configurer les secrets Turnstile et le sel anti-abus du Worker                   | propriétaire               |
-| 5   | Associer `www.universpk.com` au Worker vitrine-upk                               | **autorisation explicite** |
-| 6   | Tests réels du formulaire (ordinateur, Android, iPhone)                          | tâche 3                    |
-| 7   | Mesurer Lighthouse sur la version publiée                                        | tâche 5                    |
-| 8   | Données structurées `Organization` (après coordonnées)                           | tâche 1                    |
-| 9   | Compléter mentions légales et politique de confidentialité                       | tâches 1 et 2              |
-| 10  | Publier une première actualité                                                   | propriétaire               |
+- Dépôt et branche : `benwahab/Vitrine-UPK`, `main` uniquement.
+- Dernier commit vérifié au moment de cette mise à jour : `bcaa23fb0a99122b5fb72399ec589a2a8b006ae41bfb9ecae7a89386603ab16f`.
+- CI GitHub Actions : exécution `52153174012` terminée avec succès. Les jobs qualité/tests/build, Playwright et déploiement Cloudflare sont tous au vert.
+- Worker déployé : `vitrine-upk`. La version observée est active à 100 %.
+- Domaines personnalisés observés actifs : `www.universpk.com` et `admin.universpk.com`.
+- Ressources liées observées : assets, D1 `vitrine-upk-content`, KV `VITRINE_UPK_RATE_LIMIT`, R2 `vitrine-upk-media` et binding d'envoi d'e-mail Cloudflare.
+- L'application `https://universpk.com` reste un projet distinct : ne pas modifier son dépôt, son Worker ni ses ressources.
+
+### Travaux encore à réaliser ou à confirmer
+
+1. Compléter les coordonnées officielles et l'identité légale uniquement après réception des informations du propriétaire.
+2. Confirmer les secrets et variables de protection du formulaire dans l'environnement de production, sans jamais afficher leurs valeurs.
+3. Effectuer un envoi réel du formulaire et vérifier la réception dans la boîte cible.
+4. Renforcer les tests automatisés du CMS : création, modification, publication, persistance, bibliothèque média, réglages et affichage mobile. Le test E2E d'administration actuel couvre principalement l'accès OTP et l'ouverture du tableau de bord avec API simulée ; il ne prouve pas le fonctionnement réel du CMS.
+5. Refaire une mesure Lighthouse sur les domaines publiés. Les chiffres historiques ci-dessous ne sont pas une mesure du 27 décembre.
+6. Finaliser les mentions légales et la politique de confidentialité après validation des informations légales.
+7. Ajouter les données structurées Organization lorsque les informations officielles nécessaires seront disponibles.
+8. Publier une actualité uniquement lorsque son contenu aura été fourni et validé par le propriétaire.
+
+Les domaines et ressources ci-dessus ont été lus en mode vérification. Toute modification DNS, de domaine personnalisé, de binding ou de ressource Cloudflare reste soumise à autorisation explicite.
 
 ## 4 bis. Conventions de style à respecter
 
@@ -76,7 +85,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
 
 ## 5. Problèmes connus
 
-1. **Répartition des domaines vérifiée le 25 décembre 2026** : `https://universpk.com` renvoie
+1. **Répartition des domaines vérifiée le 27 décembre 2026** : `https://universpk.com` renvoie
    un 307 interne vers `/fr` et sert l'application UPK (« UPK — Votre guide local ») ;
    `https://www.universpk.com` sert la vitrine (Worker `vitrine-upk`, déployé par la CI). Aucune
    redirection croisée n'a été observée. Toute modification de cette répartition (DNS, route de
@@ -86,7 +95,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    503 : c'est volontaire (échec explicite plutôt que faux succès). Cloudflare Email Sending
    est activé pour `universpk.com`, et les enregistrements DNS du sous-domaine d'envoi sont
    au statut `ready`.
-3. **Configuration Worker à finaliser** : l'entrée src/worker.ts et wrangler.toml ciblent vitrine-upk ; le Worker Cloudflare placeholder existant s'appelle encore upk-vitrine. Le raccordement Workers Builds, le KV dédié et les secrets ne sont pas encore configurés.
+3. **Configuration Worker** : l'entrée `src/worker.ts` et `wrangler.toml` ciblent `vitrine-upk`. Le Worker déployé observé sur Cloudflare porte ce nom ; ses domaines personnalisés et bindings sont visibles dans le diagramme Cloudflare. Ne pas réutiliser les anciennes notes indiquant un Worker placeholder `upk-vitrine`. Les valeurs des secrets ne sont pas lisibles par cet audit et ne doivent pas être supposées configurées sur la seule base de l'existence du Worker.
 4. **Mentions légales incomplètes** : la page est en `noindex` et affiche un encadré « à
    confirmer ».
 5. **La CI publie automatiquement.** Le job `deploy` de `.github/workflows/ci.yml` lance
@@ -110,7 +119,7 @@ Le site vitrine corporate d'Univers PK est développé dans `benwahab/Vitrine-UP
    passer par un sous-ensemble critique en plus du lien, jamais à sa place.
 9. **Postinstall esbuild/workerd bloqué par npm** dans l'environnement de développement
    (`npm install-scripts approve esbuild workerd` si `wrangler dev` est nécessaire).
-10. **Tableau de bord (autorisé par le propriétaire le 25/12/2026).** Il vit à la racine de
+10. **Tableau de bord.** Il vit à la racine de
     `https://admin.universpk.com` ; le chemin `/admin` a été supprimé le 26/12/2026. Page
     d'entrée `_admin/index.html`, code `src/admin/`, API `/api/*` de ce seul domaine. Contenus
     dans la base D1 (`migrations/0001_admin_content.sql`), médias dans R2. Aucune table de
@@ -146,7 +155,7 @@ avec un fichier `.dev.vars`.
 7. Ne jamais déclarer une fonctionnalité terminée ou un test réussi sans l'avoir exécuté.
 8. Ne jamais exposer un secret dans le JavaScript public ou dans le dépôt.
 9. Ne jamais supprimer un fichier de contenu sans justification écrite.
-10. Ne jamais publier en production sans validation du propriétaire.
+10. Toute publication sur `main` déclenche la CI et peut déployer en production ; demander l'accord du propriétaire avant le push.
 
 ## 8. Points d'entrée du code
 
