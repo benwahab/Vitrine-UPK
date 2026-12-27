@@ -108,7 +108,7 @@ function AdminDashboard() {
     media: [],
     settings: [],
   });
-  const [activeTab, setActiveTab] = useState<"pages" | ItemType | "media" | "settings">("pages");
+  const [activeTab, setActiveTab] = useState<"overview" | "pages" | ItemType | "media" | "settings">("overview");
   const [settingKey, setSettingKey] = useState("");
   const [settingValue, setSettingValue] = useState("{}");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -175,7 +175,7 @@ function AdminDashboard() {
   }, [refresh]);
 
   const entries = useMemo(() => {
-    if (activeTab === "media" || activeTab === "settings") return [];
+    if (activeTab === "overview" || activeTab === "media" || activeTab === "settings") return [];
     const source =
       activeTab === "pages" ? data.pages : data.items.filter((item) => item.type === activeTab);
     return statusFilter === "all"
@@ -455,7 +455,7 @@ function AdminDashboard() {
   function startNew() {
     const kind: Kind = activeTab === "pages" ? "page" : "item";
     const type: ItemType =
-      activeTab === "pages" || activeTab === "media" || activeTab === "settings"
+      activeTab === "pages" || activeTab === "overview" || activeTab === "media" || activeTab === "settings"
         ? "activity"
         : activeTab;
     setDraft(emptyDraft(kind, type));
@@ -519,21 +519,23 @@ function AdminDashboard() {
 
       <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-7 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-line bg-card p-3">
-          <p className="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-ink">
-            Contenus
-          </p>
-          <nav className="space-y-1">
+          <nav className="space-y-1" aria-label="Navigation de l’administration">
+            {tabButton("overview", "Vue d’ensemble")}
+            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Gestion du site</p>
             {tabButton("pages", "Pages du site")}
             {tabButton("activity", "Activités")}
             {tabButton("solution", "Solutions")}
             {tabButton("project", "Réalisations")}
             {tabButton("news", "Actualités")}
+            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Ressources</p>
             {tabButton("media", "Médiathèque")}
-            {tabButton("settings", "Paramètres du site")}
+            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Configuration</p>
+            {tabButton("settings", "SEO & paramètres")}
           </nav>
-          <div className="mt-5 rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-ink">
-            Les changements sont enregistrés en brouillon ou publiés depuis chaque fiche. Les
-            contenus non traduits restent incomplets dans leur langue.
+          <div className="mt-5 rounded-xl border border-line bg-muted/70 p-3 text-xs leading-relaxed text-muted-ink">
+            <span className="mb-1 block font-semibold text-ink">Publication multilingue</span>
+            Prépare les contenus en français, anglais et arabe. Vérifie les traductions et les
+            informations SEO avant publication.
           </div>
         </aside>
 
@@ -555,7 +557,104 @@ function AdminDashboard() {
             </div>
           ) : null}
 
-          {activeTab === "settings" ? (
+          {activeTab === "overview" ? (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-text">Espace d’administration</p>
+                  <h2 className="mt-1 text-2xl font-bold text-ink">Vue d’ensemble</h2>
+                  <p className="mt-1 text-sm text-muted-ink">Pilote les contenus et la présence publique d’Univers PK.</p>
+                </div>
+                <button type="button" onClick={() => void refresh()} className="rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-muted">Actualiser les données</button>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {[
+                  { label: "Pages du site", value: data.pages.length, note: "Pages administrables" },
+                  { label: "Contenus", value: data.items.length, note: "Activités, solutions, projets et actualités" },
+                  { label: "Publiés", value: [...data.pages, ...data.items].filter((entry) => entry.status === "published").length, note: "Visibles sur la vitrine" },
+                  { label: "Brouillons", value: [...data.pages, ...data.items].filter((entry) => entry.status === "draft").length, note: "À relire avant publication" },
+                ].map((metric) => (
+                  <article key={metric.label} className="rounded-2xl border border-line bg-card p-4 shadow-sm">
+                    <p className="text-sm font-medium text-muted-ink">{metric.label}</p>
+                    <p className="mt-3 text-3xl font-bold tabular-nums text-ink">{loading ? "—" : metric.value}</p>
+                    <p className="mt-1 text-xs text-muted-ink">{metric.note}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
+                <section className="rounded-2xl border border-line bg-card p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold text-ink">Accès rapides</h3>
+                      <p className="mt-1 text-sm text-muted-ink">Les espaces de travail les plus utilisés.</p>
+                    </div>
+                    <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-text">CMS</span>
+                  </div>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {([
+                      ["pages", "Pages du site", "Gérer les pages et leurs traductions."],
+                      ["activity", "Activités", "Présenter les domaines d’intervention."],
+                      ["solution", "Solutions", "Mettre en avant les offres et services."],
+                      ["project", "Réalisations", "Présenter les projets et références."],
+                      ["news", "Actualités", "Publier les nouvelles de l’entreprise."],
+                      ["media", "Médiathèque", "Centraliser les visuels du site."],
+                    ] as const).map(([key, label, description]) => (
+                      <button key={key} type="button" onClick={() => { setActiveTab(key); setDraft(null); setSelectedId(null); setError(""); setNotice(""); }} className="group rounded-xl border border-line p-4 text-start transition-colors hover:border-brand/40 hover:bg-muted/70">
+                        <span className="block text-sm font-semibold text-ink">{label}</span>
+                        <span className="mt-1 block text-xs leading-relaxed text-muted-ink">{description}</span>
+                        <span className="mt-3 block text-xs font-semibold text-brand-text">Ouvrir l’espace →</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+                <section className="space-y-4">
+                  <div className="rounded-2xl border border-line bg-card p-5">
+                    <h3 className="font-semibold text-ink">État de publication</h3>
+                    <p className="mt-1 text-sm text-muted-ink">Répartition des contenus enregistrés.</p>
+                    {(["published", "draft", "archived"] as const).map((status) => {
+                      const count = [...data.pages, ...data.items].filter((entry) => entry.status === status).length;
+                      const label = status === "published" ? "Publiés" : status === "draft" ? "Brouillons" : "Archivés";
+                      return <div key={status} className="mt-4">
+                        <div className="flex justify-between gap-3 text-sm"><span className="text-muted-ink">{label}</span><strong className="text-ink">{loading ? "—" : count}</strong></div>
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted"><div className={status === "published" ? "h-full rounded-full bg-brand" : status === "draft" ? "h-full rounded-full bg-amber-500" : "h-full rounded-full bg-muted-ink/50"} style={{ width: `${Math.round(count / Math.max(1, data.pages.length + data.items.length) * 100)}%` }} /></div>
+                      </div>;
+                    })}
+                  </div>
+                  <div className="rounded-2xl border border-line bg-card p-5">
+                    <h3 className="font-semibold text-ink">Médiathèque</h3>
+                    <p className="mt-2 text-3xl font-bold tabular-nums text-ink">{loading ? "—" : data.media.length}</p>
+                    <p className="text-xs text-muted-ink">Fichier(s) image enregistré(s)</p>
+                    <button type="button" onClick={() => setActiveTab("media")} className="mt-4 text-sm font-semibold text-brand-text hover:underline">Gérer les médias →</button>
+                  </div>
+                </section>
+              </div>
+              <section className="rounded-2xl border border-line bg-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div><h3 className="font-semibold text-ink">À compléter ou à relire</h3><p className="mt-1 text-sm text-muted-ink">Contenus qui ne sont pas encore publiés.</p></div>
+                  <button type="button" onClick={() => { setActiveTab("pages"); setStatusFilter("draft"); }} className="text-sm font-semibold text-brand-text hover:underline">Voir les brouillons →</button>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {[...data.pages.map((entry) => ({ ...entry, kind: "page" as const })), ...data.items.map((entry) => ({ ...entry, kind: "item" as const }))].filter((entry) => entry.status === "draft" || entry.translationCount < 3).slice(0, 6).map((entry) => (
+                    <button key={entry.id} type="button" onClick={() => void openEntry(entry.kind, entry.id)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-3 text-start hover:bg-muted/70">
+                      <span><strong className="block text-sm text-ink">{entry.slug}</strong><span className="text-xs text-muted-ink">{entry.translationCount}/3 langues renseignées</span></span>
+                      <span className="text-xs font-semibold text-brand-text">{entry.status === "draft" ? "Brouillon" : "Traduction à compléter"} · Ouvrir</span>
+                    </button>
+                  ))}
+                  {!loading && [...data.pages, ...data.items].filter((entry) => entry.status === "draft" || entry.translationCount < 3).length === 0 ? <p className="rounded-xl bg-muted p-4 text-sm text-muted-ink">Aucun contenu en attente. Tout est à jour !</p> : null}
+                </div>
+              </section>
+              <section className="rounded-2xl border border-line bg-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div><h3 className="font-semibold text-ink">Configuration générale</h3><p className="mt-1 text-sm text-muted-ink">Réglages SEO, paramètres et disponibilité de la vitrine.</p></div>
+                  <button type="button" onClick={() => setActiveTab("settings")} className="rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted">SEO & paramètres</button>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/70 p-4">
+                  <span className="text-sm text-ink">Mode maintenance</span>
+                  <span className={maintenanceEnabled ? "rounded-full bg-danger/10 px-3 py-1 text-xs font-semibold text-danger" : "rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700"}>{maintenanceEnabled ? "Activé" : "Désactivé"}</span>
+                </div>
+              </section>
+            </div>
+          ) : activeTab === "settings" ? (
             <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-semibold text-ink">Paramètres du site</h2>
