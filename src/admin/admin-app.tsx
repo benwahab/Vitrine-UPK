@@ -1271,7 +1271,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
           </div>
         </div>
       ) : null}
-    </div>
+    </section>
           </main>
         </div>
       </div>
