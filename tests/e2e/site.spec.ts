@@ -186,6 +186,6 @@ test("l’administration demande un code e-mail avant d’afficher le tableau de
   await expect(page.getByText("Un code vient d’être envoyé.")).toBeVisible();
   await page.getByLabel("Code de vérification").fill("123456");
   await page.getByRole("button", { name: "Vérifier le code" }).click();
-  await expect(page.getByRole("heading", { name: "Administration de la vitrine" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Gestion de la vitrine" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Déconnexion" })).toBeVisible();
 });
