@@ -101,7 +101,7 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 
-function AdminDashboard() {
+function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   const [data, setData] = useState<AdminData>({
     pages: [],
     items: [],
@@ -126,6 +126,41 @@ function AdminDashboard() {
 
   const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
   const [maintenanceBusy, setMaintenanceBusy] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [activeTab]);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("upk-theme", next);
+    } catch {
+      // Le choix du thème reste utilisable même si le stockage est indisponible.
+    }
+    setTheme(next);
+  }
 
   useEffect(() => {
     void api<{ enabled: boolean }>("/api/maintenance")
@@ -465,7 +500,26 @@ function AdminDashboard() {
     setNotice("");
   }
 
-  const tabButton = (key: typeof activeTab, label: string) => (
+  const navigationGroups = [
+    { title: "Pilotage", items: [{ key: "overview" as const, label: "Vue d’ensemble", icon: "◫" }] },
+    { title: "Gestion du site", items: [
+      { key: "pages" as const, label: "Pages du site", icon: "▤" },
+      { key: "activity" as const, label: "Activités", icon: "◈" },
+      { key: "solution" as const, label: "Solutions", icon: "◇" },
+      { key: "project" as const, label: "Réalisations", icon: "▣" },
+      { key: "news" as const, label: "Actualités", icon: "◷" },
+    ] },
+    { title: "Ressources", items: [{ key: "media" as const, label: "Médiathèque", icon: "▧" }] },
+    { title: "Configuration", items: [{ key: "settings" as const, label: "SEO & paramètres", icon: "⚙" }] },
+  ];
+
+  const tabButton = (
+    key: typeof activeTab,
+    label: string,
+    icon: string,
+    compact = sidebarCollapsed,
+    onNavigate?: () => void,
+  ) => (
     <button
       type="button"
       onClick={() => {
@@ -474,71 +528,80 @@ function AdminDashboard() {
         setSelectedId(null);
         setError("");
         setNotice("");
+        onNavigate?.();
       }}
-      className={`w-full rounded-xl px-3 py-2.5 text-start text-sm font-medium transition-colors ${activeTab === key ? "bg-brand/10 text-brand-text" : "text-muted-ink hover:bg-muted hover:text-ink"}`}
+      aria-current={activeTab === key ? "page" : undefined}
+      title={compact ? label : undefined}
+      className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${compact ? "justify-center px-0" : ""} ${activeTab === key ? "bg-brand text-white shadow-sm" : "text-muted-ink hover:bg-muted hover:text-ink"}`}
     >
-      {label}
+      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg bg-current/10 text-base">{icon}</span>
+      {!compact ? <span className="min-w-0 flex-1 truncate">{label}</span> : null}
     </button>
   );
 
-  return (
-    <div className="min-h-[80vh] bg-muted/40">
-      <div className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-text">
-              Univers PK
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-ink">Administration de la vitrine</h1>
-            <p className="mt-1 text-sm text-muted-ink">Gestion des pages, contenus et médias</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => void toggleMaintenance()}
-              disabled={maintenanceBusy}
-              aria-pressed={maintenanceEnabled}
-              className={`rounded-xl border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${maintenanceEnabled ? "border-danger/40 bg-danger/10 text-danger" : "border-line text-ink hover:bg-muted"}`}
-            >
-              {maintenanceBusy
-                ? "Mise à jour…"
-                : maintenanceEnabled
-                  ? "Désactiver la maintenance"
-                  : "Mode maintenance"}
-            </button>
-            <button
-              type="button"
-              onClick={() => void refresh()}
-              className="rounded-xl border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-muted"
-            >
-              Actualiser
-            </button>
+  const navigation = (compact = sidebarCollapsed, onNavigate?: () => void) => (
+    <nav className="flex flex-col gap-1" aria-label="Navigation de l’administration">
+      {navigationGroups.map((group) => (
+        <div key={group.title} className="mt-4 first:mt-0">
+          {!compact ? <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-ink">{group.title}</p> : null}
+          <div className="flex flex-col gap-1">
+            {group.items.map((item) => tabButton(item.key, item.label, item.icon, compact, onNavigate))}
           </div>
         </div>
-      </div>
+      ))}
+    </nav>
+  );
 
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-7 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="rounded-2xl border border-line bg-card p-3">
-          <nav className="space-y-1" aria-label="Navigation de l’administration">
-            {tabButton("overview", "Vue d’ensemble")}
-            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Gestion du site</p>
-            {tabButton("pages", "Pages du site")}
-            {tabButton("activity", "Activités")}
-            {tabButton("solution", "Solutions")}
-            {tabButton("project", "Réalisations")}
-            {tabButton("news", "Actualités")}
-            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Ressources</p>
-            {tabButton("media", "Médiathèque")}
-            <p className="px-3 pb-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted-ink">Configuration</p>
-            {tabButton("settings", "SEO & paramètres")}
-          </nav>
-          <div className="mt-5 rounded-xl border border-line bg-muted/70 p-3 text-xs leading-relaxed text-muted-ink">
-            <span className="mb-1 block font-semibold text-ink">Publication multilingue</span>
-            Prépare les contenus en français, anglais et arabe. Vérifie les traductions et les
-            informations SEO avant publication.
+  return (
+    <div className="min-h-screen bg-surface text-ink">
+      <div className="mx-auto flex min-h-screen w-full max-w-[1680px]">
+        <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-e border-line bg-card px-3 py-4 transition-[width] duration-200 lg:flex ${sidebarCollapsed ? "w-[5.25rem]" : "w-64"}`}>
+          <div className={`flex items-center ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
+            {sidebarCollapsed ? (
+              <span className="grid size-10 place-items-center rounded-xl bg-brand text-lg font-black text-white" aria-label="Univers PK">U</span>
+            ) : (
+              <img src="/logo/upk-logo.png" alt="Univers PK" width={216} height={92} className="h-10 max-w-[9rem] object-contain" />
+            )}
+            {!sidebarCollapsed ? (
+              <button type="button" onClick={() => setSidebarCollapsed(true)} className="grid size-9 place-items-center rounded-lg text-muted-ink hover:bg-muted" aria-label="Réduire le menu">‹</button>
+            ) : null}
           </div>
+          {sidebarCollapsed ? (
+            <button type="button" onClick={() => setSidebarCollapsed(false)} className="mx-auto mt-3 grid size-9 place-items-center rounded-lg text-muted-ink hover:bg-muted" aria-label="Déployer le menu">›</button>
+          ) : (
+            <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted px-3 py-2">
+              <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="truncate text-xs font-semibold text-ink">Administration sécurisée</span>
+            </div>
+          )}
+          <div className="mt-5 min-h-0 flex-1 overflow-y-auto pb-4">{navigation()}</div>
+          {!sidebarCollapsed ? (
+            <div className="mt-auto rounded-xl border border-line bg-muted/70 p-3">
+              <p className="text-xs font-semibold text-ink">Publication multilingue</p>
+              <p className="mt-1 text-[11px] leading-4 text-muted-ink">Français · English · العربية</p>
+            </div>
+          ) : null}
         </aside>
 
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-card/90 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <button type="button" onClick={() => setMobileMenuOpen(true)} className="grid size-10 place-items-center rounded-xl border border-line text-ink lg:hidden" aria-label="Ouvrir le menu" aria-expanded={mobileMenuOpen}>☰</button>
+              <div className="min-w-0">
+                <p className="hidden text-xs font-semibold text-muted-ink sm:block">Univers PK / Administration</p>
+                <h1 className="truncate text-sm font-bold text-ink sm:text-base">Gestion de la vitrine</h1>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button type="button" onClick={toggleTheme} className="grid size-10 place-items-center rounded-xl border border-line text-sm font-semibold text-ink hover:bg-muted" aria-label={theme === "dark" ? "Passer au thème clair" : "Passer au thème sombre"} title={theme === "dark" ? "Thème clair" : "Thème sombre"}>{theme === "dark" ? "☀" : "☾"}</button>
+              <button type="button" onClick={() => void refresh()} className="hidden rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted sm:inline-flex">Actualiser</button>
+              <button type="button" onClick={() => void toggleMaintenance()} disabled={maintenanceBusy} aria-pressed={maintenanceEnabled} className={`hidden rounded-xl border px-3 py-2 text-sm font-semibold transition-colors disabled:opacity-50 md:inline-flex ${maintenanceEnabled ? "border-danger/40 bg-danger/10 text-danger" : "border-line text-ink hover:bg-muted"}`}>
+                {maintenanceBusy ? "Mise à jour…" : maintenanceEnabled ? "Désactiver la maintenance" : "Mode maintenance"}
+              </button>
+              <button type="button" onClick={onLogout} className="rounded-xl px-2 py-2 text-sm font-semibold text-muted-ink hover:bg-muted hover:text-ink sm:px-3">Déconnexion</button>
+            </div>
+          </header>
+          <main className="min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
         <section className="min-w-0">
           {error ? (
             <div
@@ -1209,6 +1272,24 @@ function AdminDashboard() {
         </div>
       ) : null}
     </div>
+          </main>
+        </div>
+      </div>
+
+      {mobileMenuOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button type="button" className="absolute inset-0 bg-black/45 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} aria-label="Fermer le menu" />
+          <aside role="dialog" aria-modal="true" aria-label="Navigation de l’administration" className="absolute inset-y-0 start-0 flex w-[86vw] max-w-xs flex-col border-e border-line bg-card px-3 py-4 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <img src="/logo/upk-logo.png" alt="Univers PK" width={216} height={92} className="h-10 max-w-[9rem] object-contain" />
+              <button type="button" autoFocus onClick={() => setMobileMenuOpen(false)} className="grid size-10 place-items-center rounded-xl text-muted-ink hover:bg-muted" aria-label="Fermer le menu">×</button>
+            </div>
+            <div className="mt-5 min-h-0 flex-1 overflow-y-auto pb-4">{navigation(false, () => setMobileMenuOpen(false))}</div>
+            <div className="border-t border-line pt-4 text-xs text-muted-ink">Français · English · العربية</div>
+          </aside>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -1379,18 +1460,5 @@ export default function AdminApp() {
     );
   }
 
-  return (
-    <>
-      <div className="flex items-center justify-end border-b border-line bg-surface px-5 py-3 sm:px-8">
-        <button
-          type="button"
-          onClick={() => void logout()}
-          className="rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:bg-muted"
-        >
-          Se déconnecter
-        </button>
-      </div>
-      <AdminDashboard />
-    </>
-  );
+  return <AdminDashboard onLogout={() => void logout()} />;
 }
